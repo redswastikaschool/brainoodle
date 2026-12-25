@@ -179,7 +179,8 @@ body.present nav,body.present header,body.present .private,body.present .tabs{di
 @media(min-width:621px){.game-card img{aspect-ratio:2.250}.games{gap:14px;margin:8px 0 14px}}@media(max-width:620px){.games{grid-template-columns:minmax(0,1fr)}.game-now img{width:120px}}
 .pod{position:relative;width:100%;max-width:1100px;margin:0 auto;border:5px solid #14202e;border-radius:26px;overflow:hidden;background:#23154f;flex:none}.podium{display:block;width:100%;height:min(66vh,54vw);min-height:230px}.pod-tag{position:absolute;top:16px;left:50%;transform:translateX(-50%);background:#fff;color:#14202e;border:4px solid #14202e;border-radius:18px;padding:7px 26px;font-weight:900;font-size:clamp(19px,3vw,38px);white-space:nowrap;box-shadow:0 5px 0 #14202e}.pod-tag.on{animation:podin .35s cubic-bezier(.2,1.6,.4,1)}@keyframes podin{from{scale:.6}}.pod-skip{position:absolute;right:14px;bottom:62px;background:rgba(255,255,255,.88);color:#14202e;border:3px solid #14202e;border-radius:13px;padding:6px 16px;font-weight:800;font-size:16px}.pod-skip[hidden]{display:none}.pod-after{display:contents}.pod-after[hidden]{display:none}
 @media(max-height:560px){.podium{height:74vh}.pod-tag{top:8px;padding:3px 16px;border-width:3px}}
-.pod{margin-bottom:22px!important}</style>
+.pod{margin-bottom:22px!important}.setcard{border:2px solid var(--edge);background:var(--tint)}.setcard.math{--tint:#dcefff;--edge:#a9d2f5;--deep2:#174a86}.setcard.science{--tint:#dcf6df;--edge:#a6dcae;--deep2:#17592b}.setcard.chinese{--tint:#fff6c9;--edge:#ecd77a;--deep2:#6b5200}.setcard.english{--tint:#ffe3ee;--edge:#f5b3cd;--deep2:#8a1f4f}.setcard.other{--tint:#ebe1fd;--edge:#cbb5f3;--deep2:#51259b}.setcard .chip{background:#fff;color:var(--deep2)}.setcard .sub{color:#33475a}
+</style>
 <style data-view="screen">
 :root{font-family:ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",system-ui,sans-serif;--ink:#0d2f3a;--gold:#ffc83d}
 *{box-sizing:border-box}body{margin:0;background:#0e7c86;color:#fff;min-height:100vh}
@@ -5129,7 +5130,9 @@ function drawNav(on) {
 
 // ---- Play and Questions ----
 let levelPick = '';
-const setCard = (s, ...buttons) => h('section', { className: 'card setcard' }, h('div', { className: 'chips' }, s.level && h('span', { className: 'chip v' }, s.level), s.subject && h('span', { className: 'chip ' + (/sci/i.test(s.subject) ? 'g' : 'b') }, s.subject)), h('h3', {}, s.title), h('p', { className: 'sub' }, s.count + (s.count === 1 ? ' question' : ' questions')), h('div', { className: 'row' }, buttons));
+// Each subject has its own card colour. A set with no subject goes by its title.
+const subjectOf = s => { const t = s.subject || s.title || ''; return /math|数学|數學/i.test(t) ? 'math' : /scien|\bsci\b|科学|科學/i.test(t) ? 'science' : /chinese|mandarin|\bh?cl\b|华文|华语|中文|華文|華語/i.test(t) ? 'chinese' : /english|\bel\b/i.test(t) ? 'english' : 'other'; };
+const setCard = (s, ...buttons) => h('section', { className: 'card setcard ' + subjectOf(s) }, h('div', { className: 'chips' }, s.level && h('span', { className: 'chip v' }, s.level), s.subject && h('span', { className: 'chip s' }, s.subject)), h('h3', {}, s.title), h('p', { className: 'sub' }, s.count + (s.count === 1 ? ' question' : ' questions')), h('div', { className: 'row' }, buttons));
 function setGrid(d, make) {
   const levels = [...new Set(d.sets.map(s => s.level).filter(Boolean))].sort(), box = h('div', { className: 'grid3' }), tools = h('div', { className: 'filter' });
   if (levelPick && !levels.includes(levelPick)) levelPick = '';
@@ -5423,7 +5426,7 @@ async function setEdit(id) {
   const s = id === 'new' ? { title: '', level: '', subject: '', questions: [blank()] } : await call('GET', 'sets/' + encodeURIComponent(id));
   return () => {
     let dirty = false, uid = 0; leaveOk = quiet => !dirty || (!quiet && confirm('Leave without saving?'));
-    const title = h('input', { value: s.title, maxLength: 100, required: true }), level = h('input', { value: s.level, maxLength: 20, placeholder: 'P4' }), subject = h('input', { value: s.subject, maxLength: 40, placeholder: 'Science' });
+    const title = h('input', { value: s.title, maxLength: 100, required: true }), level = h('input', { value: s.level, maxLength: 20, placeholder: 'P4' }), subject = h('input', { value: s.subject, maxLength: 40, placeholder: 'Science', list: 'subjects' }), known = h('datalist', { id: 'subjects' }, ['Math', 'Science', 'Chinese', 'English'].map(n => h('option', { value: n })));
     const box = h('div'), err = h('div', { className: 'err', role: 'alert' });
     const number = () => [...box.children].forEach((c, i) => { c.querySelector('h3').textContent = 'Question ' + (i + 1); });
     function card(q) {
@@ -5450,7 +5453,7 @@ async function setEdit(id) {
       pasted.textContent = (n ? `Added ${n} ${n === 1 ? 'question' : 'questions'}. Save the set to keep them. ` : '') + (bad.length ? `Could not read row ${bad.join(', ')}. Check the columns and the correct letter.` : n ? '' : 'Nothing to add yet.');
     };
     show(h('form', { oninput(e) { if (e.target !== paste) dirty = true; }, onsubmit: attempt(err, async () => { await call(id === 'new' ? 'POST' : 'PUT', 'sets' + (id === 'new' ? '' : '/' + id), { title: title.value, level: level.value, subject: subject.value, questions: [...box.children].map(c => c.read()) }); dirty = false; location.hash = '#/'; }) },
-      h('h1', {}, id === 'new' ? 'New question set' : 'Edit question set'), h('div', { className: 'cols' }, h('label', {}, 'Title', title), h('label', {}, 'Level', level), h('label', {}, 'Subject', subject)), h('p', { className: 'dim' }, 'For a fraction, type 3/4 or 1 2/5. Students see it with a line across: ', frac('3/4'), ' or ', frac('1 2/5'), '.'),
+      h('h1', {}, id === 'new' ? 'New question set' : 'Edit question set'), h('div', { className: 'cols' }, h('label', {}, 'Title', title), h('label', {}, 'Level', level), h('label', {}, 'Subject', subject, known)), h('p', { className: 'dim' }, 'For a fraction, type 3/4 or 1 2/5. Students see it with a line across: ', frac('3/4'), ' or ', frac('1 2/5'), '.'),
       h('details', {}, h('summary', {}, 'Paste questions from Excel or Google Sheets'), h('p', {}, 'Copy rows with these columns: Question, A, B, C, D, Correct letter, Explanation, Topic. The last two can be blank.'), paste, pasted, h('button', { type: 'button', onclick: imp }, 'Add these rows')),
       box, h('div', {}, h('button', { type: 'button', onclick() { add(blank()); dirty = true; box.lastElementChild.querySelector('textarea').focus(); } }, 'Add a question')), err,
       h('div', { className: 'row' }, h('button', { className: 'main' }, 'Save set'), h('a', { className: 'btn', href: '#/' }, 'Cancel'), id !== 'new' && h('button', { type: 'button', className: 'danger', onclick: async () => { if (await confirmBox('Delete this set?', 'Past results are kept. The questions cannot be brought back.', 'Delete')) attempt(err, async () => { await call('DELETE', 'sets/' + id); dirty = false; location.hash = '#/'; })(); } }, 'Delete set'))));
