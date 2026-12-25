@@ -74,6 +74,13 @@ body.climbing{position:fixed;inset:0;overflow:hidden;touch-action:none}body.clim
 @media(prefers-reduced-motion:reduce){.c-msg.on{opacity:1}#turn i{transform:rotate(-90deg)}}
 </style>
 <style data-view="teacher">
+.climbboard{display:grid;grid-template-columns:minmax(300px,5fr) 7fr;gap:20px;margin-bottom:24px}.map h2{margin:0 0 12px}.bands{position:relative;height:520px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(to top,#c9f1ff,#d9f3d0 25%,#dcecff 45%,#ffe3b8 62%,#f3cfe6 74%,#c5c4ee 88%,#aeb0e2)}
+.band{position:absolute;left:0;right:0;border-top:2px solid rgba(255,255,255,.85);padding:5px 9px;font-size:13px;color:#1d3a47;display:flex;gap:6px;align-items:flex-start}.band b{min-width:16px;text-align:right}
+.lanes{position:absolute;inset:14px 14px 16px 134px;display:flex}.lane{flex:1;position:relative;min-width:0}.lane i{position:absolute;bottom:0;left:50%;width:4px;margin-left:-2px;border-radius:3px;background:rgba(13,47,58,.3);transition:height .5s}
+.dot{position:absolute;left:50%;transform:translate(-50%,50%);min-width:30px;max-width:110px;height:30px;padding:0 7px;border-radius:15px;border:2.5px solid #14202e;color:#14202e;font-size:13px;font-weight:800;line-height:1;transition:bottom .5s;overflow:hidden;text-overflow:ellipsis}.dot.sel{outline:4px solid var(--gold);z-index:2;height:36px;border-radius:18px}.dot.off{opacity:.45}
+.watch{min-width:0}.watch .w-pick{flex-wrap:nowrap;margin-bottom:12px}.w-pick button{font-size:22px;line-height:1;padding:7px 16px 10px}.w-view{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#0b6b75;border:3px solid #14202e}.w-view canvas{width:100%;height:100%;display:block}.w-hint{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#fff;gap:4px;padding:20px}.w-hint b{font-size:22px}
+.w-info{padding-top:12px}.w-info p{margin:10px 0 0;color:var(--ink)}.w-name{font-size:21px}.w-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:10px 0}.w-stats div{font-size:13px;color:var(--soft)}.w-stats b{display:block;font-size:21px;color:var(--ink);line-height:1.2;font-variant-numeric:tabular-nums}
+@media(max-width:860px){.climbboard{grid-template-columns:1fr}.bands{height:440px}.watch{order:-1}}@media(max-width:520px){.w-stats{grid-template-columns:1fr 1fr}}
 .modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.mode{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer}.mode:has(:checked){border-color:var(--sea);background:var(--wash)}.mode b{display:block}.mode small{font-weight:400;color:var(--soft)}
 :root{--ink:#0d2f3a;--soft:#4b6670;--line:#d3e0e2;--sea:#0b6b75;--gold:#ffc83d;--wash:#eef5f5;--good:#17764a;--goodbg:#d5efdf;--bad:#a83224;--badbg:#fbdfda;--mid:#7a5300;--midbg:#ffeebf;
 font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);line-height:1.45}
@@ -2450,7 +2457,27 @@ const SEEDS = [{"id": "starter-1", "title": "P3 Math: Mixed review", "level": "P
   {"topic": "Perimeter", "q": "A square has sides of 6 cm. What is its perimeter?", "options": ["12 cm", "36 cm", "24 cm", "18 cm"], "answer": 2, "explain": "A square has 4 equal sides: 4 × 6 cm = 24 cm."}, 
   {"topic": "Time", "q": "A film starts at 2.45 p.m. and lasts 1 h 30 min. When does it end?", "options": ["3.75 p.m.", "4.15 p.m.", "4.45 p.m.", "3.15 p.m."], "answer": 1, "explain": "1 hour after 2.45 is 3.45. Another 30 minutes makes 4.15 p.m."}, 
   {"topic": "Division", "q": "45 stickers are shared equally among 5 children. How many does each child get?", "options": ["9", "8", "40", "10"], "answer": 0, "explain": "45 ÷ 5 = 9."}, 
-  {"topic": "Geometry", "q": "Which lines never meet, no matter how long they are drawn?", "options": ["Perpendicular lines", "Crossing lines", "Lines at a right angle", "Parallel lines"], "answer": 3, "explain": "Parallel lines always stay the same distance apart."}]}, {"id": "starter-2", "title": "P4 Math: Mixed review", "level": "P4", "subject": "Math", "questions": [
+  {"topic": "Geometry", "q": "Which lines never meet, no matter how long they are drawn?", "options": ["Perpendicular lines", "Crossing lines", "Lines at a right angle", "Parallel lines"], "answer": 3, "explain": "Parallel lines always stay the same distance apart."}, 
+  {"topic": "Whole numbers", "q": "Which number is the greatest?", "options": ["9301", "9310", "9130", "9031"], "answer": 1, "explain": "Compare the thousands, then hundreds, then tens. 9310 has the most tens."}, 
+  {"topic": "Whole numbers", "q": "1000 − 256 = ?", "options": ["744", "844", "754", "756"], "answer": 0, "explain": "256 + 744 = 1000."}, 
+  {"topic": "Whole numbers", "q": "What comes next? 2400, 2500, 2600, ?", "options": ["2610", "3600", "2650", "2700"], "answer": 3, "explain": "The pattern adds 100 each time."}, 
+  {"topic": "Whole numbers", "q": "2350 + 1480 = ?", "options": ["3730", "3820", "3830", "4830"], "answer": 2, "explain": "2350 + 1000 = 3350, and 3350 + 480 = 3830."}, 
+  {"topic": "Whole numbers", "q": "Which number is odd?", "options": ["624", "617", "730", "948"], "answer": 1, "explain": "Odd numbers end in 1, 3, 5, 7 or 9."}, 
+  {"topic": "Multiplication", "q": "9 × 6 = ?", "options": ["54", "45", "56", "63"], "answer": 0, "explain": "9 groups of 6 make 54."}, 
+  {"topic": "Multiplication", "q": "24 × 3 = ?", "options": ["62", "69", "96", "72"], "answer": 3, "explain": "20 × 3 = 60 and 4 × 3 = 12. 60 + 12 = 72."}, 
+  {"topic": "Multiplication", "q": "There are 8 boxes with 6 pencils in each. How many pencils are there?", "options": ["14", "42", "48", "54"], "answer": 2, "explain": "8 × 6 = 48."}, 
+  {"topic": "Division", "q": "56 ÷ 7 = ?", "options": ["7", "8", "9", "6"], "answer": 1, "explain": "7 × 8 = 56."}, 
+  {"topic": "Division", "q": "What is the remainder when 29 is divided by 4?", "options": ["1", "2", "3", "7"], "answer": 0, "explain": "4 × 7 = 28, and 29 − 28 = 1."}, 
+  {"topic": "Money", "q": "A pen costs $2.40 and an eraser costs $1.35. How much do they cost altogether?", "options": ["$3.65", "$1.05", "$4.75", "$3.75"], "answer": 3, "explain": "$2.40 + $1.35 = $3.75."}, 
+  {"topic": "Money", "q": "You buy a book for $6.50 and pay with $10. How much change do you get?", "options": ["$4.50", "$3.60", "$3.50", "$16.50"], "answer": 2, "explain": "$10.00 − $6.50 = $3.50."}, 
+  {"topic": "Measurement", "q": "3 kg 45 g = ? g", "options": ["345 g", "3045 g", "3450 g", "30 045 g"], "answer": 1, "explain": "3 kg is 3000 g. 3000 + 45 = 3045."}, 
+  {"topic": "Measurement", "q": "2 m 5 cm = ? cm", "options": ["205 cm", "25 cm", "250 cm", "2005 cm"], "answer": 0, "explain": "2 m is 200 cm. 200 + 5 = 205."}, 
+  {"topic": "Fractions", "q": "2/7 + 3/7 = ?", "options": ["5/14", "6/7", "1/7", "5/7"], "answer": 3, "explain": "The bottom number stays the same. Add the top numbers: 2 + 3 = 5."}, 
+  {"topic": "Fractions", "q": "Which fraction is the smallest?", "options": ["1/2", "1/4", "1/8", "1/5"], "answer": 2, "explain": "With 1 on top, a bigger bottom number means smaller pieces."}, 
+  {"topic": "Time", "q": "How many minutes are there in 2 h 15 min?", "options": ["215", "135", "120", "75"], "answer": 1, "explain": "2 hours is 120 minutes. 120 + 15 = 135."}, 
+  {"topic": "Area", "q": "A shape is made of 12 squares. Each square has an area of 1 cm². What is the area of the shape?", "options": ["12 cm²", "24 cm²", "6 cm²", "48 cm²"], "answer": 0, "explain": "Area is the number of 1 cm² squares: 12."}, 
+  {"topic": "Perimeter", "q": "A rectangle is 8 cm long and 3 cm wide. What is its perimeter?", "options": ["11 cm", "24 cm", "19 cm", "22 cm"], "answer": 3, "explain": "8 + 3 + 8 + 3 = 22."}, 
+  {"topic": "Geometry", "q": "How many right angles does a square have?", "options": ["2", "3", "4", "1"], "answer": 2, "explain": "Every corner of a square is a right angle."}]}, {"id": "starter-2", "title": "P4 Math: Mixed review", "level": "P4", "subject": "Math", "questions": [
   {"topic": "Whole numbers", "q": "Round 46 372 to the nearest thousand.", "options": ["47 000", "46 400", "50 000", "46 000"], "answer": 3, "explain": "The hundreds digit is 3, which is less than 5, so round down."}, 
   {"topic": "Factors and multiples", "q": "Which number is a factor of 24?", "options": ["7", "9", "8", "10"], "answer": 2, "explain": "8 × 3 = 24, so 8 divides 24 exactly."}, 
   {"topic": "Factors and multiples", "q": "Which number is a common multiple of 4 and 6?", "options": ["16", "12", "18", "20"], "answer": 1, "explain": "12 = 4 × 3 and 12 = 6 × 2."}, 
@@ -2460,7 +2487,27 @@ const SEEDS = [{"id": "starter-1", "title": "P3 Math: Mixed review", "level": "P
   {"topic": "Area", "q": "A rectangle is 9 cm long and 7 cm wide. What is its area?", "options": ["32 cm²", "63 cm²", "16 cm²", "56 cm²"], "answer": 1, "explain": "Area = length × width = 9 × 7 = 63."}, 
   {"topic": "Geometry", "q": "How many degrees are there in a right angle?", "options": ["90°", "45°", "100°", "180°"], "answer": 0, "explain": "A right angle is a quarter turn, and a full turn is 360°."}, 
   {"topic": "Multiplication", "q": "234 × 6 = ?", "options": ["1204", "1224", "1384", "1404"], "answer": 3, "explain": "200 × 6 = 1200, 30 × 6 = 180, 4 × 6 = 24. The total is 1404."}, 
-  {"topic": "Fractions", "q": "Write 1 2/5 (one and two fifths) as an improper fraction.", "options": ["3/5", "12/5", "7/5", "6/5"], "answer": 2, "explain": "1 whole is 5/5. 5/5 + 2/5 = 7/5."}]}, {"id": "starter-3", "title": "P5 Math: Mixed review", "level": "P5", "subject": "Math", "questions": [
+  {"topic": "Fractions", "q": "Write 1 2/5 (one and two fifths) as an improper fraction.", "options": ["3/5", "12/5", "7/5", "6/5"], "answer": 2, "explain": "1 whole is 5/5. 5/5 + 2/5 = 7/5."}, 
+  {"topic": "Whole numbers", "q": "In 52 814, which digit is in the thousands place?", "options": ["2", "5", "8", "1"], "answer": 0, "explain": "52 814 = 50 000 + 2000 + 800 + 10 + 4."}, 
+  {"topic": "Whole numbers", "q": "Which number is 1000 more than 39 450?", "options": ["39 550", "49 450", "40 550", "40 450"], "answer": 3, "explain": "39 thousand and 1 thousand make 40 thousand."}, 
+  {"topic": "Whole numbers", "q": "512 ÷ 4 = ?", "options": ["126", "138", "128", "108"], "answer": 2, "explain": "4 × 128 = 512."}, 
+  {"topic": "Multiplication", "q": "35 × 12 = ?", "options": ["370", "420", "350", "410"], "answer": 1, "explain": "35 × 10 = 350 and 35 × 2 = 70. 350 + 70 = 420."}, 
+  {"topic": "Multiplication", "q": "A ticket costs $18. How much do 5 tickets cost?", "options": ["$90", "$80", "$85", "$23"], "answer": 0, "explain": "18 × 5 = 90."}, 
+  {"topic": "Factors and multiples", "q": "Which list shows all the factors of 10?", "options": ["2, 5", "1, 10", "10, 20, 30", "1, 2, 5, 10"], "answer": 3, "explain": "1 × 10 = 10 and 2 × 5 = 10."}, 
+  {"topic": "Factors and multiples", "q": "Which number is a multiple of 7?", "options": ["36", "48", "42", "54"], "answer": 2, "explain": "7 × 6 = 42."}, 
+  {"topic": "Fractions", "q": "1/2 + 1/4 = ?", "options": ["2/6", "3/4", "1/6", "2/4"], "answer": 1, "explain": "1/2 is the same as 2/4. 2/4 + 1/4 = 3/4."}, 
+  {"topic": "Fractions", "q": "7/8 − 1/4 = ?", "options": ["5/8", "6/4", "6/8", "3/4"], "answer": 0, "explain": "1/4 is the same as 2/8. 7/8 − 2/8 = 5/8."}, 
+  {"topic": "Fractions", "q": "What is 2/5 of 30?", "options": ["15", "6", "10", "12"], "answer": 3, "explain": "1/5 of 30 is 6, so 2/5 is 12."}, 
+  {"topic": "Fractions", "q": "Write 11/4 as a mixed number.", "options": ["2 1/4", "3 1/4", "2 3/4", "1 3/4"], "answer": 2, "explain": "4 goes into 11 two times with 3 left over."}, 
+  {"topic": "Decimals", "q": "Which decimal is the greatest?", "options": ["0.89", "0.9", "0.098", "0.809"], "answer": 1, "explain": "0.9 has 9 tenths. The others have 8 tenths or fewer."}, 
+  {"topic": "Decimals", "q": "6.2 − 1.75 = ?", "options": ["4.45", "5.55", "4.55", "4.35"], "answer": 0, "explain": "6.20 − 1.75 = 4.45."}, 
+  {"topic": "Decimals", "q": "0.6 × 4 = ?", "options": ["0.24", "24", "2.6", "2.4"], "answer": 3, "explain": "6 tenths × 4 = 24 tenths = 2.4."}, 
+  {"topic": "Decimals", "q": "Round 7.46 to one decimal place.", "options": ["7.4", "7", "7.5", "8"], "answer": 2, "explain": "The second decimal digit is 6, so round up."}, 
+  {"topic": "Area", "q": "A square has an area of 49 cm². How long is each side?", "options": ["12 cm", "7 cm", "24.5 cm", "9 cm"], "answer": 1, "explain": "7 × 7 = 49."}, 
+  {"topic": "Perimeter", "q": "A square has a perimeter of 36 cm. How long is each side?", "options": ["9 cm", "6 cm", "18 cm", "12 cm"], "answer": 0, "explain": "36 ÷ 4 = 9."}, 
+  {"topic": "Geometry", "q": "Which shape always has 4 equal sides and 4 right angles?", "options": ["Rectangle", "Triangle", "Trapezium", "Square"], "answer": 3, "explain": "A rectangle has 4 right angles, but its sides are not always all equal."}, 
+  {"topic": "Geometry", "q": "You face north and make a 90° turn clockwise. Which way do you face now?", "options": ["West", "South", "East", "North-east"], "answer": 2, "explain": "Clockwise from north comes east."}, 
+  {"topic": "Time", "q": "What is 7.20 p.m. on the 24-hour clock?", "options": ["17 20", "19 20", "07 20", "20 20"], "answer": 1, "explain": "7 + 12 = 19."}]}, {"id": "starter-3", "title": "P5 Math: Mixed review", "level": "P5", "subject": "Math", "questions": [
   {"topic": "Order of operations", "q": "20 − 4 × 3 = ?", "options": ["48", "13", "8", "19"], "answer": 2, "explain": "Multiply first: 4 × 3 = 12. Then 20 − 12 = 8."}, 
   {"topic": "Area", "q": "A triangle has a base of 10 cm and a height of 6 cm. What is its area?", "options": ["60 cm²", "30 cm²", "16 cm²", "32 cm²"], "answer": 1, "explain": "Area = 1/2 × base × height = 1/2 × 10 × 6 = 30."}, 
   {"topic": "Percentage", "q": "What is 25% of 80?", "options": ["20", "25", "40", "55"], "answer": 0, "explain": "25% is one quarter, and 80 ÷ 4 = 20."}, 
@@ -2470,7 +2517,27 @@ const SEEDS = [{"id": "starter-1", "title": "P3 Math: Mixed review", "level": "P
   {"topic": "Geometry", "q": "Two angles make a straight line. One is 130°. What is the other?", "options": ["50°", "60°", "230°", "40°"], "answer": 0, "explain": "Angles on a straight line add up to 180°. 180 − 130 = 50."}, 
   {"topic": "Rate", "q": "A tap fills 12 litres in 3 minutes. At this rate, how much does it fill in 5 minutes?", "options": ["15 litres", "14 litres", "60 litres", "20 litres"], "answer": 3, "explain": "12 ÷ 3 = 4 litres each minute. 4 × 5 = 20."}, 
   {"topic": "Fractions", "q": "1/2 + 1/3 = ?", "options": ["2/5", "1/6", "5/6", "2/6"], "answer": 2, "explain": "Use sixths: 3/6 + 2/6 = 5/6."}, 
-  {"topic": "Percentage", "q": "Write 0.35 as a percentage.", "options": ["3.5%", "35%", "0.35%", "350%"], "answer": 1, "explain": "0.35 = 35/100 = 35%."}]}, {"id": "starter-4", "title": "P6 Math: Mixed review", "level": "P6", "subject": "Math", "questions": [
+  {"topic": "Percentage", "q": "Write 0.35 as a percentage.", "options": ["3.5%", "35%", "0.35%", "350%"], "answer": 1, "explain": "0.35 = 35/100 = 35%."}, 
+  {"topic": "Order of operations", "q": "(8 + 4) ÷ 3 × 2 = ?", "options": ["2", "16", "10", "8"], "answer": 3, "explain": "Brackets first: 12. Then 12 ÷ 3 = 4 and 4 × 2 = 8."}, 
+  {"topic": "Order of operations", "q": "30 − 18 ÷ 6 = ?", "options": ["2", "24", "27", "33"], "answer": 2, "explain": "Divide first: 18 ÷ 6 = 3. Then 30 − 3 = 27."}, 
+  {"topic": "Whole numbers", "q": "250 × 400 = ?", "options": ["10 000", "100 000", "1 000 000", "65 000"], "answer": 1, "explain": "25 × 4 = 100. Then put back the three zeros."}, 
+  {"topic": "Whole numbers", "q": "What is the value of the digit 6 in 3 604 215?", "options": ["600 000", "60 000", "6000", "6 000 000"], "answer": 0, "explain": "The 6 is in the hundred thousands place."}, 
+  {"topic": "Fractions", "q": "3/4 − 1/3 = ?", "options": ["2/1", "2/7", "1/6", "5/12"], "answer": 3, "explain": "Use twelfths: 9/12 − 4/12 = 5/12."}, 
+  {"topic": "Fractions", "q": "3/8 × 16 = ?", "options": ["8", "48", "6", "2"], "answer": 2, "explain": "1/8 of 16 is 2, so 3/8 of 16 is 6."}, 
+  {"topic": "Fractions", "q": "Express 2 ÷ 5 as a fraction.", "options": ["5/2", "2/5", "1/5", "2 1/5"], "answer": 1, "explain": "The number being divided goes on top."}, 
+  {"topic": "Fractions", "q": "Mei had 3/5 of a cake. She ate 1/3 of what she had. What fraction of the whole cake did she eat?", "options": ["1/5", "4/8", "4/15", "2/5"], "answer": 0, "explain": "1/3 × 3/5 = 3/15 = 1/5."}, 
+  {"topic": "Decimals", "q": "3.7 × 1000 = ?", "options": ["370", "37 000", "37", "3700"], "answer": 3, "explain": "Multiplying by 1000 moves each digit three places to the left."}, 
+  {"topic": "Decimals", "q": "45.6 ÷ 10 = ?", "options": ["456", "0.456", "4.56", "45.06"], "answer": 2, "explain": "Dividing by 10 moves each digit one place to the right."}, 
+  {"topic": "Decimals", "q": "2.5 kg = ? g", "options": ["250 g", "2500 g", "25 g", "2005 g"], "answer": 1, "explain": "1 kg = 1000 g, so 2.5 × 1000 = 2500."}, 
+  {"topic": "Decimals", "q": "0.4 × 30 = ?", "options": ["12", "1.2", "120", "34"], "answer": 0, "explain": "4 tenths × 30 = 120 tenths = 12."}, 
+  {"topic": "Percentage", "q": "What is 10% of 250?", "options": ["2.5", "10", "50", "25"], "answer": 3, "explain": "10% is one tenth. 250 ÷ 10 = 25."}, 
+  {"topic": "Percentage", "q": "15 out of 50 pupils walk to school. What percentage is that?", "options": ["15%", "35%", "30%", "65%"], "answer": 2, "explain": "15/50 = 30/100 = 30%."}, 
+  {"topic": "Percentage", "q": "A $60 bag has a 20% discount. What is the discount?", "options": ["$20", "$12", "$48", "$40"], "answer": 1, "explain": "20% of 60 = 1/5 × 60 = 12."}, 
+  {"topic": "Area", "q": "A triangle has a base of 8 cm and a height of 5 cm. What is its area?", "options": ["20 cm²", "40 cm²", "13 cm²", "26 cm²"], "answer": 0, "explain": "1/2 × 8 × 5 = 20."}, 
+  {"topic": "Volume", "q": "What is the volume of a cube with 4 cm edges?", "options": ["16 cm³", "12 cm³", "96 cm³", "64 cm³"], "answer": 3, "explain": "4 × 4 × 4 = 64."}, 
+  {"topic": "Volume", "q": "How many millilitres are there in 3 litres 50 ml?", "options": ["350 ml", "3500 ml", "3050 ml", "3005 ml"], "answer": 2, "explain": "3 litres is 3000 ml. 3000 + 50 = 3050."}, 
+  {"topic": "Geometry", "q": "Two angles of a triangle are 70° and 60°. What is the third angle?", "options": ["60°", "50°", "130°", "40°"], "answer": 1, "explain": "Angles in a triangle add up to 180°. 180 − 70 − 60 = 50."}, 
+  {"topic": "Rate", "q": "A machine makes 90 toys in 6 minutes. How many toys does it make in 1 minute?", "options": ["15", "12", "84", "540"], "answer": 0, "explain": "90 ÷ 6 = 15."}]}, {"id": "starter-4", "title": "P6 Math: Mixed review", "level": "P6", "subject": "Math", "questions": [
   {"topic": "Algebra", "q": "Simplify 3a + 5a − 2a.", "options": ["10a", "6a", "6", "8a"], "answer": 1, "explain": "3 + 5 − 2 = 6, so there are 6 lots of a."}, 
   {"topic": "Algebra", "q": "When a = 4, what is 3a + 5?", "options": ["17", "39", "12", "27"], "answer": 0, "explain": "3a means 3 × 4 = 12. 12 + 5 = 17."}, 
   {"topic": "Ratio", "q": "Write 12 : 18 in its simplest form.", "options": ["3 : 2", "6 : 9", "4 : 9", "2 : 3"], "answer": 3, "explain": "Divide both numbers by 6."}, 
@@ -2480,7 +2547,27 @@ const SEEDS = [{"id": "starter-1", "title": "P3 Math: Mixed review", "level": "P
   {"topic": "Speed", "q": "A car travels 150 km in 2 1/2 hours. What is its average speed?", "options": ["75 km/h", "50 km/h", "375 km/h", "60 km/h"], "answer": 3, "explain": "Speed = distance ÷ time = 150 ÷ 2.5 = 60."}, 
   {"topic": "Percentage", "q": "A price rises from $40 to $50. What is the percentage increase?", "options": ["20%", "10%", "25%", "80%"], "answer": 2, "explain": "The increase is $10. 10/40 × 100% = 25%."}, 
   {"topic": "Average", "q": "What is the average of 6, 8, 10 and 12?", "options": ["36", "9", "10", "8"], "answer": 1, "explain": "6 + 8 + 10 + 12 = 36, and 36 ÷ 4 = 9."}, 
-  {"topic": "Volume", "q": "A cube has a volume of 125 cm³. How long is each edge?", "options": ["5 cm", "25 cm", "15 cm", "12.5 cm"], "answer": 0, "explain": "5 × 5 × 5 = 125."}]}, {"id": "starter-5", "title": "P3 Science: Living things, materials and magnets", "level": "P3", "subject": "Science", "questions": [
+  {"topic": "Volume", "q": "A cube has a volume of 125 cm³. How long is each edge?", "options": ["5 cm", "25 cm", "15 cm", "12.5 cm"], "answer": 0, "explain": "5 × 5 × 5 = 125."}, 
+  {"topic": "Algebra", "q": "Find x when x + 7 = 15.", "options": ["22", "7", "8", "9"], "answer": 2, "explain": "15 − 7 = 8."}, 
+  {"topic": "Algebra", "q": "Find y when 4y = 36.", "options": ["32", "9", "40", "8"], "answer": 1, "explain": "36 ÷ 4 = 9."}, 
+  {"topic": "Algebra", "q": "Pens cost $p each. What is the cost of 6 pens and a $2 ruler?", "options": ["$(6p + 2)", "$8p", "$(6 + p + 2)", "$12p"], "answer": 0, "explain": "6 pens cost 6p dollars. Then add 2 dollars."}, 
+  {"topic": "Algebra", "q": "When k = 5, what is 20 − 2k?", "options": ["90", "13", "18", "10"], "answer": 3, "explain": "2k = 10, and 20 − 10 = 10."}, 
+  {"topic": "Ratio", "q": "The ratio of boys to girls is 3 : 4. There are 12 boys. How many girls are there?", "options": ["9", "13", "16", "28"], "answer": 2, "explain": "3 units is 12, so 1 unit is 4. 4 units is 16."}, 
+  {"topic": "Ratio", "q": "$40 is shared between Ali and Ben in the ratio 3 : 5. How much does Ali get?", "options": ["$25", "$15", "$24", "$5"], "answer": 1, "explain": "8 units is $40, so 1 unit is $5. 3 units is $15."}, 
+  {"topic": "Ratio", "q": "What is the missing number? 5 : 8 = 20 : ?", "options": ["32", "23", "40", "28"], "answer": 0, "explain": "5 × 4 = 20, so 8 × 4 = 32."}, 
+  {"topic": "Fractions", "q": "3/4 ÷ 3 = ?", "options": ["9/4", "3/7", "1/3", "1/4"], "answer": 3, "explain": "3 quarters shared by 3 gives 1 quarter each."}, 
+  {"topic": "Fractions", "q": "1/2 ÷ 1/8 = ?", "options": ["1/16", "1/4", "4", "16"], "answer": 2, "explain": "There are 4 eighths in one half."}, 
+  {"topic": "Fractions", "q": "How many 2/3 m pieces can be cut from a 4 m ribbon?", "options": ["8", "6", "2", "12"], "answer": 1, "explain": "4 ÷ 2/3 = 4 × 3/2 = 6."}, 
+  {"topic": "Percentage", "q": "30% of a number is 60. What is the number?", "options": ["200", "18", "180", "90"], "answer": 0, "explain": "10% is 20, so 100% is 200."}, 
+  {"topic": "Percentage", "q": "A $50 shirt is sold at a 30% discount. What is the selling price?", "options": ["$15", "$20", "$47", "$35"], "answer": 3, "explain": "30% of $50 is $15. $50 − $15 = $35."}, 
+  {"topic": "Percentage", "q": "The number of members falls from 80 to 60. What is the percentage decrease?", "options": ["20%", "33%", "25%", "75%"], "answer": 2, "explain": "The decrease is 20. 20/80 × 100% = 25%."}, 
+  {"topic": "Circles", "q": "A circle has a radius of 9 cm. What is its diameter?", "options": ["4.5 cm", "18 cm", "27 cm", "81 cm"], "answer": 1, "explain": "The diameter is twice the radius."}, 
+  {"topic": "Circles", "q": "A semicircle has a diameter of 14 cm. What is its area? (Take π = 22/7)", "options": ["77 cm²", "154 cm²", "22 cm²", "308 cm²"], "answer": 0, "explain": "The radius is 7 cm. The full circle is 154 cm², and half of that is 77 cm²."}, 
+  {"topic": "Average", "q": "The average of 4 numbers is 15. What is their total?", "options": ["19", "45", "3.75", "60"], "answer": 3, "explain": "Total = average × number of items = 15 × 4 = 60."}, 
+  {"topic": "Average", "q": "The average of 3 numbers is 10. Two of them are 8 and 9. What is the third?", "options": ["10", "11", "13", "12"], "answer": 2, "explain": "The total is 30. 30 − 8 − 9 = 13."}, 
+  {"topic": "Speed", "q": "A cyclist rides at 12 km/h for 3 hours. How far does he ride?", "options": ["4 km", "36 km", "15 km", "24 km"], "answer": 1, "explain": "Distance = speed × time = 12 × 3 = 36."}, 
+  {"topic": "Speed", "q": "How long does it take to travel 240 km at 80 km/h?", "options": ["3 h", "2 h", "4 h", "30 min"], "answer": 0, "explain": "Time = distance ÷ speed = 240 ÷ 80 = 3."}, 
+  {"topic": "Volume", "q": "A tank is 20 cm long, 10 cm wide and 15 cm high. How many litres of water fill it? (1 litre = 1000 cm³)", "options": ["30 litres", "300 litres", "0.3 litres", "3 litres"], "answer": 3, "explain": "20 × 10 × 15 = 3000 cm³, which is 3 litres."}]}, {"id": "starter-5", "title": "P3 Science: Living things, materials and magnets", "level": "P3", "subject": "Science", "questions": [
   {"topic": "Living things", "q": "Which of these is a living thing?", "options": ["Mushroom", "Cloud", "Robot", "River"], "answer": 0, "explain": "A mushroom grows and reproduces. The others do not do all the things living things do."}, 
   {"topic": "Living things", "q": "What do all animals need to stay alive?", "options": ["Only sunlight", "Soil and seeds", "Only food", "Air, food and water"], "answer": 3, "explain": "Without air, food or water, an animal will die."}, 
   {"topic": "Animals", "q": "Which group of animals has feathers?", "options": ["Fish", "Reptiles", "Birds", "Insects"], "answer": 2, "explain": "All birds have feathers. No other living animal group does."}, 
@@ -2490,7 +2577,27 @@ const SEEDS = [{"id": "starter-1", "title": "P3 Math: Mixed review", "level": "P
   {"topic": "Materials", "q": "Which material is best for making a raincoat?", "options": ["Cotton", "Paper", "Plastic", "Wool"], "answer": 2, "explain": "Plastic is waterproof and can be flexible."}, 
   {"topic": "Magnets", "q": "Which object will a magnet attract?", "options": ["Wooden spoon", "Iron nail", "Plastic ruler", "Rubber band"], "answer": 1, "explain": "Iron is a magnetic material."}, 
   {"topic": "Magnets", "q": "What happens when the north poles of two magnets face each other?", "options": ["They repel", "They attract", "Nothing happens", "They lose their magnetism"], "answer": 0, "explain": "Like poles repel. Unlike poles attract."}, 
-  {"topic": "Life cycles", "q": "In the life cycle of a butterfly, which stage comes after the caterpillar (larva)?", "options": ["Egg", "Adult", "Nymph", "Pupa"], "answer": 3, "explain": "The four stages are egg, larva, pupa and adult."}]}, {"id": "starter-6", "title": "P4 Science: Matter, light, heat and systems", "level": "P4", "subject": "Science", "questions": [
+  {"topic": "Life cycles", "q": "In the life cycle of a butterfly, which stage comes after the caterpillar (larva)?", "options": ["Egg", "Adult", "Nymph", "Pupa"], "answer": 3, "explain": "The four stages are egg, larva, pupa and adult."}, 
+  {"topic": "Living things", "q": "Which of these is a non-living thing?", "options": ["Tree", "Stone", "Ant", "Mould"], "answer": 1, "explain": "A stone does not grow, breathe or reproduce."}, 
+  {"topic": "Living things", "q": "A seedling becomes a tall tree. Which characteristic of living things does this show?", "options": ["They grow", "They fly", "They make sounds", "They sleep"], "answer": 0, "explain": "Getting bigger and changing over time is growth."}, 
+  {"topic": "Living things", "q": "A mimosa leaf closes when it is touched. What does this show?", "options": ["Living things need food", "Living things reproduce", "Living things die", "Living things respond to changes"], "answer": 3, "explain": "The touch is a change, and the plant responds to it."}, 
+  {"topic": "Animals", "q": "Which animal is a mammal?", "options": ["Shark", "Penguin", "Whale", "Frog"], "answer": 2, "explain": "Whales breathe with lungs and feed their young with milk."}, 
+  {"topic": "Animals", "q": "What covers the body of a fish such as a goldfish?", "options": ["Feathers", "Scales", "Hair", "A hard shell"], "answer": 1, "explain": "Most fish have scales."}, 
+  {"topic": "Animals", "q": "Which of these is an amphibian?", "options": ["Frog", "Lizard", "Crocodile", "Snake"], "answer": 0, "explain": "Frogs have moist skin. The other three are reptiles."}, 
+  {"topic": "Animals", "q": "Which animal gives birth to its young alive?", "options": ["Chicken", "Turtle", "Butterfly", "Cat"], "answer": 3, "explain": "Most mammals give birth to live young. The others lay eggs."}, 
+  {"topic": "Animals", "q": "Which body part do birds use to fly?", "options": ["Fins", "Gills", "Wings", "Claws"], "answer": 2, "explain": "Birds flap or stretch out their wings to fly."}, 
+  {"topic": "Plants", "q": "Which of these is a flowering plant?", "options": ["Fern", "Hibiscus", "Moss", "Mushroom"], "answer": 1, "explain": "Ferns and mosses never have flowers, and a mushroom is not a plant."}, 
+  {"topic": "Fungi", "q": "Which fungus helps to make bread rise?", "options": ["Yeast", "Mould", "Toadstool", "Bracket fungus"], "answer": 0, "explain": "Yeast gives off a gas that makes the dough rise."}, 
+  {"topic": "Fungi", "q": "Where would mould grow best?", "options": ["On dry sand", "On clean glass", "On a steel spoon", "On damp bread"], "answer": 3, "explain": "Mould needs water, air and food to grow."}, 
+  {"topic": "Bacteria", "q": "What do we need to see a single bacterium?", "options": ["A torch", "Sunglasses", "A microscope", "A mirror"], "answer": 2, "explain": "Bacteria are too small to see with our eyes alone."}, 
+  {"topic": "Materials", "q": "Which material lets most light pass through it?", "options": ["Wood", "Clear glass", "Aluminium foil", "Cardboard"], "answer": 1, "explain": "Clear glass is transparent."}, 
+  {"topic": "Materials", "q": "Why are elastic bands made of rubber?", "options": ["Rubber is flexible", "Rubber is transparent", "Rubber is magnetic", "Rubber is very hard"], "answer": 0, "explain": "A flexible material can stretch and bend without breaking."}, 
+  {"topic": "Materials", "q": "Which object is most likely to sink in water?", "options": ["Wooden stick", "Plastic bottle cap", "Cork", "Metal key"], "answer": 3, "explain": "Most solid metal objects sink in water."}, 
+  {"topic": "Materials", "q": "Which material is made from trees?", "options": ["Glass", "Steel", "Paper", "Plastic"], "answer": 2, "explain": "Paper is made from wood."}, 
+  {"topic": "Magnets", "q": "Which part of a bar magnet is the strongest?", "options": ["Its middle", "Its two ends", "Only its north end", "Every part is equal"], "answer": 1, "explain": "The poles, at the two ends, have the strongest pull."}, 
+  {"topic": "Magnets", "q": "A magnet that hangs freely comes to rest. In which direction does it point?", "options": ["North and south", "East and west", "Up and down", "A different way each time"], "answer": 0, "explain": "A freely hanging magnet lines up north and south, like a compass."}, 
+  {"topic": "Magnets", "q": "Which of these is a magnetic material?", "options": ["Copper", "Aluminium", "Gold", "Steel"], "answer": 3, "explain": "Iron, steel, nickel and cobalt are magnetic."}, 
+  {"topic": "Life cycles", "q": "How many stages are there in the life cycle of a grasshopper?", "options": ["2", "4", "3", "5"], "answer": 2, "explain": "The stages are egg, nymph and adult."}]}, {"id": "starter-6", "title": "P4 Science: Matter, light, heat and systems", "level": "P4", "subject": "Science", "questions": [
   {"topic": "Matter", "q": "Which state of matter has a definite volume but no definite shape?", "options": ["Solid", "Gas", "All of these states", "Liquid"], "answer": 3, "explain": "A liquid takes the shape of its container, but its volume stays the same."}, 
   {"topic": "Matter", "q": "Which of these is matter?", "options": ["Light", "Heat", "Air", "A shadow"], "answer": 2, "explain": "Matter has mass and takes up space. Air does both."}, 
   {"topic": "Light", "q": "How is a shadow formed?", "options": ["An object gives out light", "An object blocks light", "Light bends around an object", "Light passes through clear glass"], "answer": 1, "explain": "A shadow forms where light cannot reach because an object is in the way."}, 
@@ -2500,7 +2607,27 @@ const SEEDS = [{"id": "starter-1", "title": "P3 Math: Mixed review", "level": "P
   {"topic": "Heat", "q": "Which instrument measures temperature?", "options": ["Stopwatch", "Thermometer", "Measuring cylinder", "Beam balance"], "answer": 1, "explain": "A thermometer measures how hot or cold something is."}, 
   {"topic": "Plant parts", "q": "What do the roots of a plant do?", "options": ["Absorb water and hold the plant in place", "Make food using sunlight", "Attract insects", "Turn into fruits"], "answer": 0, "explain": "Roots take in water and mineral salts, and anchor the plant."}, 
   {"topic": "Digestion", "q": "Where does digestion begin?", "options": ["Stomach", "Small intestine", "Gullet", "Mouth"], "answer": 3, "explain": "Chewing and saliva start breaking food down in the mouth."}, 
-  {"topic": "Digestion", "q": "What does the large intestine mainly absorb?", "options": ["Digested food", "Air", "Water", "Saliva"], "answer": 2, "explain": "It absorbs water from the undigested food. Digested food is absorbed in the small intestine."}]}, {"id": "starter-7", "title": "P5 Science: Water, reproduction and electricity", "level": "P5", "subject": "Science", "questions": [
+  {"topic": "Digestion", "q": "What does the large intestine mainly absorb?", "options": ["Digested food", "Air", "Water", "Saliva"], "answer": 2, "explain": "It absorbs water from the undigested food. Digested food is absorbed in the small intestine."}, 
+  {"topic": "Matter", "q": "Which state of matter has a definite shape?", "options": ["Solid", "Liquid", "Gas", "None of these states"], "answer": 0, "explain": "Solids keep their shape. Liquids and gases do not."}, 
+  {"topic": "Matter", "q": "Which of these can be compressed into a smaller volume easily?", "options": ["Water", "Wood", "Stone", "Air"], "answer": 3, "explain": "A gas has no definite volume, so it can be compressed."}, 
+  {"topic": "Matter", "q": "What do we measure with a beam balance?", "options": ["Volume", "Temperature", "Mass", "Length"], "answer": 2, "explain": "A beam balance compares masses."}, 
+  {"topic": "Matter", "q": "50 cm³ of water is poured from a tall glass into a wide bowl. What is its volume now?", "options": ["More than 50 cm³", "50 cm³", "Less than 50 cm³", "0 cm³"], "answer": 1, "explain": "A liquid changes shape, but its volume stays the same."}, 
+  {"topic": "Light", "q": "Which of these is a source of light?", "options": ["The Sun", "The Moon", "A mirror", "A window"], "answer": 0, "explain": "The Sun gives out its own light. The Moon reflects sunlight."}, 
+  {"topic": "Light", "q": "Which object forms the darkest shadow?", "options": ["A clear plastic sheet", "A clear glass window", "A sheet of tracing paper", "A wooden board"], "answer": 3, "explain": "Wood lets no light pass through."}, 
+  {"topic": "Light", "q": "An object is moved closer to a torch. What happens to its shadow on the wall?", "options": ["It gets smaller", "It disappears", "It gets bigger", "It turns white"], "answer": 2, "explain": "Closer to the light, the object blocks more of it."}, 
+  {"topic": "Light", "q": "How does light travel?", "options": ["In circles", "In straight lines", "In curves around objects", "Only downwards"], "answer": 1, "explain": "That is why objects that block light form shadows."}, 
+  {"topic": "Heat", "q": "What usually happens to a metal ball when it is heated?", "options": ["It expands", "It contracts", "Its mass increases", "It loses heat"], "answer": 0, "explain": "Most matter expands when it gains heat."}, 
+  {"topic": "Heat", "q": "Why do cooking pots often have plastic handles?", "options": ["Plastic is a good conductor of heat", "Plastic is magnetic", "Plastic gives out heat", "Plastic is a poor conductor of heat"], "answer": 3, "explain": "Heat passes slowly through plastic, so the handle stays cooler."}, 
+  {"topic": "Heat", "q": "A hot drink is left on a table. Why does it become cooler?", "options": ["It gains heat from the surroundings", "It gains coldness from the air", "It loses heat to the surroundings", "Its mass increases"], "answer": 2, "explain": "Heat flows from the hotter drink to the cooler surroundings."}, 
+  {"topic": "Heat", "q": "What unit do we use for temperature?", "options": ["Kilogram", "Degree Celsius", "Litre", "Metre"], "answer": 1, "explain": "Temperature is measured in degrees Celsius (°C)."}, 
+  {"topic": "Plant parts", "q": "Which part of a plant makes most of its food?", "options": ["Leaves", "Roots", "Flowers", "Bark"], "answer": 0, "explain": "Leaves take in light to make food."}, 
+  {"topic": "Plant parts", "q": "What does the stem of a plant do?", "options": ["Absorbs water from the soil", "Makes seeds", "Attracts insects", "Holds up the leaves and carries water"], "answer": 3, "explain": "The stem supports the plant and carries water and food."}, 
+  {"topic": "Digestion", "q": "What is the correct order of the parts that food passes through?", "options": ["Mouth, stomach, gullet, small intestine", "Gullet, mouth, stomach, small intestine", "Mouth, gullet, stomach, small intestine", "Mouth, small intestine, stomach, gullet"], "answer": 2, "explain": "Food goes down the gullet to the stomach, then to the small intestine."}, 
+  {"topic": "Digestion", "q": "In which organ is digestion completed?", "options": ["Mouth", "Small intestine", "Stomach", "Large intestine"], "answer": 1, "explain": "Digested food is then absorbed there into the blood."}, 
+  {"topic": "Digestion", "q": "What does the gullet do?", "options": ["Moves food from the mouth to the stomach", "Absorbs water", "Pumps blood", "Chews food"], "answer": 0, "explain": "The gullet is a tube that pushes food down to the stomach."}, 
+  {"topic": "Human body", "q": "Which system supports the body and gives it shape?", "options": ["Digestive system", "Respiratory system", "Circulatory system", "Skeletal system"], "answer": 3, "explain": "The skeleton supports the body and protects organs."}, 
+  {"topic": "Human body", "q": "Which organs does the rib cage protect?", "options": ["Brain and eyes", "Stomach only", "Heart and lungs", "Large intestine"], "answer": 2, "explain": "The ribs form a cage around the heart and lungs."}, 
+  {"topic": "Human body", "q": "Which system works with the bones to help us move?", "options": ["Digestive system", "Muscular system", "Respiratory system", "Circulatory system"], "answer": 1, "explain": "Muscles pull on bones to move them."}]}, {"id": "starter-7", "title": "P5 Science: Water, reproduction and electricity", "level": "P5", "subject": "Science", "questions": [
   {"topic": "Water cycle", "q": "What is it called when water vapour changes into liquid water?", "options": ["Evaporation", "Melting", "Condensation", "Freezing"], "answer": 2, "explain": "Water vapour loses heat and condenses into water droplets."}, 
   {"topic": "Water cycle", "q": "On which day will wet clothes dry the fastest?", "options": ["Hot and still", "Hot and windy", "Cool and windy", "Cool and still"], "answer": 1, "explain": "Higher temperature and more wind both make water evaporate faster."}, 
   {"topic": "Water cycle", "q": "At what temperature does pure water usually boil at sea level?", "options": ["100°C", "0°C", "50°C", "37°C"], "answer": 0, "explain": "Pure water boils at 100°C and freezes at 0°C."}, 
@@ -2510,7 +2637,27 @@ const SEEDS = [{"id": "starter-1", "title": "P3 Math: Mixed review", "level": "P
   {"topic": "Human body", "q": "Which gas in the air do our bodies need when we breathe in?", "options": ["Oxygen", "Carbon dioxide", "Nitrogen", "Water vapour"], "answer": 0, "explain": "Our bodies use oxygen to release energy from food."}, 
   {"topic": "Plant transport", "q": "What do the water-carrying tubes in a plant do?", "options": ["Carry food from the leaves to the roots", "Take in air from the soil", "Make food for the plant", "Carry water from the roots to other parts"], "answer": 3, "explain": "Water-carrying tubes move water upwards from the roots. Food-carrying tubes move food from the leaves."}, 
   {"topic": "Electricity", "q": "Two bulbs are connected in series. One bulb fuses. What happens to the other?", "options": ["It gets brighter", "It stays the same", "It goes out", "It starts to blink"], "answer": 2, "explain": "In series there is only one path. The fused bulb breaks it, so no current flows."}, 
-  {"topic": "Electricity", "q": "Which object conducts electricity?", "options": ["Plastic ruler", "Copper wire", "Rubber glove", "Glass rod"], "answer": 1, "explain": "Copper is a metal, and metals are good conductors of electricity."}]}, {"id": "starter-8", "title": "P6 Science: Energy, forces and environment", "level": "P6", "subject": "Science", "questions": [
+  {"topic": "Electricity", "q": "Which object conducts electricity?", "options": ["Plastic ruler", "Copper wire", "Rubber glove", "Glass rod"], "answer": 1, "explain": "Copper is a metal, and metals are good conductors of electricity."}, 
+  {"topic": "Water cycle", "q": "What is the change from ice to water called?", "options": ["Freezing", "Boiling", "Condensation", "Melting"], "answer": 3, "explain": "Ice gains heat and melts."}, 
+  {"topic": "Water cycle", "q": "What forms on the outside of a glass of iced water?", "options": ["Water that leaked through the glass", "Melted glass", "Water droplets from the air", "Salt"], "answer": 2, "explain": "Water vapour in the air touches the cold glass, loses heat and condenses."}, 
+  {"topic": "Water cycle", "q": "What are clouds mainly made of?", "options": ["Smoke", "Tiny water droplets", "Cotton", "Oxygen"], "answer": 1, "explain": "Water vapour cools and condenses into tiny droplets."}, 
+  {"topic": "Water cycle", "q": "Water in a puddle slowly turns into water vapour on a warm day. What is this change called?", "options": ["Evaporation", "Condensation", "Freezing", "Melting"], "answer": 0, "explain": "Water gains heat and evaporates."}, 
+  {"topic": "Water cycle", "q": "Two towels are equally wet. One is spread out and one is folded. Which dries faster?", "options": ["The one that is folded", "They dry at the same time", "Neither will dry", "The one that is spread out"], "answer": 3, "explain": "More surface touches the air, so water evaporates faster."}, 
+  {"topic": "Water cycle", "q": "What happens to the temperature of pure water while it is boiling?", "options": ["It keeps rising", "It falls", "It stays the same", "It drops to 0°C"], "answer": 2, "explain": "While water boils, its temperature stays at 100°C."}, 
+  {"topic": "Plant reproduction", "q": "Which part of a flower produces pollen?", "options": ["Ovary", "Anther", "Stigma", "Petal"], "answer": 1, "explain": "The anther is the male part that makes pollen."}, 
+  {"topic": "Plant reproduction", "q": "Coconuts are fibrous and can float. How are they dispersed?", "options": ["By water", "By wind", "By splitting", "By animals eating them"], "answer": 0, "explain": "The fibrous husk traps air and helps the fruit float."}, 
+  {"topic": "Plant reproduction", "q": "Seeds with wing-like parts are usually dispersed by what?", "options": ["Water", "Splitting", "Animals", "Wind"], "answer": 3, "explain": "The wing-like part helps the seed stay in the air for longer."}, 
+  {"topic": "Plant reproduction", "q": "What do most seeds need to start germinating?", "options": ["Soil, light and wind", "Only sunlight", "Water, air and warmth", "Fertiliser and soil"], "answer": 2, "explain": "Most seeds can germinate without soil or light."}, 
+  {"topic": "Plant reproduction", "q": "Why do some flowers have bright petals and a sweet smell?", "options": ["To make food", "To attract insects", "To absorb water", "To keep birds away"], "answer": 1, "explain": "Insects visit the flowers and carry pollen between them."}, 
+  {"topic": "Human reproduction", "q": "Where does a baby develop before it is born?", "options": ["Womb", "Stomach", "Lungs", "Heart"], "answer": 0, "explain": "The fertilised egg develops into a baby in the womb."}, 
+  {"topic": "Human body", "q": "Which organs take in oxygen from the air we breathe?", "options": ["Kidneys", "Stomach", "Muscles", "Lungs"], "answer": 3, "explain": "Oxygen passes from the lungs into the blood."}, 
+  {"topic": "Human body", "q": "Which gas is there more of in the air we breathe out than in the air we breathe in?", "options": ["Oxygen", "Nitrogen", "Carbon dioxide", "Helium"], "answer": 2, "explain": "Our bodies produce carbon dioxide, and we breathe it out."}, 
+  {"topic": "Human body", "q": "What does blood carry to all parts of the body?", "options": ["Only water", "Oxygen and digested food", "Undigested food", "Pollen"], "answer": 1, "explain": "Body cells need oxygen and digested food."}, 
+  {"topic": "Human body", "q": "What happens to your heartbeat when you run?", "options": ["It becomes faster", "It becomes slower", "It stops", "It does not change"], "answer": 0, "explain": "Your muscles need more oxygen, so the heart pumps faster."}, 
+  {"topic": "Plant transport", "q": "Which tubes carry food made in the leaves to other parts of a plant?", "options": ["Water-carrying tubes", "Roots", "Windpipe", "Food-carrying tubes"], "answer": 3, "explain": "Water-carrying tubes carry water and mineral salts instead."}, 
+  {"topic": "Electricity", "q": "What must a circuit have for a bulb to light up?", "options": ["An open switch", "A plastic wire", "A closed path and a source of electricity", "Two batteries that face each other"], "answer": 2, "explain": "Current flows only when there are no gaps in the circuit."}, 
+  {"topic": "Electricity", "q": "What happens when a switch in a circuit is opened?", "options": ["The bulb gets brighter", "The current stops", "The battery recharges", "The wires melt"], "answer": 1, "explain": "An open switch leaves a gap in the circuit."}, 
+  {"topic": "Electricity", "q": "Two bulbs are connected in parallel. One fuses. What happens to the other?", "options": ["It stays lit", "It goes out", "It fuses too", "It blinks"], "answer": 0, "explain": "In parallel, each bulb has its own path."}]}, {"id": "starter-8", "title": "P6 Science: Energy, forces and environment", "level": "P6", "subject": "Science", "questions": [
   {"topic": "Photosynthesis", "q": "Which gas do plants take in for photosynthesis?", "options": ["Oxygen", "Carbon dioxide", "Nitrogen", "Hydrogen"], "answer": 1, "explain": "Plants use carbon dioxide, water and light energy to make food."}, 
   {"topic": "Food chains", "q": "Which of these is a food producer?", "options": ["Grass", "Grasshopper", "Frog", "Snake"], "answer": 0, "explain": "Producers make their own food by photosynthesis."}, 
   {"topic": "Food chains", "q": "Grass → grasshopper → frog → snake. If all the frogs die, what happens to the grasshoppers at first?", "options": ["Their number decreases", "Nothing changes", "They start to eat snakes", "Their number increases"], "answer": 3, "explain": "Fewer animals are eating the grasshoppers, so more of them survive."}, 
@@ -2520,7 +2667,27 @@ const SEEDS = [{"id": "starter-1", "title": "P3 Math: Mixed review", "level": "P
   {"topic": "Energy", "q": "What kind of energy does every moving object have?", "options": ["Chemical energy", "Electrical energy", "Elastic potential energy", "Kinetic energy"], "answer": 3, "explain": "Kinetic energy is the energy of movement."}, 
   {"topic": "Forces", "q": "Which force pulls objects towards the Earth?", "options": ["Frictional force", "Magnetic force", "Gravitational force", "Elastic spring force"], "answer": 2, "explain": "Gravity pulls everything towards the centre of the Earth."}, 
   {"topic": "Forces", "q": "A ball rolling on grass slows down. Which force acts against its motion?", "options": ["Gravitational force", "Friction", "Magnetic force", "Elastic spring force"], "answer": 1, "explain": "Friction between the ball and the grass opposes the motion."}, 
-  {"topic": "Forces", "q": "Which action reduces friction?", "options": ["Oiling a door hinge", "Wearing shoes with grooved soles", "Putting sand on an icy path", "Using a rubber grip"], "answer": 0, "explain": "Oil forms a slippery layer between surfaces. The others increase friction."}]}];
+  {"topic": "Forces", "q": "Which action reduces friction?", "options": ["Oiling a door hinge", "Wearing shoes with grooved soles", "Putting sand on an icy path", "Using a rubber grip"], "answer": 0, "explain": "Oil forms a slippery layer between surfaces. The others increase friction."}, 
+  {"topic": "Photosynthesis", "q": "What do plants need light for?", "options": ["To absorb water", "To hold the soil", "To make food", "To make seeds fall"], "answer": 2, "explain": "Plants use light energy in photosynthesis."}, 
+  {"topic": "Photosynthesis", "q": "Which gas do plants give out during photosynthesis?", "options": ["Carbon dioxide", "Oxygen", "Nitrogen", "Hydrogen"], "answer": 1, "explain": "Photosynthesis makes sugar and oxygen."}, 
+  {"topic": "Photosynthesis", "q": "What is the green substance in leaves that traps light?", "options": ["Chlorophyll", "Starch", "Sugar", "Iodine"], "answer": 0, "explain": "Chlorophyll gives leaves their green colour."}, 
+  {"topic": "Photosynthesis", "q": "Iodine turns dark blue on a leaf. What is in the leaf?", "options": ["Water", "Oxygen", "Salt", "Starch"], "answer": 3, "explain": "Iodine solution turns dark blue when starch is present."}, 
+  {"topic": "Food chains", "q": "Where does the energy in most food chains come from?", "options": ["The soil", "The Moon", "The Sun", "The wind"], "answer": 2, "explain": "Plants use light energy from the Sun to make food."}, 
+  {"topic": "Food chains", "q": "What do we call an animal that eats only plants?", "options": ["Carnivore", "Herbivore", "Omnivore", "Producer"], "answer": 1, "explain": "Omnivores eat both plants and animals."}, 
+  {"topic": "Food chains", "q": "What do decomposers such as bacteria and fungi do?", "options": ["Break down dead matter", "Make food from light", "Hunt other animals", "Produce rain"], "answer": 0, "explain": "They return useful substances to the soil."}, 
+  {"topic": "Environment", "q": "What do we call all the organisms of the same kind living in one place?", "options": ["A habitat", "A food chain", "A producer", "A population"], "answer": 3, "explain": "Different populations living together form a community."}, 
+  {"topic": "Environment", "q": "Which gas in the air increases when we burn a lot of fuel?", "options": ["Oxygen", "Helium", "Carbon dioxide", "Hydrogen"], "answer": 2, "explain": "Extra carbon dioxide traps more heat and warms the Earth."}, 
+  {"topic": "Environment", "q": "Which action helps to reduce waste?", "options": ["Throwing away good clothes", "Using a refillable bottle", "Leaving the lights on", "Using more plastic bags"], "answer": 1, "explain": "Reusing things means we throw less away."}, 
+  {"topic": "Adaptations", "q": "Why does a polar bear have a thick layer of fat?", "options": ["To reduce heat loss", "To see better", "To run faster", "To attract prey"], "answer": 0, "explain": "Fat is a poor conductor of heat, so it keeps the bear warm."}, 
+  {"topic": "Adaptations", "q": "Why are the feet of a duck webbed?", "options": ["To climb trees", "To catch insects", "To dig holes", "To push more water when swimming"], "answer": 3, "explain": "Webbed feet work like paddles."}, 
+  {"topic": "Adaptations", "q": "A stick insect looks like a twig. How does this help it?", "options": ["It can fly faster", "It can store water", "Predators cannot spot it easily", "It can make its own food"], "answer": 2, "explain": "Blending in with the surroundings is called camouflage."}, 
+  {"topic": "Energy", "q": "What energy change takes place in a torch when it is switched on?", "options": ["Light to chemical to sound", "Chemical to electrical to light", "Kinetic to light to sound", "Heat to chemical to kinetic"], "answer": 1, "explain": "The battery stores chemical energy. Heat is also given out."}, 
+  {"topic": "Energy", "q": "Which object has the most gravitational potential energy?", "options": ["A ball on the 10th floor", "The same ball on the 5th floor", "The same ball on the 1st floor", "The same ball on the ground"], "answer": 0, "explain": "The higher an object is, the more gravitational potential energy it has."}, 
+  {"topic": "Energy", "q": "What form of energy is stored in food?", "options": ["Sound energy", "Kinetic energy", "Light energy", "Chemical potential energy"], "answer": 3, "explain": "Our bodies change it into other forms, such as kinetic energy."}, 
+  {"topic": "Energy", "q": "What is the main energy change when a ball rolls down a slope?", "options": ["Kinetic to chemical", "Light to kinetic", "Gravitational potential to kinetic", "Sound to gravitational potential"], "answer": 2, "explain": "It loses height and gains speed."}, 
+  {"topic": "Forces", "q": "What can a force do to an object?", "options": ["Change its colour only", "Change its shape or movement", "Make it living", "Remove all its mass"], "answer": 1, "explain": "A push or pull can move, stop, turn or squash an object."}, 
+  {"topic": "Forces", "q": "A spring is 10 cm long. It is 12 cm long with a 100 g load. How long is it likely to be with a 200 g load?", "options": ["14 cm", "12 cm", "24 cm", "20 cm"], "answer": 0, "explain": "Each 100 g stretches it by 2 cm."}, 
+  {"topic": "Forces", "q": "Why do the soles of sports shoes have grooves?", "options": ["To reduce friction", "To make them lighter only", "To store energy", "To increase friction"], "answer": 3, "explain": "More friction gives a better grip, so you do not slip."}]}];
 
 // ================= Shared helpers =================
 // Builds an element. Text always goes in as text, so names and questions can never run as code.
@@ -2558,17 +2725,21 @@ function chestArt(open, tint) {
 
 // ================= Cloud Climb: the world and its physics =================
 // Every student gets the same mountain, built from the game code. Heights are in world units; 10 units = 1 m.
-const CLIMB = { W: 2300, G: 2100, RUN: 370, JUMP: 920, AIR: 800, BOUNCE: 1330, STAGE: 960, JUMP_COST: 12, RUN_COST: 1 / 70, GAIN: 100, HALF: 20, START: 420 };
-const CAMPS = ['Hawker Market', 'Treetop Garden', 'Rooftop City', 'Kite Clouds', 'Storm Lab', 'Schoolbag Sky', 'Star Station', 'Crystal Comet', 'Moon Summit'];
+const CLIMB = { W: 2300, G: 2100, RUN: 370, JUMP: 920, AIR: 800, BOUNCE: 1330, STAGE: 2400, JUMP_COST: 12, RUN_COST: 1 / 70, GAIN: 100, HALF: 20, START: 420 };
+const CAMPS = ['Hawker Market', 'Playground Park', 'Treetop Garden', 'Rooftop City', 'Kite Clouds', 'Storm Lab', 'Schoolbag Sky', 'Music Hall', 'Star Station', 'Crystal Comet', 'Moon Summit'];
+const GAPS = [25, 48, 68, 128, 156, 165, 172, 179, 185, 190];        // how far apart things are, level by level
+const levelOf = y => Math.min(CAMPS.length - 1, Math.floor((y + 1) / CLIMB.STAGE) + 1);
 const CLIMB_TOP = CLIMB.STAGE * (CAMPS.length - 1);
 // Things to stand on in each world: name and width. Ramps slope up or down.
 const THINGS = [
   { flat: [['steamer', 150], ['bowl', 140], ['cup', 96], ['cart', 230]], ramp: ['chopsticks', 240] },
+  { flat: [['tyres', 140], ['bucket', 110], ['roundabout', 180], ['climber', 170]], ramp: ['slide', 240] },
   { flat: [['log', 180], ['mushroom', 150], ['pot', 100], ['birdhouse', 116]], ramp: ['leaf', 220] },
   { flat: [['bricks', 180], ['tank', 124], ['aircon', 128], ['bricks', 180]], ramp: ['laundry', 240] },
   { flat: [['puff', 190], ['balloon', 140], ['plane', 170], ['puff', 190]], ramp: ['kite', 210] },
   { flat: [['battery', 176], ['beaker', 108], ['magnet', 140], ['gear', 120]], ramp: ['tube', 230] },
   { flat: [['books', 170], ['eraser', 132], ['bag', 122], ['ruler', 210]], ramp: ['pencil', 240] },
+  { flat: [['drum', 136], ['piano', 210], ['speaker', 112], ['xylophone', 180]], ramp: ['guitar', 240] },
   { flat: [['asteroid', 146], ['satellite', 200], ['rocket', 190], ['asteroid', 146]], ramp: ['panel', 210] },
   { flat: [['crystal', 118], ['planet', 124], ['moonrock', 150], ['crystal', 118]], ramp: ['comet', 210] }
 ];
@@ -2579,24 +2750,26 @@ function climbLevel(seed) {
   const out = [camp(0)];
   let x = CLIMB.START, dir = 1, n = 0;
   for (let s = 0; s < CAMPS.length - 1; s++) {
-    const rows = s < 3 ? 8 : s < 6 ? 7 : 6, step = CLIMB.STAGE / (rows + 1), base = s * CLIMB.STAGE, set = THINGS[s];
+    // k runs from 0 on level 1 to 1 on level 10. Everything below gets harder with it.
+    const k = s / (CAMPS.length - 2), rows = Math.round(CLIMB.STAGE / (103 + 26 * k)) - 1, step = CLIMB.STAGE / (rows + 1), base = s * CLIMB.STAGE, set = THINGS[s];
     let last = null, was = '';
     for (let i = 1; i <= rows; i++) {
-      const tilt = i > 1 && i < rows && was !== 'ramp' && r() < .3;
+      const tilt = i > 1 && i < rows && was !== 'ramp' && r() < .28;
       let thing = tilt ? set.ramp : set.flat[Math.floor(r() * set.flat.length)];
       if (!tilt && thing[0] === was) thing = set.flat[(set.flat.indexOf(thing) + 1) % set.flat.length];
-      const w = thing[1], y = base + step * i + (r() - .5) * 14;
-      if (r() < .16) dir = -dir;
-      const away = last ? last.w / 2 + w / 2 + 55 + s * 10 + r() * 55 : 230 + r() * 60;
-      if (x + dir * away < w / 2 + 110 || x + dir * away > CLIMB.W - w / 2 - 110) dir = -dir;
+      const w = (thing[1] + 150) / 2 * (1.14 - .44 * k), size = w / thing[1], y = base + step * i + (r() - .5) * 14;
+      if (r() < .12) dir = -dir;
+      const plain = i > 1 && !tilt && last.kind === 'step' && !last.amp;                     // never two tricky ones in a row
+      const moves = plain && s >= 1 && r() < .08 + .42 * k, amp = moves ? 40 + 38 * k : 0, breaks = plain && !moves && s >= 3 && r() < .1 + .6 * (k - .3);
+      const away = last ? last.w / 2 + w / 2 + GAPS[s] + r() * 60 : 220 + r() * 60;
+      if (x + dir * away < w / 2 + 130 || x + dir * away > CLIMB.W - w / 2 - 130) dir = -dir;
       x += dir * away;
-      const moves = !tilt && s >= 2 && i > 1 && r() < .26, amp = moves ? 55 : 0;
-      last = { x, y, w, stage: s, kind: 'step', art: thing[0], slope: tilt ? dir * (.2 + r() * .08) : 0, amp, sp: 1 + r() * .5, ph: r() * 6.28, path: true, n: n++, dir };
+      last = { x, y, w, size, stage: s, kind: breaks ? 'crumble' : 'step', art: thing[0], slope: tilt ? dir * (.14 + .16 * k + r() * .05) : 0, amp, sp: .8 + .8 * k + r() * .4, ph: r() * 6.28, path: true, n: n++, dir };
       was = tilt ? 'ramp' : thing[0];
       out.push(last);
-      if (r() < .5) {                                   // spare things to explore, some of them bouncy
+      if (r() < .5 - .35 * k) {                          // spare things to explore, some of them bouncy; fewer higher up
         const bouncy = r() < .4, b = bouncy ? ['jelly', 124] : set.flat[Math.floor(r() * set.flat.length)], side = x - dir * (w / 2 + b[1] / 2 + 330 + r() * 300);
-        if (side > 120 && side < CLIMB.W - 120) out.push({ x: side, y: y + (r() - .5) * 40, w: b[1], stage: s, kind: bouncy ? 'spring' : 'step', art: b[0], slope: 0, amp: 0, sp: 0, ph: 0 });
+        if (side > 120 && side < CLIMB.W - 120) out.push({ x: side, y: y + (r() - .5) * 40, w: b[1], size: 1, stage: s, kind: bouncy ? 'spring' : 'step', art: b[0], slope: 0, amp: 0, sp: 0, ph: 0 });
       }
     }
     out.push(camp(s + 1));
@@ -2605,11 +2778,16 @@ function climbLevel(seed) {
 }
 const platX = (p, t) => p.amp ? p.x + p.amp * Math.sin(t * p.sp + p.ph) : p.x;
 const topAt = (p, x, t) => p.slope ? p.y + p.slope * Math.max(-p.w / 2, Math.min(p.w / 2, x - platX(p, t))) : p.y;
-const newClimber = (x = CLIMB.START, y = 0) => ({ x, y, vx: 0, vy: 0, t: 0, on: null, air: true, coyote: 0, want: 0, energy: 0, used: 0, face: 1, event: '', hit: null });
+const newClimber = (x = CLIMB.START, y = 0) => ({ x, y, vx: 0, vy: 0, t: 0, on: null, air: true, coyote: 0, want: 0, energy: 0, used: 0, face: 1, event: '', hit: null, broke: new Map() });
+// Cracked things hold for a moment, drop away, then come back.
+const HOLD = .85, AWAY = 2.6;
+const crackAge = (c, p) => c.broke.has(p) ? c.t - c.broke.get(p) : -1;
+const isGone = (c, p) => { const a = crackAge(c, p); return a > HOLD && a < HOLD + AWAY; };
 // One small step of time. dir is -1, 0 or 1; jump is true on the moment of pressing.
 function climbStep(c, level, dir, jump, dt) {
   const K = CLIMB, spend = n => { n = Math.min(n, c.energy); c.energy -= n; c.used += n; };
   c.event = '';
+  if (c.on && c.on.kind === 'crumble') { const a = crackAge(c, c.on); if (a < 0 || a > HOLD + AWAY) c.broke.set(c.on, c.t); else if (a > HOLD) c.on = null; }
   if (c.on) c.x += platX(c.on, c.t + dt) - platX(c.on, c.t);
   c.t += dt;
   if (c.on && c.energy < .5) dir = 0;                    // out of energy: stand still, but always finish a jump
@@ -2633,7 +2811,7 @@ function climbStep(c, level, dir, jump, dt) {
   const from = c.y; c.y += c.vy * dt;
   let hit = null, at = 0;
   for (const p of level) {
-    if (Math.abs(p.y - c.y) > 110 || Math.abs(c.x - platX(p, c.t)) > p.w / 2 + 12) continue;
+    if (Math.abs(p.y - c.y) > 110 || Math.abs(c.x - platX(p, c.t)) > p.w / 2 + 12 || (p.kind === 'crumble' && isGone(c, p))) continue;
     const now = topAt(p, c.x, c.t), before = topAt(p, old, c.t - dt);
     if (c.vy <= (p.slope ? 60 : 0) && from >= before - .01 && c.y <= now && (!hit || now > at)) { hit = p; at = now; }
   }
@@ -2756,8 +2934,10 @@ class Game {
   setPhase(p, phase) { p.phase = phase; p.key++; }
 
   nextQuestion(p) {
+    // Every question comes out once, in random order, before any repeats. The next round starts with the ones missed.
     if (!p.queue.length) {
-      p.queue = shuffle(this.questions.map((_, i) => i));
+      const now = new Map(p.answers.map(a => [a.q, a.ok])), all = shuffle(this.questions.map((_, i) => i));
+      p.queue = [...all.filter(i => now.get(i) === false), ...all.filter(i => now.get(i) !== false)];
       if (p.queue.length > 1 && p.queue[0] === p.last) p.queue.push(p.queue.shift());
     }
     p.qi = p.queue.shift();
@@ -2800,10 +2980,6 @@ class Game {
       this.setPhase(p, 'chest');
     } else {
       p.streak = 0;
-      // Bring a missed question back soon.
-      const at = p.queue.indexOf(p.qi);
-      if (at >= 0) p.queue.splice(at, 1);
-      p.queue.splice(Math.min(3, p.queue.length), 0, p.qi);
       p.picked = picked;
       p.waitUntil = Date.now() + WRONG_WAIT;
       this.setPhase(p, 'wrong');
@@ -2813,14 +2989,14 @@ class Game {
   height(p) { p.gold = Math.floor(p.top / 10) + p.bonus; }
   climbed(p, m) {
     if (this.mode !== 'climb' || ![m.x, m.y, m.top, m.used].every(Number.isFinite)) return;
-    const now = Date.now(), most = p.top + 200 + (now - p.posAt) * 1.3, before = Math.floor(p.top / CLIMB.STAGE);
+    const now = Date.now(), most = p.top + 200 + (now - p.posAt) * 1.3, before = Math.floor((p.top + 1) / CLIMB.STAGE);
     p.px = Math.max(0, Math.min(CLIMB.W, m.x)); p.py = Math.max(0, Math.min(CLIMB_TOP + 400, m.y));
     p.used = Math.max(p.used, Math.min(m.used, p.earned));
     // Nobody can gain height faster than the game allows, or without earning any energy.
     if (p.earned) p.top = Math.max(p.top, Math.min(m.top, most, CLIMB_TOP));
-    p.posAt = now; p.lastAt = now; this.height(p);
-    const stage = Math.floor(p.top / CLIMB.STAGE);
-    if (stage > before) this.say(`${p.name} reached ${CAMPS[stage]}`);
+    p.posAt = now; p.lastAt = now; p.at = Number(m.at) || 0; p.ask = m.ask ? 1 : 0; this.height(p);
+    const stage = Math.floor((p.top + 1) / CLIMB.STAGE);
+    if (stage > before) this.say(stage >= CAMPS.length - 1 ? `${p.name} reached the ${CAMPS[stage]}!` : `${p.name} reached level ${stage + 1}: ${CAMPS[stage]}`);
     this.touch();
   }
   climbers() { return [...this.players.values()].filter(p => p.send).map(p => [p.id, p.name, Math.round(p.px), Math.round(p.py)]); }
@@ -2925,6 +3101,7 @@ class Game {
           id: p.id, name: p.name, gold: p.gold, online: !!p.send, streak: p.streak,
           answered: p.answers.length, correct: p.answers.filter(a => a.ok).length,
           mastered: [...latest.values()].filter(Boolean).length,
+          ...(this.mode === 'climb' && { px: p.px, py: p.py, top: p.top, earned: p.earned, used: p.used, ask: p.ask, phase: p.phase, q: this.state === 'playing' && this.questions[p.qi] ? this.questions[p.qi].q : '' }),
           recent: p.answers.slice(-8).map(a => a.ok ? 1 : 0), idle: Math.round((now - p.lastAt) / 1000)
         };
       }),
@@ -3131,7 +3308,8 @@ const Host = (() => {
   let game = null, link = null, online = false, dirty = false, pushing = false, saveError = '';
   const watchers = new Set();
   const screens = 'BroadcastChannel' in window ? new BroadcastChannel('treasure-tide') : null;
-  const sets = () => load('tt-sets', null) || SEEDS, classes = () => load('tt-classes', []), reports = () => load('tt-reports', []);
+  const fresh = list => list.map(s => { const n = SEEDS.find(x => x.id === s.id); return n && s.questions.length === 10 && s.questions.every(q => n.questions.some(x => x.q === q.q && x.options[x.answer] === q.options[q.answer])) ? { ...n, title: s.title } : s; });
+  const sets = () => { const l = load('tt-sets', null); return l ? fresh(l) : SEEDS; }, classes = () => load('tt-classes', []), reports = () => load('tt-reports', []);
   const get = (list, id, what) => { const x = list.find(x => x.id === id); if (!x) throw new Bad(what + ' not found.'); return x; };
   const running = () => game && game.state !== 'ended';
 
@@ -3166,7 +3344,7 @@ const Host = (() => {
     } catch (e) { saveError = e.message; }
   }
   setInterval(() => { if (dirty) snapshot(); }, 1500);
-  let wasAt = '';
+  let wasAt = '', watching = null;
   setInterval(() => {                       // tell climbers where their classmates are
     if (!game || game.mode !== 'climb' || game.state !== 'playing') return;
     const all = game.climbers(), now = JSON.stringify(all);
@@ -3244,7 +3422,7 @@ const Host = (() => {
       if (p && p !== q && p.send === send) p.send = null;
       if (q.send && q.send !== send) { q.send({ t: 'moved' }); q.close(); }
       p = q; p.send = send; p.close = shut;
-      send({ t: 'joined', token: p.token, code: g.code }); g.sendTo(p); g.touch();
+      send({ t: 'joined', token: p.token, code: g.code }); g.sendTo(p); g.touch(); if (p.id === watching) p.send({ t: 'watch', on: true });
     };
     conn.on('close', shut);
     conn.on('data', raw => {
@@ -3276,6 +3454,10 @@ const Host = (() => {
     if (!game) return;
     if (['start', 'pause', 'resume', 'end'].includes(m.t)) game[m.t]();
     if (m.t === 'remove') { const p = game.players.get(m.id); if (!p) return; game.players.delete(p.id); if (p.send) { p.send({ t: 'removed' }); p.close(); } game.touch(); }
+    if (m.t === 'watch') {                  // the watched student reports more often, so the teacher sees smooth movement
+      const old = game.players.get(watching); watching = m.id; const p = game.players.get(m.id);
+      if (old && old.send) old.send({ t: 'watch', on: false }); if (p && p.send) p.send({ t: 'watch', on: true });
+    }
     if (m.t === 'save') { game.filed = false; finish(game); push(); }
   }
   if (screens) screens.onmessage = e => { if (e.data && e.data.hello && game) push(); };
@@ -3313,7 +3495,7 @@ const Host = (() => {
     throw new Bad('Not found.');
   }
   return {
-    call, restore, running,
+    call, restore, running, player: id => game && game.players.get(id), players: () => game ? [...game.players.values()] : [],
     watch(code, { message }) {
       if (!game || game.code !== code) { setTimeout(() => message({ t: 'gone' })); return { send() {}, stop() {} }; }
       watchers.add(message); push();
@@ -3357,6 +3539,7 @@ const Art = (() => {
   const curve = (d, c, e) => { const p = new Path2D(d); if (c) { g.fillStyle = c; g.fill(p); } if (e !== 0) { line(e || 4.5); g.stroke(p); } };
   const word = (t, x, y, size, c, edge = 5) => { g.font = `900 ${size}px ui-rounded, "SF Pro Rounded", system-ui, sans-serif`; g.textAlign = 'center'; if (edge) { line(edge); g.strokeText(t, x, y); } g.fillStyle = c; g.fillText(t, x, y); };
 
+  const Art_star = (x, y, r, c) => { g.beginPath(); for (let i = 0; i < 10; i++) { const k = i % 2 ? r * .48 : r; g.lineTo(x + Math.sin(i * .628) * k, y - Math.cos(i * .628) * k); } g.closePath(); fill(c, 3); };
   const DRAW = {
     // Hawker Market
     steamer: [150, 84, () => { for (const y of [42, 8]) { box(4, y, 142, 38, 9, '#e0a95c'); shade(4, y + 24, 142, 14, 8); seg([[6, y + 13], [144, y + 13]], 3, '#a86f2e'); for (let x = 22; x < 140; x += 21) seg([[x, y + 17], [x, y + 34]], 2.5, '#b87f3c'); } box(0, 0, 150, 14, 7, '#f3cd8b'); shine(10, 3, 80, 4); }],
@@ -3365,6 +3548,12 @@ const Art = (() => {
     cart: [230, 156, () => { for (const x of [26, 196]) box(x, 20, 9, 64, 2, '#8c5a34'); box(14, 82, 202, 48, 7, '#1fa39a'); shade(14, 112, 202, 18, 6); box(8, 74, 214, 13, 5, '#f0c987'); for (const [x, c] of [[62, '#ff8f5a'], [112, '#fff3d6'], [160, '#ffcf4a']]) { curve(`M${x - 18} 58Q${x} 86 ${x + 18} 58Z`, c, 3.5); } word('MEE', 115, 114, 24, '#ffe9a8'); for (const x of [58, 172]) { oval(x, 134, 19, 19, '#8c5a34'); oval(x, 134, 7, 7, '#f0c987', 3); } box(0, 0, 230, 22, 8, '#ff6b4a'); for (let i = 0; i < 6; i++) curve(`M${3 + i * 37.5} 21h37q0 19-18.5 19t-18.5-19z`, i % 2 ? '#fff4de' : '#ff6b4a', 3.5); shine(10, 5, 150, 5); }],
     chopsticks: [240, 30, () => { for (const [y, c] of [[13, '#a62f2a'], [0, '#d9453d']]) { poly([[0, y], [238, y + 2], [238, y + 11], [0, y + 14]], c, 4); box(12, y + 1, 34, 11, 0, '#ffc83d', 0); seg([[12, y + 1], [12, y + 12]], 2.5); seg([[46, y + 1], [46, y + 12]], 2.5); } shine(58, 3, 150, 3); }],
     jelly: [124, 58, () => { ['#ff7fa8', '#fff1f4', '#63cf8a', '#fff1f4', '#ff7fa8'].forEach((c, i) => box(6 - (i > 2 ? 2 : 0), 4 + i * 10, 112 + (i > 2 ? 4 : 0), 13, i ? 3 : 8, c, 3)); g.beginPath(); g.roundRect(4, 2, 116, 54, 11); line(4.5); g.stroke(); shine(14, 7, 60, 5, 3, .7); }],
+    // Playground Park
+    tyres: [140, 82, () => { for (const [y, c] of [[42, '#3d4757'], [2, '#4a5568']]) { box(3, y, 134, 38, 19, c); for (let x = 20; x < 130; x += 18) seg([[x, y + 11], [x - 5, y + 28]], 4, '#222b38'); } box(0, 0, 140, 13, 6, '#ffcf3f'); shine(12, 3, 76, 4); }],
+    bucket: [110, 100, () => { curve('M10 30Q55 -34 100 30', null, 5); poly([[6, 14], [104, 14], [90, 94], [20, 94]], '#ff5f57'); poly([[82, 16], [102, 16], [89, 92], [74, 92]], 'rgba(12,20,40,.14)', 0); Art_star(54, 54, 18, '#ffe25a'); curve('M2 14Q8 -1 24 0H86Q102 -1 108 14Z', '#f2d08a'); }],
+    roundabout: [180, 76, () => { box(80, 30, 20, 40, 3, '#8794a5'); oval(90, 70, 40, 6, '#5c6b7c'); box(4, 6, 172, 30, 10, '#36b5d8'); for (let i = 0; i < 5; i++) box(10 + i * 34, 12, 17, 24, 2, i % 2 ? '#ffe25a' : '#ff7f66', 0); g.beginPath(); g.roundRect(4, 6, 172, 30, 10); line(); g.stroke(); box(0, 0, 180, 12, 6, '#8be3f7'); }],
+    climber: [170, 108, () => { for (const x of [8, 82, 154]) seg([[x, 4], [x, 104]], 11); for (const x of [8, 82, 154]) seg([[x, 4], [x, 104]], 5, '#ff8a3c'); for (const y of [42, 76]) { seg([[8, y], [154, y]], 10); seg([[8, y], [154, y]], 4.5, '#ffd23e'); } box(0, 0, 170, 13, 6, '#5fd36a'); shine(12, 3, 90, 4); }],
+    slide: [240, 34, () => { box(0, 0, 240, 28, 13, '#ff6fa5'); box(10, 9, 220, 9, 4, '#ffb3d0', 0); shine(20, 4, 150, 4); for (const x of [60, 120, 180]) seg([[x, 20], [x, 27]], 3, '#c33d74'); }],
     // Treetop Garden
     log: [180, 62, () => { box(4, 3, 172, 54, 24, '#9a6238'); shade(20, 38, 140, 18, 10); seg([[40, 24], [92, 24]], 3, '#6d4122'); seg([[74, 40], [138, 40]], 3, '#6d4122'); box(2, 0, 176, 15, 7, '#69c552'); for (const x of [34, 78, 128]) curve(`M${x} 13q5 15 10 0z`, '#69c552', 3); oval(162, 34, 14, 22, '#e2b27c'); oval(162, 34, 7, 12, null, 2.5); }],
     mushroom: [150, 104, () => { curve('M54 44Q58 84 46 98H104Q92 84 96 44Z', '#fff0d8'); shade(82, 50, 12, 46, 5, .1); curve('M2 40Q6 2 48 0H102Q144 2 148 40Q148 56 75 56T2 40Z', '#ef4f56'); for (const [x, y, a] of [[36, 26, 11], [76, 18, 9], [112, 30, 12]]) oval(x, y, a, a * .75, '#fff', 3); }],
@@ -3393,6 +3582,12 @@ const Art = (() => {
     bag: [122, 124, () => { curve('M40 4Q42 -2 61 -2T82 4', null, 9); box(6, 6, 110, 112, 22, '#7b5be0'); box(0, 0, 122, 16, 8, '#9a80f2'); box(20, 58, 82, 48, 10, '#ffb936'); seg([[20, 74], [102, 74]], 3.5); box(54, 68, 14, 16, 4, '#fff', 3); box(28, 24, 66, 20, 8, '#6546c6', 3); }],
     ruler: [210, 38, () => { box(0, 0, 210, 34, 5, '#ffd95c'); for (let i = 1; i < 20; i++) seg([[i * 10.3, 2], [i * 10.3, i % 5 ? 11 : 19]], 2.5); shade(4, 24, 202, 8, 3, .1); }],
     pencil: [240, 32, () => { box(0, 0, 26, 28, 7, '#ff8fab'); box(22, 0, 16, 28, 0, '#c4ced6', 3.5); box(36, 0, 164, 28, 0, '#ffc22e'); shade(36, 18, 164, 9, 0); poly([[200, 0], [238, 13], [200, 28]], '#f7dcae'); poly([[226, 9], [239, 13], [226, 18]], INK, 2); shine(44, 4, 140, 5); }],
+    // Music Hall
+    drum: [136, 92, () => { curve('M4 10V74Q68 100 132 74V10Z', '#e2433f'); for (let i = 0; i < 4; i++) seg([[8 + i * 31, 18], [23 + i * 31, 78], [39 + i * 31, 18]], 3.5, '#ffe08a'); curve('M4 66Q68 92 132 66V78Q68 104 4 78Z', '#ffc83d', 4); box(0, 0, 136, 17, 7, '#fff6e2'); shine(12, 4, 74, 4, 2, .9); }],
+    piano: [210, 72, () => { box(2, 2, 206, 66, 8, '#2b3246'); for (let i = 0; i < 12; i++) box(10 + i * 15.9, 15, 15.9, 45, 2, '#fff', 2.5); for (const i of [1, 2, 4, 5, 6, 8, 9, 11]) box(5.5 + i * 15.9, 15, 9, 27, 2, '#14202e', 0); box(0, 0, 210, 13, 5, '#505d80'); shine(10, 3, 120, 4); }],
+    speaker: [112, 122, () => { box(4, 4, 104, 114, 10, '#38425a'); oval(56, 80, 31, 31, '#1d2536'); oval(56, 80, 18, 18, '#ff9f43'); oval(56, 80, 6, 6, '#1d2536', 0); oval(56, 32, 14, 14, '#1d2536'); oval(56, 32, 6, 6, '#ff9f43', 2); box(0, 0, 112, 12, 5, '#6d7a9c'); }],
+    xylophone: [180, 58, () => { seg([[8, 20], [172, 14]], 9); seg([[8, 48], [172, 38]], 9); ['#ff5f57', '#ff9f43', '#ffe25a', '#5fd36a', '#43b8f2', '#6f7bf0', '#c56bf0'].forEach((c, i) => { box(3 + i * 25.2, 0, 22, 55 - i * 4, 5, c, 4); oval(14 + i * 25.2, 9, 2.4, 2.4, INK, 0); }); }],
+    guitar: [240, 44, () => { box(92, 5, 126, 15, 2, '#7a4a2b'); for (let x = 108; x < 214; x += 14) seg([[x, 6], [x, 19]], 2, '#e8cfa0'); box(212, 1, 28, 23, 5, '#4a2c1a'); curve('M6 4H104Q110 16 102 26Q88 24 78 34Q56 48 26 40Q-4 30 6 4Z', '#f0963c'); oval(66, 19, 11, 10, '#3a2214'); box(22, 13, 8, 15, 2, '#7a4a2b', 3); for (const y of [10, 14]) seg([[26, y + 4], [212, y]], 1.4, '#fff3d6'); seg([[4, 1], [236, 1]], 4.5); }],
     // Star Station
     asteroid: [146, 86, () => { curve('M8 6Q40 -2 74 1T138 6Q152 40 126 66Q96 90 62 82Q16 80 4 46Q-2 20 8 6Z', '#8f7fa8'); for (const [x, y, a] of [[40, 34, 13], [88, 52, 16], [112, 24, 8]]) { oval(x, y, a, a * .75, '#6c5d86', 3); } shine(24, 8, 60, 6); }],
     satellite: [200, 74, () => { for (const x of [0, 138]) { box(x, 8, 62, 42, 3, '#2f63c9'); for (const k of [21, 41]) seg([[x + k, 9], [x + k, 49]], 2.5, '#9cc3ff'); seg([[x + 2, 29], [x + 60, 29]], 2.5, '#9cc3ff'); } box(66, 2, 68, 64, 10, '#e8edf2'); oval(100, 38, 16, 16, '#ff8a3c'); oval(95, 33, 4, 4, '#fff', 0); box(0, 0, 200, 10, 5, '#c9d4de'); }],
@@ -3412,7 +3607,7 @@ const Art = (() => {
     g = c.getContext('2d'); g.scale(scale, scale); g.translate(PAD, PAD); f();
     s = { c, w: w + PAD * 2, h: hgt + PAD * 2 }; cache.set(k, s); return s;
   }
-  const GROUND = [['#b8764a', '#d99a66', '#f2c48a'], ['#8a5a3a', '#a8724a', '#6cc756'], ['#8b97a6', '#a7b3c1', '#dfe6ec'], ['#bcd9ef', '#dcedf9', '#ffffff'], ['#4c5b70', '#64768d', '#9fb2c6'], ['#b5834f', '#cf9d66', '#ffd98c'], ['#4a5784', '#61709f', '#9fb1ea'], ['#54458c', '#6c5ba8', '#a897f0'], ['#a9a58f', '#c4c0a8', '#f6f0cf']];
+  const GROUND = [['#b8764a', '#d99a66', '#f2c48a'], ['#c98f4c', '#e3b06d', '#ff9d6b'], ['#8a5a3a', '#a8724a', '#6cc756'], ['#8b97a6', '#a7b3c1', '#dfe6ec'], ['#bcd9ef', '#dcedf9', '#ffffff'], ['#4c5b70', '#64768d', '#9fb2c6'], ['#b5834f', '#cf9d66', '#ffd98c'], ['#7a3f78', '#99588f', '#ffb0d6'], ['#4a5784', '#61709f', '#9fb1ea'], ['#54458c', '#6c5ba8', '#a897f0'], ['#a9a58f', '#c4c0a8', '#f6f0cf']];
   function ground(stage, scale) {                       // one repeating strip of floor, 240 wide
     const k = 'ground' + stage + scale; let s = cache.get(k); if (s) return s;
     const c = document.createElement('canvas'), [dark, mid, top] = GROUND[stage]; c.width = Math.round(240 * scale); c.height = Math.round(78 * scale);
@@ -3447,88 +3642,102 @@ const Art = (() => {
     g.font = '800 15px ui-rounded, "SF Pro Rounded", system-ui, sans-serif'; g.textAlign = 'center'; line(4.5); g.strokeText(o.name, o.x, o.y + 21); g.fillStyle = '#fff'; g.fillText(o.name, o.x, o.y + 21);
   }
   function cloud(scale) { const k = 'cloud' + scale; let s = cache.get(k); if (s) return s; const c = document.createElement('canvas'); c.width = 260 * scale; c.height = 120 * scale; g = c.getContext('2d'); g.scale(scale, scale); for (const [dy, col] of [[7, 'rgba(120,175,225,.4)'], [0, '#fff']]) for (const [x, y, a, b] of [[130, 78, 110, 22], [84, 58, 42, 34], [138, 44, 50, 40], [186, 62, 38, 28]]) oval(x, y + dy, a, b, col, 0); s = c; cache.set(k, s); return s; }
+  function cracks(ctx, w, t, age) {                     // warns that this one will not hold for long
+    g = ctx; for (const [x, k] of [[-.3, 1], [.05, -1], [.34, 1]]) { const X = x * w; seg([[X, 1], [X + 7 * k, 12], [X - 4 * k, 21], [X + 6 * k, 33]], 6.5, '#fff'); seg([[X, 1], [X + 7 * k, 12], [X - 4 * k, 21], [X + 6 * k, 33]], 3.2); }
+    if (age < 0) { g.save(); g.translate(0, -30 - Math.abs(Math.sin(t * 3)) * 5); poly([[0, -15], [16, 12], [-16, 12]], '#ffe25a', 3.5); seg([[0, -5], [0, 3]], 3.6); oval(0, 8, 1.9, 1.9, INK, 0); g.restore(); }
+  }
   function arrow(ctx, x, y, dir, t) { g = ctx; g.save(); g.translate(x + dir * Math.sin(t * 4) * 5, y - Math.sin(t * 4) * 5); g.scale(dir, 1); g.rotate(-.62); poly([[-34, -7], [8, -7], [8, -19], [36, 0], [8, 19], [8, 7], [-34, 7]], '#ffd23e', 4); g.restore(); }
   function sign(ctx, x, y, stage) {
     g = ctx; const name = CAMPS[stage]; g.save(); g.translate(x, y);
     for (const k of [-70, 70]) box(k - 6, -62, 12, 62, 3, '#8c5a34'); box(-122, -136, 244, 80, 14, '#fff3d6'); box(-114, -128, 228, 25, 8, '#ff6b4a', 0);
-    word(stage === CAMPS.length - 1 ? 'YOU MADE IT!' : `WORLD ${stage + 1} OF ${CAMPS.length - 1}`, 0, -109, 16, '#fff', 0); word(name, 0, -73, 27, INK, 0); g.beginPath(); g.roundRect(-122, -136, 244, 80, 14); line(); g.stroke(); g.restore();
+    word(stage === CAMPS.length - 1 ? 'YOU MADE IT!' : `LEVEL ${stage + 1} OF ${CAMPS.length - 1}`, 0, -109, 16, '#fff', 0); word(name, 0, -73, 27, INK, 0); g.beginPath(); g.roundRect(-122, -136, 244, 80, 14); line(); g.stroke(); g.restore();
   }
   function lantern(ctx, x, y, t, c) { g = ctx; g.save(); g.translate(x, y); box(-6, -170, 12, 170, 4, '#8c5a34'); box(-6, -172, 62, 11, 4, '#8c5a34'); g.translate(46, -161); g.rotate(Math.sin(t * 1.6 + x) * .07); seg([[0, 0], [0, 14]], 3); oval(0, 38, 23, 24, c); for (const k of [-9, 9]) { g.beginPath(); g.ellipse(0, 38, Math.abs(k), 24, 0, 0, 7); line(2, 'rgba(20,32,46,.45)'); g.stroke(); } box(-10, 11, 20, 7, 2, '#ffc83d', 3); box(-10, 58, 20, 7, 2, '#ffc83d', 3); seg([[0, 66], [0, 80]], 3, '#ffc83d'); g.restore(); }
   function star(ctx, x, y, r, c, a) { g = ctx; g.save(); g.translate(x, y); g.rotate(a); g.beginPath(); for (let i = 0; i < 10; i++) { const k = i % 2 ? r * .5 : r; g.lineTo(Math.cos(i * .628) * k, Math.sin(i * .628) * k); } g.closePath(); fill(c, 2.4); g.restore(); }
-  return { get, ground, hero, look, cloud, arrow, sign, lantern, star, PAD, INK, names: Object.keys(DRAW) };
+  return { get, cracks, ground, hero, look, cloud, arrow, sign, lantern, star, PAD, INK, names: Object.keys(DRAW) };
 })();
 // ---- Cloud Climb: the moving picture, touch buttons and question card ----
-const Climb = (() => {
-  const SKY = [['#5cc8f2', '#c9f1ff'], ['#59c6dd', '#d2f5dc'], ['#4fb0ea', '#ffe6bd'], ['#78bdf5', '#f1f9ff'], ['#3d5578', '#93a9c0'], ['#ff9a62', '#ffe09a'], ['#1f2a62', '#7a5aa8'], ['#151a4a', '#4b3a92'], ['#080c26', '#20265c']];
-  const HILL = [['#8fd6c2', '#69c0a6'], ['#8ed29a', '#64b877'], ['#a7c3dd', '#86a9ca']];
-  const VIEW = 1240;                                     // always the same width of world on screen, so the picture never zooms
-  let root, cv, ctx, level, me, v, send, raf, last, acc, dir = 0, jump = false, keys = {}, pals = new Map(), cam, sentAt = 0, sentKey = '', panel, card, meter, height, clockBox, askBtn, bigSign, shownQ, best = 0, bits = [], msg, code = null, squash = 1, squashV = 0, lift = 0, jelly = new Map(), seen = 0, sc = 0;
-  const looks = new Map(), look = n => { if (!looks.has(n)) looks.set(n, Art.look(n)); return looks.get(n); };
-  const mix = (a, b, t) => { const p = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)), x = p(a), y = p(b); return `rgb(${x.map((n, i) => Math.round(n + (y[i] - n) * t))})`; };
-  const upright = () => innerHeight > innerWidth;
-  const TRAIL = ['#ff5f57', '#ffb52e', '#ffe25a', '#5fd36a', '#43b8f2', '#9a6cf0'];
-  function spray(n, x, y, vx, vy, size, colors, starry) { for (let i = 0; i < n; i++) bits.push({ x: x + (Math.random() - .5) * 22, y: y + (Math.random() - .5) * 8, vx: vx + (Math.random() - .5) * 190, vy: vy + (Math.random() - .3) * 170, r: size * (.6 + Math.random() * .7), c: colors[Math.floor(Math.random() * colors.length)], a: 1, d: .9 + Math.random() * .8, s: starry, q: Math.random() * 6 }); }
-
-  function draw(t, dt) {
-    const r = root.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1), W = Math.round(r.width * dpr), H = Math.round(r.height * dpr);
+// ---- Cloud Climb: the moving picture, shared by the student's game and the teacher's live view ----
+const SKY = [['#5cc8f2', '#c9f1ff'], ['#4fc3f0', '#fff0c2'], ['#59c6dd', '#d2f5dc'], ['#4fb0ea', '#ffe6bd'], ['#78bdf5', '#f1f9ff'], ['#3d5578', '#93a9c0'], ['#ff9a62', '#ffe09a'], ['#b0508f', '#ffb3a0'], ['#1f2a62', '#7a5aa8'], ['#151a4a', '#4b3a92'], ['#080c26', '#20265c']];
+const HILL = [['#8fd6c2', '#69c0a6'], ['#a5d98a', '#7cc268'], ['#8ed29a', '#64b877'], ['#a7c3dd', '#86a9ca']];
+const SPAN = 1240;                                     // always the same width of world on screen, so the picture never zooms
+const looks = new Map(), look = n => { if (!looks.has(n)) looks.set(n, Art.look(n)); return looks.get(n); };
+const mix = (a, b, t) => { const p = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)), x = p(a), y = p(b); return `rgb(${x.map((n, i) => Math.round(n + (y[i] - n) * t))})`; };
+const TRAIL = ['#ff5f57', '#ffb52e', '#ffe25a', '#5fd36a', '#43b8f2', '#9a6cf0'];
+function climbLayout(code) {
+  const level = climbLevel(code);
+  level.forEach((p, i) => { if (p.path) { const n = level.slice(i + 1).find(q => q.path); p.nextDir = n ? Math.sign(n.x - p.x) || 1 : p.dir; } if (p.kind === 'camp' && p.stage) { const b = level[i - 1], near = level.slice(0, i).reverse().find(q => q.path) || b; p.signX = Math.max(180, Math.min(CLIMB.W - 180, near.x)); } });
+  return level;
+}
+function climbPainter() {
+  let cam = null, sc = 0;
+  return function draw(o, t, dt) {
+    const { cv, level, me, pals, best, jelly, name } = o, ctx = cv.getContext('2d'), r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1), W = Math.round(r.width * dpr), H = Math.round(r.height * dpr);
     if (!W || !H) return;
     if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
-    const s = W / VIEW, high = H / s, want = Math.ceil(s * 2) / 2; if (want !== sc) sc = want;
-    const tx = Math.max(VIEW / 2, Math.min(CLIMB.W - VIEW / 2, me.x + me.face * 70)), ty = Math.max(high / 2 - 96, me.y + high * .08);
+    const s = W / SPAN, high = H / s, want = Math.ceil(s * 2) / 2; if (want !== sc) sc = want;
+    const tx = Math.max(SPAN / 2, Math.min(CLIMB.W - SPAN / 2, me.x + me.face * 70)), ty = Math.max(high / 2 - 96, me.y + high * .08);
+    if (cam && Math.abs(cam.y - ty) > 1800) cam = null;
     if (!cam) cam = { x: tx, y: ty };
     cam.x += (tx - cam.x) * Math.min(1, dt * 5); cam.y += (ty - cam.y) * Math.min(1, dt * (me.vy < -700 ? 12 : 6));
-    const L = cam.x - VIEW / 2, sy = y => high / 2 - (y - cam.y), zone = Math.max(0, Math.min(SKY.length - 1.001, (cam.y + 100) / CLIMB.STAGE - .25)), z = Math.floor(zone), f = Math.max(0, Math.min(1, (zone - z - .6) / .4)), nx = Math.min(SKY.length - 1, z + 1);
+    const L = cam.x - SPAN / 2, sy = y => high / 2 - (y - cam.y), zone = Math.max(0, Math.min(SKY.length - 1.001, cam.y / CLIMB.STAGE)), z = Math.floor(zone), f = Math.max(0, Math.min(1, (zone - z - .86) / .14)), nx = Math.min(SKY.length - 1, z + 1);
     ctx.setTransform(s, 0, 0, s, 0, 0);
-    const g = ctx.createLinearGradient(0, 0, 0, high); g.addColorStop(0, mix(SKY[z][0], SKY[nx][0], f)); g.addColorStop(1, mix(SKY[z][1], SKY[nx][1], f)); ctx.fillStyle = g; ctx.fillRect(0, 0, VIEW, high);
-    const night = Math.max(0, Math.min(1, zone - 5));
-    if (night) { ctx.fillStyle = '#fff'; for (let i = 0; i < 70; i++) { ctx.globalAlpha = night * (.45 + .45 * Math.sin(t * 1.7 + i * 2)); const q = 1.2 + i % 4 * .8; ctx.fillRect((i * 397 - L * .05 + 9999) % (VIEW + 20) - 10, (i * 211 + cam.y * .12) % (high + 20) - 10, q, q); } ctx.globalAlpha = 1; }
-    const disc = night > .5 ? '#fdf3cf' : '#fff6c9'; ctx.fillStyle = disc; ctx.globalAlpha = .9; ctx.beginPath(); ctx.arc(VIEW * .78 - L * .03, high * .24 + 30, 52, 0, 7); ctx.fill(); ctx.globalAlpha = .22; ctx.beginPath(); ctx.arc(VIEW * .78 - L * .03, high * .24 + 30, 82, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
+    const g = ctx.createLinearGradient(0, 0, 0, high); g.addColorStop(0, mix(SKY[z][0], SKY[nx][0], f)); g.addColorStop(1, mix(SKY[z][1], SKY[nx][1], f)); ctx.fillStyle = g; ctx.fillRect(0, 0, SPAN, high);
+    const night = Math.max(0, Math.min(1, zone - 7.4));
+    if (night) { ctx.fillStyle = '#fff'; for (let i = 0; i < 70; i++) { ctx.globalAlpha = night * (.45 + .45 * Math.sin(t * 1.7 + i * 2)); const q = 1.2 + i % 4 * .8; ctx.fillRect((i * 397 - L * .05 + 9999) % (SPAN + 20) - 10, (i * 211 + cam.y * .12) % (high + 20) - 10, q, q); } ctx.globalAlpha = 1; }
+    const disc = night > .5 ? '#fdf3cf' : '#fff6c9'; ctx.fillStyle = disc; ctx.globalAlpha = .9; ctx.beginPath(); ctx.arc(SPAN * .78 - L * .03, high * .24 + 30, 52, 0, 7); ctx.fill(); ctx.globalAlpha = .22; ctx.beginPath(); ctx.arc(SPAN * .78 - L * .03, high * .24 + 30, 82, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
     for (let k = 0; k < 2; k++) {                        // far-off hills and flats, sinking away as you climb
-      const by = high - 150 + k * 60 + cam.y * (.2 + k * .16) - 60, c = HILL[Math.min(2, z)]; if (by > high + 20 || z > 2) continue;
-      ctx.fillStyle = c[k]; ctx.beginPath(); ctx.moveTo(0, high); for (let x = 0; x <= VIEW; x += 31) { const w = x + L * (.12 + k * .14); ctx.lineTo(x, by + Math.sin(w * .0052 + k * 2) * 34 + Math.sin(w * .013) * 13); } ctx.lineTo(VIEW, high); ctx.fill();
+      const by = high - 150 + k * 60 + cam.y * (.2 + k * .16) - 60, c = HILL[Math.min(3, z)]; if (by > high + 20 || z > 3) continue;
+      ctx.fillStyle = c[k]; ctx.beginPath(); ctx.moveTo(0, high); for (let x = 0; x <= SPAN; x += 31) { const w = x + L * (.12 + k * .14); ctx.lineTo(x, by + Math.sin(w * .0052 + k * 2) * 34 + Math.sin(w * .013) * 13); } ctx.lineTo(SPAN, high); ctx.fill();
       if (!k) for (let i = 0; i < 16; i++) { const x = ((i * 173 - L * .12) % 2600 + 2600) % 2600 - 90, hh = 84 + i * 37 % 90, ww = 54 + i * 13 % 30; ctx.fillStyle = c[1]; ctx.fillRect(x, by - hh + 40, ww, hh + 60); ctx.fillStyle = 'rgba(255,255,255,.38)'; for (let a = 0; a < 3; a++) for (let b = 0; b < hh / 26 - 1; b++) ctx.fillRect(x + 8 + a * (ww - 14) / 3, by - hh + 50 + b * 22, 9, 10); }
     }
     if (night < 1) for (let i = 0; i < 15; i++) {        // clouds in three depths
-      const d = i % 3, k = [.45, .75, 1.15][d], span = VIEW + 420, x = ((i * 311 + t * (5 + d * 6) - L * (.12 + d * .14)) % span + span) % span - 270, y = ((i * 197 + cam.y * (.18 + d * .16)) % (high + 260) + high + 260) % (high + 260) - 150;
-      ctx.globalAlpha = (1 - night) * (z === 4 ? .4 : [.45, .65, .85][d]); ctx.drawImage(Art.cloud(2), x, y, 260 * k, 120 * k);
+      const d = i % 3, k = [.45, .75, 1.15][d], span = SPAN + 420, x = ((i * 311 + t * (5 + d * 6) - L * (.12 + d * .14)) % span + span) % span - 270, y = ((i * 197 + cam.y * (.18 + d * .16)) % (high + 260) + high + 260) % (high + 260) - 150;
+      ctx.globalAlpha = (1 - night) * (z === 5 ? .4 : [.45, .65, .85][d]); ctx.drawImage(Art.cloud(2), x, y, 260 * k, 120 * k);
     } ctx.globalAlpha = 1;
 
     ctx.save(); ctx.translate(-L, 0);
     for (const p of level) {
       const y = sy(p.y); if (y < -210 || y > high + 230) continue;
       if (p.kind === 'camp') {
-        const img = Art.ground(p.stage, sc); for (let x = Math.floor(L / 240) * 240; x < L + VIEW; x += 240) ctx.drawImage(img, x, y - 4, 240.6, 78);
+        const img = Art.ground(p.stage, sc); for (let x = Math.floor(L / 240) * 240; x < L + SPAN; x += 240) ctx.drawImage(img, x, y - 4, 240.6, 78);
         const at = p.stage ? p.signX : 200; for (let i = 0; i < 4; i++) if (Math.abs(100 + i * 640 - at) > 210) Art.lantern(ctx, 100 + i * 640, y, t, ['#ff5b45', '#ffb52e', '#43b8f2', '#5fd36a'][(i + p.stage) % 4]);
         Art.sign(ctx, at, y, p.stage); continue;
       }
       const x = platX(p, me.t), img = Art.get(p.art, sc);
-      if (x + p.w < L - 60 || x - p.w > L + VIEW + 60) continue;
+      if (x + p.w < L - 60 || x - p.w > L + SPAN + 60) continue;
       if (p.amp) { ctx.strokeStyle = 'rgba(20,32,46,.35)'; ctx.lineWidth = 4; ctx.setLineDash([3, 13]); ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(p.x - p.amp - p.w / 2, y + 22); ctx.lineTo(p.x + p.amp + p.w / 2, y + 22); ctx.stroke(); ctx.setLineDash([]); }
-      ctx.save(); ctx.translate(x, y + (me.on === p ? 3 : 0));
+      const age = p.kind === 'crumble' ? crackAge(me, p) : -1, gone = age > HOLD && age < HOLD + AWAY;
+      if (gone && age > HOLD + .5) continue;
+      ctx.save(); ctx.translate(x + (age > 0 && age < HOLD ? Math.sin(t * 70) * 3 : 0), y + (me.on === p ? 3 : 0) + (gone ? (age - HOLD) ** 2 * 1500 : 0)); if (gone) ctx.globalAlpha = Math.max(0, 1 - (age - HOLD) * 2);
       if (p.slope) { ctx.rotate(-Math.atan(p.slope)); ctx.scale(p.slope < 0 ? -1.03 : 1.03, 1); }
+      ctx.scale(p.size, p.size);
       const j = jelly.get(p); if (j) { const q = 1 - .38 * Math.sin((t - j) * 22) * Math.exp(-(t - j) * 6); ctx.translate(0, 56 * (1 - q)); ctx.scale(1, q); }
-      ctx.drawImage(img.c, -p.w / 2 - Art.PAD, -Art.PAD, img.w, img.h); ctx.restore();
-      if (p.path && p.n % 3 === 1 && p.y > best - 60) Art.arrow(ctx, x + p.dir * (p.w / 2 + 48), y - 74, p.nextDir || p.dir, t);
+      ctx.drawImage(img.c, -p.w / p.size / 2 - Art.PAD, -Art.PAD, img.w, img.h); if (p.kind === 'crumble') Art.cracks(ctx, p.w / p.size, t, age); ctx.restore();
+      if (p.path && p.n % (p.stage < 5 ? 3 : 5) === 1 && p.y > best - 60) Art.arrow(ctx, x + p.dir * (p.w / 2 + 48), y - 74, p.nextDir || p.dir, t);
     }
     ctx.fillStyle = 'rgba(20,32,46,.32)'; ctx.fillRect(-400, 0, 400, high); ctx.fillRect(CLIMB.W, 0, 400, high);
     for (const q of pals.values()) {
       const k = Math.min(1, dt * 3.2), ox = q.x; q.x += (q.tx - q.x) * k; q.y += (q.ty - q.y) * k; const y = sy(q.y), sp = (q.x - ox) / Math.max(dt, .001), fly = Math.abs(q.ty - q.y) > 14;
-      if (y > -30 && y < high + 90 && q.x > L - 60 && q.x < L + VIEW + 60) Art.hero(ctx, { x: q.x, y, look: look(q.name), t, seed: q.name.length, run: !fly && Math.abs(sp) > 25, air: fly, sq: 1, lift: fly ? .5 : 0, vx: sp, face: Math.abs(sp) > 8 ? (q.face = Math.sign(sp)) : q.face || 1, name: q.name });
+      if (y > -30 && y < high + 90 && q.x > L - 60 && q.x < L + SPAN + 60) Art.hero(ctx, { x: q.x, y, look: look(q.name), t, seed: q.name.length, run: !fly && Math.abs(sp) > 25, air: fly, sq: 1, lift: fly ? .5 : 0, vx: sp, face: Math.abs(sp) > 8 ? (q.face = Math.sign(sp)) : q.face || 1, name: q.name });
     }
-    for (const b of bits) { b.a -= dt * b.d; b.vy -= 560 * dt; b.x += b.vx * dt; b.y += b.vy * dt; const y = sy(b.y), rr = b.r * Math.max(0, Math.min(1, b.a * 1.6)); if (b.a <= 0 || rr < .4) continue; if (b.s) Art.star(ctx, b.x, y, rr * 1.5, b.c, b.q + t * 3); else { ctx.fillStyle = b.c; ctx.strokeStyle = Art.INK; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(b.x, y, rr, 0, 7); ctx.fill(); ctx.stroke(); } }
-    bits = bits.filter(b => b.a > 0).slice(-160);
-    squashV += (1 - squash) * 420 * dt - squashV * 17 * dt; squash = Math.max(.6, Math.min(1.35, squash + squashV * dt));
-    lift += ((me.on ? 0 : Math.max(-.5, Math.min(1.5, -me.vy / 500))) - lift) * Math.min(1, dt * 10);
+    for (const b of o.bits) { b.a -= dt * b.d; b.vy -= 560 * dt; b.x += b.vx * dt; b.y += b.vy * dt; const y = sy(b.y), rr = b.r * Math.max(0, Math.min(1, b.a * 1.6)); if (b.a <= 0 || rr < .4) continue; if (b.s) Art.star(ctx, b.x, y, rr * 1.5, b.c, b.q + t * 3); else { ctx.fillStyle = b.c; ctx.strokeStyle = Art.INK; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(b.x, y, rr, 0, 7); ctx.fill(); ctx.stroke(); } }
     if (me.on || me.vy < 0) { const under = level.filter(p => p.y <= me.y + 1 && Math.abs(me.x - platX(p, me.t)) < p.w / 2).sort((a, b) => b.y - a.y)[0]; if (under) { const gy = topAt(under, me.x, me.t), k = Math.max(0, 1 - (me.y - gy) / 420); ctx.fillStyle = `rgba(20,32,46,${.28 * k})`; ctx.beginPath(); ctx.ellipse(me.x, sy(gy) + 3, 27 * k, 6 * k, 0, 0, 7); ctx.fill(); } }
-    Art.hero(ctx, { x: me.x, y: sy(me.y), look: look(v.name), t, seed: 1, run: !!me.on && Math.abs(me.vx) > 40, air: !me.on, sq: squash, lift, vx: me.vx, face: me.face, name: v.name, tilt: me.on && me.on.slope ? -Math.atan(me.on.slope) * .8 : me.vx * .00028 });
+    Art.hero(ctx, { x: me.x, y: sy(me.y), look: look(name), t, seed: 1, run: !!me.on && Math.abs(me.vx) > 40, air: !me.on, sq: o.squash, lift: o.lift, vx: me.vx, face: me.face, name, tilt: me.on && me.on.slope ? -Math.atan(me.on.slope) * .8 : me.vx * .00028 });
     ctx.restore();
-  }
+  };
+}
+// ---- Cloud Climb: the student's game, touch buttons and question card ----
+const Climb = (() => {
+  let root, cv, painter, level, me, v, send, raf, last, acc, dir = 0, jump = false, keys = {}, pals = new Map(), fast = false, sentAt = 0, sentKey = '', panel, card, meter, height, clockBox, askBtn, bigSign, shownQ, best = 0, bits = [], msg, code = null, squash = 1, squashV = 0, lift = 0, jelly = new Map(), seen = 0;
+  const upright = () => innerHeight > innerWidth;
+  function spray(n, x, y, vx, vy, size, colors, starry) { for (let i = 0; i < n; i++) bits.push({ x: x + (Math.random() - .5) * 22, y: y + (Math.random() - .5) * 8, vx: vx + (Math.random() - .5) * 190, vy: vy + (Math.random() - .3) * 170, r: size * (.6 + Math.random() * .7), c: colors[Math.floor(Math.random() * colors.length)], a: 1, d: .9 + Math.random() * .8, s: starry, q: Math.random() * 6 }); }
 
   function flash(text) { msg.textContent = text; msg.classList.remove('on'); void msg.offsetWidth; msg.classList.add('on'); }
-  function announce(stage) { put(bigSign, h('small', {}, stage === CAMPS.length - 1 ? 'You made it!' : `World ${stage + 1} of ${CAMPS.length - 1}`), h('b', {}, CAMPS[stage])); bigSign.classList.remove('on'); void bigSign.offsetWidth; bigSign.classList.add('on'); }
+  function announce(stage) { put(bigSign, h('small', {}, stage === CAMPS.length - 1 ? 'You made it!' : `Level ${stage + 1} of ${CAMPS.length - 1}`), h('b', {}, CAMPS[stage])); bigSign.classList.remove('on'); void bigSign.offsetWidth; bigSign.classList.add('on'); }
   function report(now, force) {
-    if (!force && now - sentAt < 1000) return;
-    const m = { t: 'pos', x: Math.round(me.x), y: Math.round(me.y), top: Math.round(best), used: Math.round(me.used) }, k = JSON.stringify(m);
+    if (!force && now - sentAt < (fast ? 220 : 1000)) return;
+    const m = { t: 'pos', x: Math.round(me.x), y: Math.round(me.y), top: Math.round(best), used: Math.round(me.used), at: Math.round(me.t * 100) / 100, ask: panel && !panel.hidden ? 1 : 0 }, k = [m.x, m.y, m.used, m.ask, fast && m.at].join();
     if (k !== sentKey && send(m)) { sentKey = k; sentAt = now; }
   }
   function frame(now) {
@@ -3542,6 +3751,7 @@ const Climb = (() => {
       if (!me.on) me.fallFrom = Math.max(me.fallFrom || me.y, me.y);
       const e = me.event;
       if (e === 'jump' || e === 'double') { squash = 1.26; squashV = 0; spray(e === 'double' ? 12 : 6, me.x, me.y + 4, -me.vx * .2, -60, e === 'double' ? 7 : 6, e === 'double' ? TRAIL : ['#fff', '#ffe9b8'], e === 'double'); }
+      if (e === 'land' && me.on.kind === 'crumble') spray(5, me.x, me.y, 0, -40, 5, ['#c9b79a', '#8b7a62']);
       if (e === 'spring') { squash = .62; jelly.set(me.hit, now / 1000); spray(14, me.x, me.y + 6, 0, 160, 7, ['#ff7fa8', '#fff', '#63cf8a'], true); }
       if (e === 'empty') { flash('No energy! Tap Questions to get more.'); askBtn.classList.add('need'); }
       if (e === 'land') {
@@ -3552,7 +3762,10 @@ const Climb = (() => {
       }
     }
     if (!me.on || Math.abs(me.vx) > 60) { me.puff = (me.puff || 0) + dt; if (me.puff > (me.on ? .11 : .045)) { me.puff = 0; if (me.on) spray(1, me.x - me.face * 16, me.y + 4, -me.vx * .25, 40, 4.5, ['#fff', '#ffe9b8']); else bits.push({ x: me.x - me.vx * .02, y: me.y + 18, vx: -me.vx * .05, vy: 0, r: 4.5 + Math.random() * 4, c: TRAIL[Math.floor(Math.random() * 6)], a: 1, d: 1.3 }); } }
-    draw(now / 1000, dt); report(now);
+    squashV += (1 - squash) * 420 * dt - squashV * 17 * dt; squash = Math.max(.6, Math.min(1.35, squash + squashV * dt));
+    lift += ((me.on ? 0 : Math.max(-.5, Math.min(1.5, -me.vy / 500))) - lift) * Math.min(1, dt * 10);
+    bits = bits.filter(b => b.a > 0).slice(-160);
+    painter({ cv, level, me, pals, best, jelly, name: v.name, bits, squash, lift }, now / 1000, dt); report(now);
     const e = Math.floor(me.energy), m = Math.floor(me.y / 10) + ' m';
     if (meter.dataset.e !== String(e)) { meter.dataset.e = e; meter.lastChild.textContent = e; meter.classList.toggle('low', e < 30); askBtn.classList.toggle('need', e < 30); }
     if (height.dataset.m !== m) { height.dataset.m = m; put(height, h('small', {}, 'Height '), m); }
@@ -3578,12 +3791,11 @@ const Climb = (() => {
   function mount(app, view, tx) {
     send = tx; v = view;
     if (code !== v.code) { code = v.code; me = null; best = 0; pals.clear(); }
-    level = climbLevel(v.code); cam = null; acc = 0; last = performance.now(); sentKey = ''; sentAt = 0; shownQ = null; bits = []; jelly.clear();
-    level.forEach((p, i) => { if (p.path) { const n = level.slice(i + 1).find(q => q.path); p.nextDir = n ? Math.sign(n.x - p.x) || 1 : p.dir; } if (p.kind === 'camp' && p.stage) { const b = level[i - 1], near = level.slice(0, i).reverse().find(q => q.path) || b; p.signX = Math.max(180, Math.min(CLIMB.W - 180, near.x)); } });
+    level = climbLayout(v.code); painter = climbPainter(); acc = 0; last = performance.now(); sentKey = ''; sentAt = 0; shownQ = null; bits = []; jelly.clear();
     if (!me) { me = newClimber(v.px, v.py + 2); me.used = v.used; best = Math.max(v.top || 0, 0); }
     seen = Math.floor((best + 1) / CLIMB.STAGE);
     me.energy = Math.max(0, v.earned - me.used);
-    cv = h('canvas', { 'aria-label': 'Climbing game' }); ctx = cv.getContext('2d');
+    cv = h('canvas', { 'aria-label': 'Climbing game' }); 
     meter = h('div', { className: 'c-energy' }, h('small', {}, 'Energy '), h('span', {}, '')); height = h('div', { className: 'c-height' }); clockBox = h('div', { className: 'c-time' }); msg = h('div', { className: 'c-msg', role: 'status' }); bigSign = h('div', { className: 'c-big' }); card = h('div', { className: 'c-card' });
     askBtn = h('button', { className: 'c-ask', onclick: () => openPanel(true) }, 'Questions');
     const pad = h('div', { className: 'c-pad', 'aria-hidden': 'true' }, ARROW(-1), ARROW(1)), up = h('div', { className: 'c-jump', 'aria-hidden': 'true' }, 'Jump');
@@ -3606,9 +3818,69 @@ const Climb = (() => {
     },
     pals(list) { const now = new Set(); for (const [id, name, x, y] of list) { now.add(id); const q = pals.get(id); if (q) { q.tx = x; q.ty = y; } else pals.set(id, { name, x, y, tx: x, ty: y }); } for (const id of pals.keys()) if (!now.has(id)) pals.delete(id); },
     hide() { if (!root) return; if (send && me) report(performance.now(), true); cancelAnimationFrame(raf); removeEventListener('keydown', key); removeEventListener('keyup', key); removeEventListener('blur', calm); root = null; },
+    fast(on) { fast = !!on; },
     peek: () => ({ me, level, best }), press(d, j) { dir = d; if (j) jump = true; }, open: openPanel
   };
 })();
+// ---- Teacher's live climb view: a map of the whole class, and one student's screen ----
+function climbBoard(code, send) {
+  const level = climbLayout(code), paint = climbPainter(), tall = CAMPS.length - 1;
+  let id = null, me = null, last = 0, raf = 0, list = [], state = '', lastAt = -1, order = '';
+  const pals = new Map(), jelly = new Map();
+  const lanes = h('div', { className: 'lanes' }), pick = h('select', { 'aria-label': 'Choose a student to watch', onchange: () => watch(pick.value || null) });
+  const cv = h('canvas', { 'aria-label': 'Live view of the student’s climb' }), info = h('div', { className: 'w-info' }), hint = h('div', { className: 'w-hint' }, h('b', {}, 'Watch a student climb'), h('span', {}, 'Tap a student on the map, or choose a name above.'));
+  const step = n => () => { if (!list.length) return; const s = list.map(p => p.id), i = s.indexOf(id); watch(s[(i + n + s.length) % s.length]); };
+  const watchBox = h('div', { className: 'watch' }, h('div', { className: 'row w-pick' }, h('button', { 'aria-label': 'Previous student', onclick: step(-1) }, '‹'), pick, h('button', { 'aria-label': 'Next student', onclick: step(1) }, '›')), h('div', { className: 'w-view' }, cv, hint), info);
+  const el = h('section', { className: 'climbboard' }, h('div', { className: 'map' }, h('h2', {}, 'Class climb map'), h('div', { className: 'bands' }, CAMPS.slice(0, -1).map((c, i) => h('div', { className: 'band', style: `bottom:${i * 100 / tall}%;height:${100 / tall}%` }, h('b', {}, i + 1), h('span', {}, c))), lanes)), watchBox);
+
+  function watch(next) {
+    id = next; send({ t: 'watch', id }); me = null; pals.clear(); lastAt = -1; cancelAnimationFrame(raf);
+    draw(); if (id) { last = performance.now(); raf = requestAnimationFrame(frame); }
+  }
+  function frame(now) {
+    if (!el.isConnected) return;
+    raf = requestAnimationFrame(frame);
+    const dt = Math.min(.1, (now - last) / 1000 || .016), p = Host.player(id); last = now;
+    if (!p) return;
+    if (!me) me = { x: p.px, y: p.py, vx: 0, vy: 0, t: p.at || 0, on: null, face: 1, broke: new Map() };
+    if (state === 'playing') me.t += dt;
+    if (p.at !== lastAt) { lastAt = p.at; if (Math.abs(me.t - p.at) > .35) me.t = p.at; }
+    const k = Math.min(1, dt * 7), ox = me.x, oy = me.y, far = Math.abs(p.py - me.y) > 1500;
+    if (far) { me.x = p.px; me.y = p.py; } else { me.x += (p.px - me.x) * k; me.y += (p.py - me.y) * k; }
+    me.vx = far ? 0 : (me.x - ox) / dt; me.vy = far ? 0 : (me.y - oy) / dt;
+    if (Math.abs(me.vx) > 25) me.face = Math.sign(me.vx);
+    const under = level.find(q => Math.abs(p.py - topAt(q, p.px, me.t)) < 14 && Math.abs(p.px - platX(q, me.t)) < q.w / 2 + 30);
+    me.on = under && Math.abs(p.py - me.y) < 16 ? under : null;
+    if (me.on) me.y += (topAt(me.on, me.x, me.t) - me.y) * Math.min(1, dt * 20);
+    for (const q of Host.players()) if (q.id !== id) { const s = pals.get(q.id); if (s) { s.tx = q.px; s.ty = q.py; } else if (q.send) pals.set(q.id, { name: q.name, x: q.px, y: q.py, tx: q.px, ty: q.py }); }
+    paint({ cv, level, me, pals, best: p.top, jelly, name: p.name, bits: [], squash: 1, lift: me.on ? 0 : Math.max(-.5, Math.min(1.2, -me.vy / 500)) }, now / 1000, dt);
+  }
+  function draw() {
+    const key = list.map(p => p.id + p.name).join();
+    if (key !== order) {
+      order = key; put(pick, h('option', { value: '' }, 'Choose a student'), list.map(p => h('option', { value: p.id }, p.name)));
+      put(lanes, list.map(p => { const dot = h('button', { className: 'dot', onclick: () => watch(p.id) }), bar = h('i', {}); const lane = h('div', { className: 'lane' }, bar, dot); lane.dataset.id = p.id; dot.style.background = Art.look(p.name).a; return lane; }));
+    }
+    pick.value = id || '';
+    if (id && !list.some(p => p.id === id)) { id = null; send({ t: 'watch', id }); }
+    const few = list.length <= 12;
+    [...lanes.children].forEach((lane, i) => {
+      const p = list[i], y = Math.min(100, (state === 'ended' ? p.top : p.py) / CLIMB_TOP * 100), dot = lane.lastChild;
+      lane.firstChild.style.height = Math.min(100, p.top / CLIMB_TOP * 100) + '%'; dot.style.bottom = y + '%';
+      dot.textContent = few ? p.name : [...p.name].slice(0, 2).join(''); dot.setAttribute('aria-label', `Watch ${p.name}, level ${Math.min(tall, levelOf(p.top))}, ${p.gold} metres`); dot.title = p.name;
+      dot.classList.toggle('sel', p.id === id); dot.classList.toggle('off', !p.online && state !== 'ended');
+    });
+    const p = list.find(p => p.id === id); hint.hidden = !!p; cv.hidden = !p; info.hidden = !p;
+    if (!p) return;
+    const doing = state === 'ended' ? ['Finished', 'none'] : !p.online ? ['Offline', 'none'] : state === 'paused' ? ['Paused', 'none'] : p.phase === 'wrong' && p.ask ? ['Reading the explanation', 'mid'] : p.ask ? ['Answering questions', 'mid'] : ['Climbing', 'good'];
+    const at = Math.min(tall, levelOf(p.top));
+    put(info, h('div', { className: 'row' }, h('b', { className: 'w-name' }, p.name), h('span', { className: 'tag ' + doing[1] }, doing[0])),
+      h('div', { className: 'w-stats' }, h('div', {}, h('b', {}, p.top >= CLIMB_TOP ? 'Summit!' : `${at} of ${tall}`), p.top >= CLIMB_TOP ? 'All levels done' : CAMPS[at - 1]), h('div', {}, h('b', {}, Math.round(p.py / 10) + ' m'), `now (best ${Math.round(p.top / 10)} m)`), h('div', {}, h('b', {}, Math.max(0, p.earned - p.used | 0)), 'energy left'), h('div', {}, h('b', {}, p.answered ? pct2(p.correct, p.answered) : '–'), `${p.correct} of ${p.answered} correct`)),
+      p.recent.length > 0 && h('div', { className: 'dots' }, p.recent.map(x => h('i', { className: x ? 'good' : 'bad' }, x ? '✓' : '✗'))), p.q && h('p', {}, h('b', {}, 'Question on their screen: '), p.q));
+  }
+  const pct2 = (a, b) => Math.round(100 * a / b) + '%';
+  return { el, watch, update(g) { state = g.state; list = g.players.slice().sort((a, b) => a.name.localeCompare(b.name)); draw(); }, stop() { cancelAnimationFrame(raf); send({ t: 'watch', id: null }); } };
+}
 // ================= Student view =================
 function studentView() {
 // No pinch, double-tap or scroll zoom for students. Safari ignores the page setting alone, so each gesture is stopped too.
@@ -3651,6 +3923,7 @@ const link = classLink({
     else if (m.t === 'removed') { link.stop(); leave(); askCode('Your teacher removed you from the game.'); }
     else if (m.t === 'moved') { link.stop(); leave(); askCode('You are now playing on another iPad.'); }
     else if (m.t === 'pals') Climb.pals(m.list);
+    else if (m.t === 'watch') Climb.fast(m.on);
     else if (m.t === 'state') { render(m); if (m.state === 'ended') { link.stop(); store.set(null); } }
   }
 });
@@ -3801,7 +4074,7 @@ function hostBox(s, classes) {
     try { const g = await call('POST', 'games', { setId: s.id, classId: cls.value, minutes: Number(mins.value), stealing: steal.checked, mode: picked }); ask.close(); location.hash = '#/game/' + g.code; }
     finally { open.disabled = false; open.textContent = 'Open game'; }
   }) },
-    h('div', {}, h('h1', {}, s.title), h('div', { className: 'modes' }, mode('climb', 'Cloud Climb', 'Answers give energy to run and jump through 8 worlds. iPads are held sideways.'), mode('chest', 'Treasure Tide', 'Answers open chests that win or lose gold.'))), h('label', {}, 'Class', cls), !classes.length && h('small', { className: 'dim' }, 'Add a class under Classes to track each student across games.'), h('label', {}, 'Time', mins), stealRow, err,
+    h('div', {}, h('h1', {}, s.title), h('div', { className: 'modes' }, mode('climb', 'Cloud Climb', 'Answers give energy to run and jump through 10 levels, each harder than the last. iPads are held sideways.'), mode('chest', 'Treasure Tide', 'Answers open chests that win or lose gold.'))), h('label', {}, 'Class', cls), !classes.length && h('small', { className: 'dim' }, 'Add a class under Classes to track each student across games.'), h('label', {}, 'Time', mins), stealRow, err,
     h('div', { className: 'row' }, open, h('button', { type: 'button', onclick: () => ask.close() }, 'Cancel'))));
   ask.showModal();
 }
@@ -3817,8 +4090,9 @@ function status(p, state) {
 async function game(code) {
   return () => {
     let endAt = null;
-    const head = h('div', { className: 'live' }), body = h('div');
-    show(head, body);
+    const head = h('div', { className: 'live' }), mid = h('div'), body = h('div');
+    let board = null;
+    show(head, mid, body);
     const timer = setInterval(() => { if (!head.isConnected) return clearInterval(timer); const t = head.querySelector('.left'); if (t && endAt) t.textContent = clock(Math.max(0, endAt - Date.now())); }, 500);
     const link = live = Host.watch(code, { message(g) {
       if (g.t === 'gone') { link.stop(); return show(h('h1', {}, 'This game is closed'), h('p', {}, 'Its results are saved under Results if students answered any questions.'), h('a', { className: 'btn main', href: '#/reports' }, 'See results')); }
@@ -3839,6 +4113,7 @@ async function game(code) {
             g.state === 'ended' && ans > 0 && h('a', { className: 'btn main', href: '#/report/' + g.id }, 'See full results'))),
           lobby ? qrImage(g.code, 'qr') : g.left != null && g.state !== 'ended' && h('div', {}, h('div', { className: 'dim' }, 'Time left'), h('div', { className: 'code left' }, clock(g.left)))||'');
       }
+      if (g.mode === 'climb' && g.state !== 'lobby') { if (!board) { board = climbBoard(g.code, m => link.send(m)); put(mid, board.el); } board.update(g); }
       const missing = (g.roster || []).filter(r => !g.players.some(p => p.name === r));
       const kick = p => h('button', { className: 'quiet danger', 'aria-label': 'Remove ' + p.name, onclick: async () => { if (await confirmBox('Remove ' + p.name + '?', 'They leave the game and their answers in this game are deleted.', 'Remove')) link.send({ t: 'remove', id: p.id }); } }, 'Remove');
       const focused = document.activeElement && body.contains(document.activeElement) ? document.activeElement.getAttribute('aria-label') : null;
@@ -3846,11 +4121,11 @@ async function game(code) {
         g.saveError && h('p', { className: 'err' }, g.saveError, ' ', g.state === 'ended' && h('button', { onclick: go('save') }, 'Try saving again')),
         h('div', { className: 'stats' }, h('div', {}, h('b', {}, n), 'students'), !lobby && [h('div', {}, h('b', {}, ans), 'answers'), h('div', {}, h('b', {}, ans ? pct(ok, ans) + '%' : '–'), 'correct'), h('div', {}, h('b', {}, g.players.filter(p => status(p, g.state)[0] === 'Needs help').length), 'need help')]),
         n ? h('div', { className: 'scroll' }, h('table', {}, h('thead', {}, h('tr', {}, h('th', { className: 'first' }, 'Student'), h('th', {}, 'Status'), !lobby && [h('th', {}, 'Last answers'), h('th', { className: 'n' }, 'Correct'), h('th', { className: 'c' }, 'Accuracy'), h('th', { className: 'n' }, 'Questions mastered'), h('th', { className: 'n' }, g.mode === 'climb' ? 'Height' : 'Gold')], h('th', {}, ''))),
-          h('tbody', {}, g.players.map(p => { const s = status(p, g.state); return h('tr', {}, h('td', { className: 'first' }, h('b', {}, p.name)), h('td', {}, h('span', { className: 'tag ' + s[1] }, s[0])),
-            !lobby && [h('td', {}, h('div', { className: 'dots' }, p.recent.map(x => h('i', { className: x ? 'good' : 'bad' }, x ? '✓' : '✗')))), h('td', { className: 'n' }, `${p.correct} of ${p.answered}`), h('td', { className: 'c' }, score(p.correct, p.answered)), h('td', { className: 'n' }, `${p.mastered} of ${g.total}`), h('td', { className: 'n' }, p.gold + (g.mode === 'climb' ? ' m' : ''))], h('td', { className: 'n' }, g.state !== 'ended' && kick(p))); })))) : h('p', {}, 'Waiting for students. Open the class screen on your projector so they can scan the code.'),
+          h('tbody', {}, g.players.map(p => { const s = status(p, g.state); return h('tr', {}, h('td', { className: 'first' }, board && g.state !== 'ended' ? h('button', { 'aria-label': 'Watch ' + p.name, onclick: () => { board.watch(p.id); mid.scrollIntoView({ behavior: 'smooth' }); } }, p.name) : h('b', {}, p.name)), h('td', {}, h('span', { className: 'tag ' + s[1] }, s[0])),
+            !lobby && [h('td', {}, h('div', { className: 'dots' }, p.recent.map(x => h('i', { className: x ? 'good' : 'bad' }, x ? '✓' : '✗')))), h('td', { className: 'n' }, `${p.correct} of ${p.answered}`), h('td', { className: 'c' }, score(p.correct, p.answered)), h('td', { className: 'n' }, `${p.mastered} of ${g.total}`), h('td', { className: 'n' }, g.mode === 'climb' ? `${p.gold} m (level ${Math.min(CAMPS.length - 1, levelOf(p.top))})` : p.gold)], h('td', { className: 'n' }, g.state !== 'ended' && kick(p))); })))) : h('p', {}, 'Waiting for students. Open the class screen on your projector so they can scan the code.'),
         missing.length > 0 && h('p', { style: 'margin-top:16px' }, 'Not joined yet: ' + missing.join(', ')) || '',
         !lobby && ans > 0 ? h('div', {}, h('h2', {}, 'Hardest questions so far'), h('div', { className: 'scroll' }, h('table', {}, h('tbody', {}, g.questions.filter(q => q.n).sort((a, b) => a.ok / a.n - b.ok / b.n).slice(0, 5).map(q => h('tr', {}, h('td', { className: 'wrap' }, q.q), h('td', { className: 'n' }, `${q.ok} of ${q.n}`), h('td', { className: 'c' }, score(q.ok, q.n)))))))) : '');
-      if (focused) { const f = [...body.querySelectorAll('[aria-label]')].find(x => x.getAttribute('aria-label') === focused); if (f) f.focus(); }
+      if (focused) { const f = [...body.querySelectorAll('[aria-label]')].find(x => x.getAttribute('aria-label') === focused); if (f) f.focus({ preventScroll: true }); }
     } });
   };
 }
