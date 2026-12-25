@@ -194,6 +194,7 @@ body.present nav,body.present header,body.present .private,body.present .tabs{di
 .pod{margin-bottom:22px!important}.setcard{border:2px solid var(--edge);background:var(--tint)}.setcard.math{--tint:#dcefff;--edge:#a9d2f5;--deep2:#174a86}.setcard.science{--tint:#dcf6df;--edge:#a6dcae;--deep2:#17592b}.setcard.chinese{--tint:#fff6c9;--edge:#ecd77a;--deep2:#6b5200}.setcard.english{--tint:#ffe3ee;--edge:#f5b3cd;--deep2:#8a1f4f}.setcard.other{--tint:#ebe1fd;--edge:#cbb5f3;--deep2:#51259b}.setcard .chip{background:#fff;color:var(--deep2)}.setcard .sub{color:#33475a}
 .more-time{margin-top:8px;font-weight:800;background:#fff;border:2px solid #7c3aed;color:#5b21b6;border-radius:12px;padding:8px 16px}
 .copy{text-align:center;font-size:13px;font-weight:600;padding:10px;color:#4b6170;padding-bottom:18px}body:has(.scenery) .copy{position:fixed;left:0;right:0;bottom:6px;color:#fff;padding:4px}
+.two{align-items:end}
 </style>
 <style data-view="screen">
 :root{font-family:ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",system-ui,sans-serif;--ink:#0d2f3a;--gold:#ffc83d}
@@ -3027,7 +3028,7 @@ const shuffle = a => {
   return a;
 };
 
-const WRONG_WAIT = 8000;   // ms a student must look at the explanation after a wrong answer
+const HOLDS = [3, 5, 8, 10, 15, 20, 30], holdOf = n => HOLDS.includes(Number(n)) ? Number(n) : 8;     // the teacher's choices, in seconds, for how long a wrong answer's solution stays up
 const MAX_PLAYERS = 80;
 
 // ================= Fishing Bay: places, fish and prices =================
@@ -3128,7 +3129,8 @@ class Game {
   static speeds(n) { return [0, 1, 2, 3].includes(Number(n)) && n !== '' && n != null ? Number(n) : 1; }     // how fast the fishing marker moves
   static baits(n) { return Math.max(1, Math.min(10, Math.round(Number(n)))) || 3; }     // bait for each correct answer in Fishing Bay
   static energy(n) { return Math.max(100, Math.min(1000, Math.round(Number(n) / 100) * 100)) || 100; }     // 100, 200 ... 1000
-  constructor({ code, set, minutes, stealing, cls, onChange, mode, gain, tough, bait, speed, teams, pick, expect }) {
+  constructor({ code, set, minutes, stealing, cls, onChange, mode, gain, tough, bait, speed, teams, pick, expect, hold }) {
+    this.hold = holdOf(hold);
     this.tough = [0, 1, 2].includes(tough) ? tough : 1;
     this.gain = Game.energy(gain);
     this.mode = MODES[mode] ? mode : 'chest';
@@ -3303,7 +3305,7 @@ class Game {
     } else {
       p.streak = 0;
       p.picked = picked;
-      p.waitUntil = Date.now() + WRONG_WAIT;
+      p.waitUntil = Date.now() + holdOf(this.hold) * 1000;
       this.setPhase(p, 'wrong');
     }
   }
@@ -3483,7 +3485,7 @@ class Game {
   hostView() {
     const now = Date.now();
     return {
-      t: 'host', mode: this.mode, gain: this.gain, bait: this.bait, speed: Game.speeds(this.speed), ...(this.mode === 'flag' && { teams: this.teams, pick: this.pick, expect: this.expect, places: this.places() }), tough: this.tough, id: this.id, code: this.code, state: this.state, title: this.title, className: this.className,
+      t: 'host', hold: holdOf(this.hold), mode: this.mode, gain: this.gain, bait: this.bait, speed: Game.speeds(this.speed), ...(this.mode === 'flag' && { teams: this.teams, pick: this.pick, expect: this.expect, places: this.places() }), tough: this.tough, id: this.id, code: this.code, state: this.state, title: this.title, className: this.className,
       left: this.timeLeft(), total: this.questions.length, feed: this.feed.map(f => f.text), roster: this.roster,
       players: this.ranked().map(p => {
         const latest = new Map(p.answers.map(a => [a.q, a.ok]));
@@ -3871,6 +3873,7 @@ const Host = (() => {
     if (m.t === 'remove') { const p = game.players.get(m.id); if (!p) return; game.players.delete(p.id); if (p.send) { p.send({ t: 'removed' }); p.close(); } game.touch(); }
     if (m.t === 'group' && game.mode === 'flag' && game.state === 'lobby') { const p = game.players.get(m.id); if (p && m.k >= 0 && m.k < game.teams) { game.setGroup(p, m.k); p.note = `Your teacher put you in the ${FLAG.TEAMS[m.k][0]} group.`; game.touch(); game.sendAll(); } }
     if (m.t === 'minute') game.addMinute();
+    if (m.t === 'hold') { game.hold = holdOf(m.n); game.touch(); }
     if (m.t === 'expect') { game.expect = Math.max(0, Math.min(MAX_PLAYERS, Math.floor(m.n) || 0)); game.touch(); game.sendAll(); }
     if (m.t === 'speed') { game.speed = Game.speeds(m.n); game.touch(); game.sendAll(); }
     if (m.t === 'gain') { if (game.mode === 'fish') game.bait = Game.baits(m.n); else game.gain = Game.energy(m.n); game.touch(); game.sendAll(); }
@@ -3900,7 +3903,7 @@ const Host = (() => {
       const set = get(sets(), body.setId, 'Question set'), cls = body.classId ? get(classes(), body.classId, 'Class') : null;
       for (let i = 0; i < 4; i++) {
         if (link) { link.close(); link = null; }
-        const g = game = new Game({ code: String(100000 + rand(900000)), set, cls, minutes: body.minutes, stealing: body.stealing, mode: body.mode, gain: body.gain, tough: body.tough, bait: body.bait, speed: body.speed, teams: body.teams, pick: body.pick, expect: body.expect, onChange: changed });
+        const g = game = new Game({ code: String(100000 + rand(900000)), set, cls, minutes: body.minutes, stealing: body.stealing, mode: body.mode, gain: body.gain, tough: body.tough, bait: body.bait, speed: body.speed, teams: body.teams, pick: body.pick, expect: body.expect, hold: body.hold, onChange: changed });
         try { await listen(g, true); dirty = true; return { code: g.code }; }
         catch (e) { game = null; link = null; if (e.message !== 'refused') throw e; }
       }
@@ -5383,6 +5386,7 @@ const SHOTS = {climb: 'data:image/webp;base64,UklGRpY5AABXRUJQVlA4IIo5AABwHwGdAS
 function hostBox(s, classes) {
   const cls = h('select', {}, h('option', { value: '' }, 'No class: students type a name'), classes.map(c => h('option', { value: c.id }, c.name)));
   if (classes.length) cls.value = classes.some(c => c.id === myClass()) ? myClass() : classes[0].id;
+  const hold = h('select', { onchange: () => { try { localStorage.setItem('tt-hold', hold.value); } catch {} } }, HOLDS.map(n => h('option', { value: n }, n + ' seconds'))); hold.value = holdOf(load('tt-hold', 8));
   const mins = h('select', {}, [5, 7, 10, 15, 20, 30].map(n => h('option', { value: n, selected: n === 10 }, n + ' minutes')), h('option', { value: 0 }, 'No limit: I will end it'));
   const open = h('button', { className: 'main' }, 'Open game');
   let picked = '';
@@ -5405,12 +5409,12 @@ function hostBox(s, classes) {
   ask.onclose = null;
   put(ask, h('form', { onsubmit: attempt(err, async () => {
     open.disabled = true; open.textContent = 'Opening…';
-    try { const g = await call('POST', 'games', { setId: s.id, classId: cls.value, minutes: Number(mins.value), stealing: steal.checked, mode: picked, gain: Number(gain.value), tough: Number(tough.value), bait: Number(bait.value), speed: Number(speed.value), teams: Number(teams.value), pick: how.value, expect: how.value === 'choose' ? Number(expect.value) || 0 : 0 }); ask.close(); location.hash = '#/game/' + g.code; }
+    try { const g = await call('POST', 'games', { setId: s.id, classId: cls.value, minutes: Number(mins.value), stealing: steal.checked, mode: picked, gain: Number(gain.value), tough: Number(tough.value), bait: Number(bait.value), speed: Number(speed.value), hold: Number(hold.value), teams: Number(teams.value), pick: how.value, expect: how.value === 'choose' ? Number(expect.value) || 0 : 0 }); ask.close(); location.hash = '#/game/' + g.code; }
     finally { open.disabled = false; open.textContent = 'Open game'; }
   }) },
     first, second));
   put(first, h('h1', {}, 'Choose a game'), h('p', { className: 'dim' }, `Questions: ${s.title}`), h('div', { className: 'games' }, GAMES.map(([id, name, who, text]) => h('button', { type: 'button', className: 'game-card', onclick: () => setGame(id) }, h('img', { src: SHOTS[id], alt: `${name} on a student’s iPad` }), h('b', {}, name), h('em', {}, who), h('span', {}, text)))), h('div', { className: 'row' }, h('button', { type: 'button', onclick: () => ask.close() }, 'Cancel')));
-  put(second, choice, h('p', { className: 'dim' }, `Questions: ${s.title}. Students hold iPads sideways.`), h('label', {}, 'Class', cls), !classes.length && h('small', { className: 'dim' }, 'Add a class under Classes to track each student across games.'), h('label', {}, 'Time', mins), h('div', { className: 'two' }, gainRow, toughRow), fishRows, flagRows, stealRow, err,
+  put(second, choice, h('p', { className: 'dim' }, `Questions: ${s.title}. Students hold iPads sideways.`), h('label', {}, 'Class', cls), !classes.length && h('small', { className: 'dim' }, 'Add a class under Classes to track each student across games.'), h('div', { className: 'two' }, h('label', {}, 'Time', mins), h('label', {}, 'After a wrong answer, show the solution for', hold)), h('div', { className: 'two' }, gainRow, toughRow), fishRows, flagRows, stealRow, err,
     h('div', { className: 'row' }, open, h('button', { type: 'button', onclick: () => ask.close() }, 'Cancel')));
   ask.onclose = () => ask.classList.remove('wide'); setGame('');
   ask.showModal();
@@ -5443,6 +5447,7 @@ async function game(code) {
       if (head.dataset.k !== g.state + (n > 0)) {
         head.dataset.k = g.state + (n > 0);
         put(head, h('div', {}, h('h1', {}, g.title), h('p', {}, modeName(g.mode) + (g.className ? ', ' + g.className : '')),
+          g.state !== 'ended' && h('label', { className: 'gain' }, 'After a wrong answer, show the solution for', h('select', { onchange: e => link.send({ t: 'hold', n: Number(e.target.value) }) }, HOLDS.map(n => h('option', { value: n, selected: n === g.hold }, n + ' seconds')))),
           ['climb', 'flag'].includes(g.mode) && g.state !== 'ended' && h('label', { className: 'gain' }, 'Energy for each correct answer', h('select', { onchange: e => link.send({ t: 'gain', n: Number(e.target.value) }) }, [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000].map(n => h('option', { value: n, selected: n === g.gain }, n)))),
           g.mode === 'fish' && g.state !== 'ended' && h('label', { className: 'gain' }, 'Difficulty: marker speed', h('select', { onchange: e => link.send({ t: 'speed', n: Number(e.target.value) }) }, BAY.SPEEDS.map((n, i) => h('option', { value: i, selected: i === g.speed }, n)))),
           g.mode === 'fish' && g.state !== 'ended' && h('label', { className: 'gain' }, 'Bait for each correct answer', h('select', { onchange: e => link.send({ t: 'gain', n: Number(e.target.value) }) }, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => h('option', { value: n, selected: n === g.bait }, n)))),
