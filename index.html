@@ -56,8 +56,19 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--gold);outline-o
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 .teacher{color:#fff;font-size:18px;font-weight:600;padding:12px}#net button{margin-left:14px;background:var(--gold);border-radius:99px;padding:8px 16px;font-weight:700}
+body.climbing main{max-width:none;padding:0;min-height:0}body.climbing{height:100dvh;overflow:hidden}
+.climb{position:relative;flex:1;width:100%;overflow:hidden;touch-action:none;-webkit-touch-callout:none}.climb canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.c-top{position:absolute;top:14px;left:14px;display:flex;gap:10px;font-weight:800;font-size:22px;font-variant-numeric:tabular-nums;pointer-events:none}.c-energy,.c-height{background:var(--ink);color:#fff;border-radius:14px;padding:8px 16px}.c-energy{background:var(--gold);color:var(--ink)}.c-energy.low{background:#ffb4a6}
+.c-ask{position:absolute;top:12px;right:14px;background:var(--gold);font-weight:800;font-size:22px;padding:12px 22px;border-radius:16px;box-shadow:0 5px 0 rgba(13,47,58,.45)}.c-ask.need{animation:need 1s infinite alternate}@keyframes need{to{transform:scale(1.08)}}
+.c-pad,.c-jump{position:absolute;bottom:22px;touch-action:none;cursor:pointer;color:#fff;font-weight:800}.c-pad span,.c-jump{border:3px solid rgba(255,255,255,.75)}.c-pad{left:18px;display:flex;gap:6px}.c-pad span{width:104px;height:104px;display:grid;place-items:center;font-size:38px;background:rgba(13,47,58,.62);border-radius:26px}.c-jump{right:18px;width:132px;height:132px;border-radius:50%;display:grid;place-items:center;font-size:26px;background:rgba(13,47,58,.62)}.c-pad .on,.c-jump.on{background:var(--gold);color:var(--ink)}
+.c-msg{position:absolute;top:84px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font-weight:800;font-size:21px;padding:12px 22px;border-radius:16px;opacity:0;pointer-events:none;width:max-content;max-width:90%;z-index:3}.c-msg.on{animation:say 2.4s}@keyframes say{0%,80%{opacity:1}100%{opacity:0}}
+.c-panel{position:absolute;inset:0;overflow:auto;touch-action:pan-y;background:rgba(10,74,86,.9);padding:14px;display:flex;flex-direction:column;gap:14px;z-index:2}.c-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#fff;font-weight:700;font-size:19px;padding-left:270px;min-height:62px;text-align:left}.c-bar .go{padding:12px 24px;font-size:22px}.c-top{z-index:3}
+.c-card{margin:auto;width:100%;max-width:960px;display:flex;flex-direction:column;align-items:center;gap:16px}
+@media(max-width:600px){.c-top{font-size:17px;gap:6px}.c-energy,.c-height{padding:6px 11px}.c-pad span{width:78px;height:86px}.c-jump{width:104px;height:104px;font-size:22px}.c-ask{font-size:18px;padding:10px 16px}.c-bar{padding-left:0;padding-top:52px;font-size:16px}.c-bar .go{font-size:18px;padding:10px 18px}}
+@media(prefers-reduced-motion:reduce){.c-msg.on{opacity:1}}
 </style>
 <style data-view="teacher">
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.mode{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer}.mode:has(:checked){border-color:var(--sea);background:var(--wash)}.mode b{display:block}.mode small{font-weight:400;color:var(--soft)}
 :root{--ink:#0d2f3a;--soft:#4b6670;--line:#d3e0e2;--sea:#0b6b75;--gold:#ffc83d;--wash:#eef5f5;--good:#17764a;--goodbg:#d5efdf;--bad:#a83224;--badbg:#fbdfda;--mid:#7a5300;--midbg:#ffeebf;
 font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);line-height:1.45}
 *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#fff;font-size:16px}
@@ -2539,6 +2550,72 @@ function chestArt(open, tint) {
   return s;
 }
 
+// ================= Cloud Climb: the world and its physics =================
+// Every student gets the same mountain, built from the game code. Heights are in world units; 10 units = 1 m.
+const CLIMB = { W: 1200, G: 2000, RUN: 330, JUMP: 900, AIR: 780, BOUNCE: 1260, STAGE: 960, JUMP_COST: 15, RUN_COST: 1 / 45, GAIN: 100, HALF: 18 };
+const CAMPS = ['Meadow', 'Treetop Camp', 'Rooftop Camp', 'Cloud Camp', 'Storm Camp', 'Sunset Camp', 'Star Camp', 'Comet Camp', 'Moon Summit'];
+const CLIMB_TOP = CLIMB.STAGE * (CAMPS.length - 1);
+function climbLevel(seed) {
+  let a = Number(seed) >>> 0;
+  const r = () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const out = [{ x: 600, y: 0, w: CLIMB.W, kind: 'camp', stage: 0 }];
+  for (let s = 0; s < CAMPS.length - 1; s++) {
+    const rows = s < 3 ? 7 : s < 6 ? 6 : 5, step = CLIMB.STAGE / (rows + 1), base = s * CLIMB.STAGE;
+    let last = null;
+    for (let i = 1; i <= rows; i++) {
+      const w = 215 - s * 13, y = base + step * i + (r() - .5) * 16;
+      let x;
+      if (!last) x = 200 + r() * 800;
+      else {
+        const off = last.w / 2 + w / 2 + 20 + r() * (45 + s * 9), dir = r() < .5 ? -1 : 1;
+        x = last.x + dir * off;
+        if (x < w / 2 + 70 || x > CLIMB.W - w / 2 - 70) x = last.x - dir * off;
+      }
+      const moves = s >= 2 && i > 1 && r() < .3;
+      last = { x, y, w, stage: s, kind: moves ? 'move' : 'step', amp: moves ? 50 : 0, sp: 1 + r() * .6, ph: r() * 6.28, path: true };
+      out.push(last);
+      if (r() < .55) {                                   // a spare ledge on the other side, sometimes springy
+        const side = x < 600 ? x + w / 2 + 170 + r() * 260 : x - w / 2 - 170 - r() * 260;
+        if (side > 90 && side < CLIMB.W - 90) out.push({ x: side, y: y + (r() - .5) * 50, w: 120, stage: s, kind: r() < .3 ? 'spring' : 'step', amp: 0, sp: 0, ph: 0 });
+      }
+    }
+    out.push({ x: 600, y: base + CLIMB.STAGE, w: CLIMB.W, kind: 'camp', stage: s + 1 });
+  }
+  return out;
+}
+const platX = (p, t) => p.amp ? p.x + p.amp * Math.sin(t * p.sp + p.ph) : p.x;
+const newClimber = (x = 600, y = 0) => ({ x, y, vx: 0, vy: 0, t: 0, on: null, air: true, coyote: 0, want: 0, energy: 0, used: 0, face: 1, event: '' });
+// One small step of time. dir is -1, 0 or 1; jump is true on the moment of pressing.
+function climbStep(c, level, dir, jump, dt) {
+  const K = CLIMB, spend = n => { n = Math.min(n, c.energy); c.energy -= n; c.used += n; };
+  c.event = '';
+  if (c.on) c.x += platX(c.on, c.t + dt) - platX(c.on, c.t);
+  c.t += dt;
+  if (c.on && c.energy < .5) dir = 0;                    // out of energy: stand still, but always finish a jump
+  const aim = dir * K.RUN, grip = (c.on ? 4200 : 2600) * dt;
+  c.vx += Math.max(-grip, Math.min(grip, aim - c.vx));
+  if (dir) c.face = dir;
+  const old = c.x;
+  c.x = Math.max(K.HALF, Math.min(K.W - K.HALF, c.x + c.vx * dt));
+  if (dir) spend(Math.abs(c.x - old) * K.RUN_COST);
+  c.coyote = c.on ? .1 : c.coyote - dt;
+  c.want = jump ? .13 : c.want - dt;
+  if (c.want > 0) {
+    const ground = c.coyote > 0;
+    if (c.energy < K.JUMP_COST) { if (jump) c.event = 'empty'; c.want = 0; }
+    else if (ground || (c.air && c.vy < 500)) { c.vy = ground ? K.JUMP : K.AIR; if (!ground) c.air = false; else c.air = true; c.on = null; c.coyote = 0; c.want = 0; spend(K.JUMP_COST); c.event = 'jump'; }
+  }
+  if (c.on) {
+    if (Math.abs(c.x - platX(c.on, c.t)) > c.on.w / 2 + 12) c.on = null; else { c.vy = 0; c.y = c.on.y; return; }
+  }
+  c.vy = Math.max(-1300, c.vy - K.G * dt);
+  const from = c.y; c.y += c.vy * dt;
+  if (c.vy <= 0) {
+    let hit = null;
+    for (const p of level) if (p.y <= from + .01 && p.y >= c.y && Math.abs(c.x - platX(p, c.t)) <= p.w / 2 + 12 && (!hit || p.y > hit.y)) hit = p;
+    if (hit) { c.y = hit.y; c.air = true; if (hit.kind === 'spring') { c.vy = K.BOUNCE; c.event = 'spring'; } else { c.on = hit; c.vy = 0; c.event = 'land'; } }
+  }
+}
 // ================= Game rules =================
 const rid = (n = 9) => btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(n)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const rand = n => Math.floor(crypto.getRandomValues(new Uint32Array(1))[0] / 4294967296 * n);
@@ -2552,7 +2629,8 @@ const WRONG_WAIT = 2500;   // ms a student must look at the explanation after a 
 const MAX_PLAYERS = 80;
 
 class Game {
-  constructor({ code, set, minutes, stealing, cls, onChange }) {
+  constructor({ code, set, minutes, stealing, cls, onChange, mode }) {
+    this.mode = mode === 'climb' ? 'climb' : 'chest';
     this.id = Date.now().toString(36) + '-' + rid(4);
     this.code = code;
     this.title = set.title;
@@ -2603,6 +2681,7 @@ class Game {
     if (this.players.size >= MAX_PLAYERS) return { error: 'This game is full.' };
     const p = {
       id: rid(6), token: rid(18), name, gold: 0, streak: 0, bestStreak: 0,
+      earned: 0, used: 0, px: 600, py: 0, top: 0, bonus: 0, posAt: Date.now(),   // Cloud Climb; gold holds the height in metres
       phase: 'wait', key: 0, queue: [], last: -1, answers: [], lastAt: Date.now(), send: null, note: ''
     };
     this.players.set(p.id, p);
@@ -2668,6 +2747,7 @@ class Game {
 
   act(p, m) {
     if (this.state !== 'playing') return;
+    if (m.t === 'pos') return this.climbed(p, m);
     // Every screen has a key. A late or repeated tap from an older screen is ignored.
     if (m.key !== p.key) return this.sendTo(p);
     p.lastAt = Date.now();
@@ -2688,6 +2768,11 @@ class Game {
     p.answers.push({ q: p.qi, c: picked, ok, ms: Date.now() - p.shownAt, at: Date.now() });
     if (ok) {
       p.streak++; p.bestStreak = Math.max(p.bestStreak, p.streak);
+      if (this.mode === 'climb') {
+        p.earned += CLIMB.GAIN;
+        if (p.top >= CLIMB_TOP) { p.bonus += 10; this.height(p); }     // at the summit, answers keep adding height
+        return this.nextQuestion(p);
+      }
       p.chests = [this.roll(), this.roll(), this.roll()];
       this.setPhase(p, 'chest');
     } else {
@@ -2701,6 +2786,21 @@ class Game {
       this.setPhase(p, 'wrong');
     }
   }
+
+  height(p) { p.gold = Math.floor(p.top / 10) + p.bonus; }
+  climbed(p, m) {
+    if (this.mode !== 'climb' || ![m.x, m.y, m.top, m.used].every(Number.isFinite)) return;
+    const now = Date.now(), most = p.top + 200 + (now - p.posAt) * 1.3, before = Math.floor(p.top / CLIMB.STAGE);
+    p.px = Math.max(0, Math.min(CLIMB.W, m.x)); p.py = Math.max(0, Math.min(CLIMB_TOP + 400, m.y));
+    p.used = Math.max(p.used, Math.min(m.used, p.earned));
+    // Nobody can gain height faster than the game allows, or without earning any energy.
+    if (p.earned) p.top = Math.max(p.top, Math.min(m.top, most, CLIMB_TOP));
+    p.posAt = now; p.lastAt = now; this.height(p);
+    const stage = Math.floor(p.top / CLIMB.STAGE);
+    if (stage > before) this.say(`${p.name} reached ${CAMPS[stage]}`);
+    this.touch();
+  }
+  climbers() { return [...this.players.values()].filter(p => p.send).map(p => [p.id, p.name, Math.round(p.px), Math.round(p.py)]); }
 
   roll() {
     const n = rand(100);
@@ -2763,7 +2863,7 @@ class Game {
   viewFor(p) {
     const v = {
       t: 'state', state: this.state, title: this.title, name: p.name, gold: p.gold, streak: p.streak,
-      phase: p.phase, key: p.key, left: this.timeLeft(), note: p.note, players: this.players.size
+      phase: p.phase, key: p.key, mode: this.mode, left: this.timeLeft(), note: p.note, players: this.players.size
     };
     if (this.state === 'ended') {
       const list = this.ranked();
@@ -2779,6 +2879,7 @@ class Game {
       return v;
     }
     if (this.state === 'lobby') return v;
+    if (this.mode === 'climb') Object.assign(v, { code: this.code, earned: p.earned, used: p.used, px: p.px, py: p.py, top: p.top });
     const q = this.questions[p.qi];
     if (p.phase === 'question') { v.q = q.q; v.topic = q.topic; v.options = p.order.map(i => q.options[i]); }
     if (p.phase === 'wrong') {
@@ -2793,7 +2894,7 @@ class Game {
   hostView() {
     const now = Date.now();
     return {
-      t: 'host', id: this.id, code: this.code, state: this.state, title: this.title, className: this.className,
+      t: 'host', mode: this.mode, id: this.id, code: this.code, state: this.state, title: this.title, className: this.className,
       left: this.timeLeft(), total: this.questions.length, feed: this.feed.map(f => f.text), roster: this.roster,
       players: this.ranked().map(p => {
         const latest = new Map(p.answers.map(a => [a.q, a.ok]));
@@ -2814,7 +2915,7 @@ class Game {
 
   report() {
     return {
-      id: this.id, title: this.title, level: this.level, subject: this.subject, code: this.code,
+      id: this.id, mode: this.mode, title: this.title, level: this.level, subject: this.subject, code: this.code,
       classId: this.classId, className: this.className, startedAt: this.startedAt, endedAt: this.endedAt,
       live: this.state !== 'ended', questions: this.questions,
       players: this.ranked().map(p => ({ name: p.name, gold: p.gold, bestStreak: p.bestStreak, answers: p.answers }))
@@ -3018,7 +3119,7 @@ const Host = (() => {
       pushing = false; if (!game) return;
       const v = { ...game.hostView(), online, saveError };
       for (const w of watchers) w(v);
-      if (screens) screens.postMessage({ code: game.code, site: SITE, v: { state: v.state, title: v.title, left: v.left, feed: v.feed, players: v.players.map(p => ({ name: p.name, gold: p.gold })) } });
+      if (screens) screens.postMessage({ code: game.code, site: SITE, v: { state: v.state, mode: v.mode, title: v.title, left: v.left, feed: v.feed, players: v.players.map(p => ({ name: p.name, gold: p.gold })) } });
     }, 300);
   }
   function snapshot() {
@@ -3042,6 +3143,13 @@ const Host = (() => {
     } catch (e) { saveError = e.message; }
   }
   setInterval(() => { if (dirty) snapshot(); }, 1500);
+  let wasAt = '';
+  setInterval(() => {                       // tell climbers where their classmates are
+    if (!game || game.mode !== 'climb' || game.state !== 'playing') return;
+    const all = game.climbers(), now = JSON.stringify(all);
+    if (now === wasAt) return; wasAt = now;
+    for (const p of game.players.values()) if (p.send) p.send({ t: 'pals', list: all.filter(x => x[0] !== p.id) });
+  }, 2000);
   addEventListener('pagehide', snapshot);
 
   // Holds this game's place in Firebase, and takes it back if the connection drops.
@@ -3070,8 +3178,8 @@ const Host = (() => {
         if (over || !connected) return;
         const seats = node.child('in');
         try {
+          await node.child('host').set(uid);          // first, because Firebase checks the next line's permission straight away
           await node.onDisconnect().remove();
-          await node.child('host').set(uid);
           if (over) return;
           seats.off();
           seats.on('child_added', s => { if (!conns.has(s.key)) join(s.key); }, () => fail(new Bad('lost')));
@@ -3167,7 +3275,7 @@ const Host = (() => {
       const set = get(sets(), body.setId, 'Question set'), cls = body.classId ? get(classes(), body.classId, 'Class') : null;
       for (let i = 0; i < 4; i++) {
         if (link) { link.close(); link = null; }
-        const g = game = new Game({ code: String(100000 + rand(900000)), set, cls, minutes: body.minutes, stealing: body.stealing, onChange: changed });
+        const g = game = new Game({ code: String(100000 + rand(900000)), set, cls, minutes: body.minutes, stealing: body.stealing, mode: body.mode, onChange: changed });
         try { await listen(g, true); dirty = true; return { code: g.code }; }
         catch (e) { game = null; link = null; if (e.message !== 'refused') throw e; }
       }
@@ -3210,6 +3318,149 @@ function qrImage(code, cls) {
   return h('img', { className: cls || '', alt: 'QR code to join the game', src: 'data:image/svg+xml,' + encodeURIComponent(q.createSvgTag({ cellSize: 8, margin: 16, scalable: true })) });
 }
 
+// ================= Cloud Climb on screen =================
+// ---- Cloud Climb on the iPad: drawing, touch buttons and the question card ----
+const Climb = (() => {
+  const SKY = [['#8fd8e8', '#d9f2e4'], ['#74c7e6', '#c5ecdf'], ['#5db4e3', '#bfe6f0'], ['#7fc0ee', '#eef8fb'], ['#46617f', '#8aa3b5'], ['#e8825a', '#ffd08a'], ['#1d2b5a', '#6a4f8f'], ['#0d1638', '#2c3c7a'], ['#070c22', '#141f4a']];
+  const TOPS = ['#58b368', '#3f9a5a', '#e2674a', '#ffffff', '#8193a6', '#f2a544', '#9a7bd1', '#5fd0d6', '#f4e7b0'];
+  const SIDE = ['#8a5a3c', '#7a4e35', '#a64a35', '#cfe3ee', '#5a6b7d', '#b3652f', '#5b4694', '#2f7f95', '#b9a873'];
+  const HUES = ['#ff8a5c', '#ffc83d', '#7ed66b', '#5cc9f2', '#b48cff', '#ff84b7', '#4fe0b5', '#ffd9a0'];
+  const hue = name => HUES[[...name].reduce((n, c) => (n * 31 + c.codePointAt(0)) >>> 0, 7) % HUES.length];
+  let root, cv, ctx, level, me, v, send, raf, last, acc, dir = 0, jump = false, keys = {}, pals = new Map(), camera, sentAt = 0, sentKey = '', panel, card, meter, height, askBtn, shownQ, best = 0, puff = [], msg, size, code = null;
+
+  function creature(x, y, color, name, face, t, walking, faint) {
+    ctx.save(); ctx.translate(x, y); ctx.globalAlpha = faint ? .5 : 1;
+    const bob = walking ? Math.abs(Math.sin(t * 14)) * 3 : Math.sin(t * 3) * 1.2, ink = '#0d2f3a';
+    ctx.lineWidth = 3; ctx.strokeStyle = ink; ctx.lineCap = 'round';
+    ctx.beginPath(); const k = walking ? Math.sin(t * 14) * 6 : 0; ctx.moveTo(-8, -10); ctx.lineTo(-8 + k, 0); ctx.moveTo(8, -10); ctx.lineTo(8 - k, 0); ctx.stroke();
+    ctx.translate(0, -bob);
+    ctx.fillStyle = color; ctx.beginPath(); ctx.ellipse(0, -24, 20, 18, 0, 0, 7); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); for (let i = -2; i <= 2; i++) { ctx.moveTo(i * 5, -41 + Math.abs(i)); ctx.bezierCurveTo(i * 5 - 6, -47, i * 5 + 6, -50, i * 5 + Math.sin(t * 5 + i) * 2, -56 + Math.abs(i) * 2); }
+    ctx.lineWidth = 6; ctx.stroke(); ctx.strokeStyle = '#ffe9a8'; ctx.lineWidth = 2.6; ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(face * 5 - 6, -26, 5.5, 0, 7); ctx.arc(face * 5 + 6, -26, 5.5, 0, 7); ctx.fill();
+    ctx.fillStyle = ink; ctx.beginPath(); ctx.arc(face * 7 - 6, -26, 2.6, 0, 7); ctx.arc(face * 7 + 6, -26, 2.6, 0, 7); ctx.fill();
+    ctx.globalAlpha = faint ? .8 : 1; ctx.font = '700 15px ui-rounded, system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.lineWidth = 4; ctx.strokeStyle = ink; ctx.strokeText(name, 0, -64); ctx.fillStyle = '#fff'; ctx.fillText(name, 0, -64);
+    ctx.restore();
+  }
+  const mix = (a, b, t) => { const p = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)), x = p(a), y = p(b); return `rgb(${x.map((n, i) => Math.round(n + (y[i] - n) * t))})`; };
+
+  function draw(t) {
+    const r = root.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1), W = Math.round(r.width * dpr), H = Math.round(r.height * dpr);
+    if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+    const wide = r.width > r.height ? 1050 : 680, s = W / wide, high = H / s;
+    const tx = Math.max(wide / 2 - 30, Math.min(CLIMB.W - wide / 2 + 30, me.x)), ty = Math.max(high * .5 - 190, me.y + high * .1);
+    if (!camera) camera = { x: tx, y: ty };
+    camera.x += (tx - camera.x) * .12; camera.y += (ty - camera.y) * .14;
+    const sy = y => high / 2 - (y - camera.y), left = camera.x - wide / 2, zone = Math.max(0, Math.min(SKY.length - 1.001, camera.y / CLIMB.STAGE)), z = Math.floor(zone), f = zone - z;
+    ctx.setTransform(s, 0, 0, s, 0, 0);
+    const g = ctx.createLinearGradient(0, 0, 0, high); g.addColorStop(0, mix(SKY[z][0], SKY[z + 1 < SKY.length ? z + 1 : z][0], f)); g.addColorStop(1, mix(SKY[z][1], SKY[z + 1 < SKY.length ? z + 1 : z][1], f));
+    ctx.fillStyle = g; ctx.fillRect(0, 0, wide, high);
+    const night = Math.max(0, Math.min(1, zone - 5));
+    for (let i = 0; i < 40; i++) {                       // clouds low down, stars high up, drifting slower than the climb
+      const px = ((i * 397 + t * (i % 3 + 2) * 2) % (wide + 240)) - 120, py = (((i * 211) + camera.y * .35) % (high + 160)) - 80;
+      if (night > 0) { ctx.globalAlpha = night * (.5 + .5 * Math.sin(t * 2 + i)); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(px, py, 1 + i % 3 * .8, 0, 7); ctx.fill(); }
+      if (night < 1 && i % 5 === 0) { ctx.globalAlpha = (1 - night) * .55; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.ellipse(px, py, 62, 16, 0, 0, 7); ctx.ellipse(px - 20, py - 13, 27, 19, 0, 0, 7); ctx.ellipse(px + 20, py - 10, 24, 16, 0, 0, 7); ctx.fill(); }
+    }
+    ctx.globalAlpha = 1; ctx.save(); ctx.translate(-left, 0);
+    ctx.fillStyle = 'rgba(13,47,58,.25)'; ctx.fillRect(-200, 0, 200, high); ctx.fillRect(CLIMB.W, 0, 200, high);
+    for (const p of level) {
+      const y = sy(p.y); if (y < -60 || y > high + 60) continue;
+      const x = platX(p, me.t) - p.w / 2, i = p.stage, tall = p.kind === 'camp' ? 34 : 24;
+      if (p.kind === 'spring') { ctx.fillStyle = '#f2604a'; ctx.beginPath(); ctx.roundRect(x, y, p.w, 12, 6); ctx.fill(); ctx.strokeStyle = '#0d2f3a'; ctx.lineWidth = 3; ctx.beginPath(); for (let q = 0; q < 5; q++) { ctx.moveTo(x + 18 + q * 21, y + 12); ctx.lineTo(x + 27 + q * 21, y + 20); ctx.lineTo(x + 18 + q * 21, y + 28); } ctx.stroke(); continue; }
+      ctx.fillStyle = SIDE[i]; ctx.beginPath(); ctx.roundRect(x, y, p.w, tall, p.kind === 'camp' ? 0 : 9); ctx.fill();
+      ctx.fillStyle = TOPS[i]; ctx.beginPath(); ctx.roundRect(x, y, p.w, 11, p.kind === 'camp' ? 0 : 6); ctx.fill();
+      if (p.kind === 'move') { ctx.fillStyle = '#fff'; ctx.globalAlpha = .8; ctx.beginPath(); ctx.moveTo(x + 14, y + 17); ctx.lineTo(x + 22, y + 13); ctx.lineTo(x + 22, y + 21); ctx.moveTo(x + p.w - 14, y + 17); ctx.lineTo(x + p.w - 22, y + 13); ctx.lineTo(x + p.w - 22, y + 21); ctx.fill(); ctx.globalAlpha = 1; }
+      if (p.kind === 'camp' && i) {
+        ctx.strokeStyle = '#0d2f3a'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(130, y); ctx.lineTo(130, y - 92); ctx.stroke();
+        ctx.fillStyle = me.y >= p.y - 1 || best >= p.y ? '#ffc83d' : '#fff'; ctx.beginPath(); ctx.moveTo(132, y - 92); ctx.lineTo(196, y - 74); ctx.lineTo(132, y - 56); ctx.fill();
+        ctx.font = '800 19px ui-rounded, system-ui, sans-serif'; ctx.textAlign = 'left'; ctx.lineWidth = 4; ctx.strokeText(CAMPS[i], 146, y - 18); ctx.fillStyle = '#fff'; ctx.fillText(CAMPS[i], 146, y - 18);
+      }
+    }
+    for (const q of pals.values()) { q.x += (q.tx - q.x) * .06; q.y += (q.ty - q.y) * .06; const y = sy(q.y); if (y > -20 && y < high + 80) creature(q.x, y, hue(q.name), q.name, q.tx < q.x - 2 ? -1 : 1, t, Math.abs(q.tx - q.x) > 4, true); }
+    puff = puff.filter(q => (q.a -= .04) > 0); for (const q of puff) { ctx.globalAlpha = q.a * .7; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(q.x, sy(q.y), 16 * (1.3 - q.a), 0, 7); ctx.arc(q.x + 13, sy(q.y) + 2, 10 * (1.3 - q.a), 0, 7); ctx.fill(); } ctx.globalAlpha = 1;
+    creature(me.x, sy(me.y), hue(v.name), v.name, me.face, t, !!me.on && Math.abs(me.vx) > 30, false);
+    ctx.restore();
+  }
+
+  function flash(text) { msg.textContent = text; msg.classList.remove('on'); void msg.offsetWidth; msg.classList.add('on'); }
+  function report(now, force) {
+    if (!force && now - sentAt < 1000) return;
+    const m = { t: 'pos', x: Math.round(me.x), y: Math.round(me.y), top: Math.round(best), used: Math.round(me.used) }, k = JSON.stringify(m);
+    if (k !== sentKey && send(m)) { sentKey = k; sentAt = now; }
+  }
+  function frame(now) {
+    raf = requestAnimationFrame(frame);
+    acc += Math.min(.1, (now - last) / 1000 || 0); last = now;
+    const d = dir || ((keys.ArrowRight || keys.d ? 1 : 0) - (keys.ArrowLeft || keys.a ? 1 : 0));
+    while (acc >= 1 / 120) {
+      acc -= 1 / 120;
+      const wasY = me.fallFrom || me.y;
+      climbStep(me, level, panel.hidden ? d : 0, jump && panel.hidden, 1 / 120); jump = false;
+      if (!me.on) me.fallFrom = Math.max(wasY, me.y);
+      if (me.event === 'jump' || me.event === 'spring') puff.push({ x: me.x, y: me.y, a: 1 });
+      if (me.event === 'empty') { flash('No energy! Answer questions.'); askBtn.classList.add('need'); }
+      if (me.event === 'land') {
+        if (me.fallFrom - me.y > 260) flash('Down you go! Keep climbing.');
+        me.fallFrom = 0;
+        const before = Math.floor(best / CLIMB.STAGE); best = Math.max(best, me.y);
+        const nowAt = Math.floor(best / CLIMB.STAGE);
+        if (nowAt > before) flash(nowAt === CAMPS.length - 1 ? 'You reached the Moon Summit!' : CAMPS[nowAt] + '! You can’t fall below here.');
+      }
+    }
+    draw(now / 1000); report(now);
+    const e = Math.floor(me.energy);
+    if (meter.dataset.e !== String(e)) { meter.dataset.e = e; meter.textContent = 'Energy ' + e; meter.classList.toggle('low', e < 30); askBtn.classList.toggle('need', e < 30); }
+    const m = Math.floor(me.y / 10) + ' m'; if (height.textContent !== m) height.textContent = m;
+    const b = document.querySelector('#hud .gold'), bt = 'Best ' + Math.max(v.gold, Math.floor(best / 10)) + ' m'; if (b && b.textContent !== bt) b.textContent = bt;
+  }
+
+  function question() {
+    if (shownQ === v.key) return; shownQ = v.key;
+    const act = (t, extra) => { if (!send({ t, key: v.key, ...extra })) return false; card.querySelectorAll('button').forEach(b => { b.disabled = true; }); return true; };
+    if (v.phase === 'question') put(card, h('div', { className: 'question' }, v.q), h('div', { className: 'answers' }, v.options.map((o, i) => h('button', { onclick(e) { if (act('answer', { choice: i })) e.currentTarget.classList.add('sent'); } }, h('b', {}, 'ABCD'[i]), h('span', {}, o)))));
+    else if (v.phase === 'wrong') {
+      const next = h('button', { className: 'go', disabled: true, onclick: () => act('next') }, 'Next question');
+      put(card, h('h2', {}, 'Not this time'), h('div', { className: 'fix' }, h('p', {}, v.q), h('div', { className: 'no' }, 'You chose: ' + v.picked), h('div', { className: 'ans' }, 'Answer: ' + v.right), v.explain && h('p', {}, v.explain)), next);
+      setTimeout(() => { next.disabled = false; }, v.wait + 150);
+    }
+    panel.scrollTop = 0;
+  }
+  const openPanel = on => { panel.hidden = !on; dir = 0; keys = {}; askBtn.hidden = on; };
+  const key = e => { const k = e.key.length === 1 ? e.key.toLowerCase() : e.key; if (!panel || !panel.hidden) return; if ([' ', 'ArrowUp', 'w'].includes(k)) { e.preventDefault(); if (e.type === 'keydown' && !e.repeat) jump = true; } else if (['ArrowLeft', 'ArrowRight', 'a', 'd'].includes(k)) { e.preventDefault(); keys[k] = e.type === 'keydown'; } };
+  const calm = () => { dir = 0; keys = {}; };
+
+  function mount(app, view, tx) {
+    send = tx; v = view;
+    if (code !== v.code) { code = v.code; me = null; best = 0; pals.clear(); shownQ = null; }
+    level = climbLevel(v.code); camera = null; acc = 0; last = performance.now(); sentKey = ''; sentAt = 0; shownQ = null; puff = [];
+    if (!me) { me = newClimber(v.px, v.py + 2); me.used = v.used; best = v.gold * 10 > CLIMB_TOP ? CLIMB_TOP : Math.max(v.top || 0, 0); }
+    me.energy = Math.max(0, v.earned - me.used);
+    cv = h('canvas', { 'aria-label': 'Climbing game' }); ctx = cv.getContext('2d');
+    meter = h('div', { className: 'c-energy' }); height = h('div', { className: 'c-height' }); msg = h('div', { className: 'c-msg', role: 'status' }); card = h('div', { className: 'c-card' });
+    askBtn = h('button', { className: 'c-ask', onclick: () => openPanel(true) }, 'Get energy');
+    const pad = h('div', { className: 'c-pad', 'aria-hidden': 'true' }, h('span', {}, '◀'), h('span', {}, '▶')), up = h('div', { className: 'c-jump', 'aria-hidden': 'true' }, 'Jump');
+    const steer = e => { const r = pad.getBoundingClientRect(); dir = e.clientX < r.left + r.width / 2 ? -1 : 1; pad.children[0].className = dir < 0 ? 'on' : ''; pad.children[1].className = dir > 0 ? 'on' : ''; };
+    const rest = () => { dir = 0; pad.children[0].className = pad.children[1].className = ''; };
+    pad.onpointerdown = e => { e.preventDefault(); pad.setPointerCapture(e.pointerId); steer(e); }; pad.onpointermove = e => { if (dir) steer(e); }; pad.onpointerup = pad.onpointercancel = pad.onlostpointercapture = rest;
+    up.onpointerdown = e => { e.preventDefault(); jump = true; up.classList.add('on'); }; up.onpointerup = up.onpointercancel = up.onpointerleave = () => up.classList.remove('on');
+    panel = h('div', { className: 'c-panel' }, h('div', { className: 'c-bar' }, h('span', {}, `Each correct answer: +${CLIMB.GAIN} energy`), h('button', { className: 'go', onclick: () => openPanel(false) }, 'Climb!')), card);
+    root = h('div', { className: 'climb' }, cv, h('div', { className: 'c-top' }, meter, height), msg, pad, up, askBtn, panel);
+    put(app, root); openPanel(me.energy < 30);
+    addEventListener('keydown', key); addEventListener('keyup', key); addEventListener('blur', calm);
+    question(); raf = requestAnimationFrame(frame);
+  }
+  return {
+    show(app, view, tx) {
+      if (!root || !root.isConnected) return mount(app, view, tx);
+      const more = view.earned - v.earned; v = view; me.energy = Math.max(0, v.earned - me.used);
+      if (more > 0) flash(`Correct! +${more} energy`);
+      question();
+    },
+    pals(list) { const seen = new Set(); for (const [id, name, x, y] of list) { seen.add(id); const q = pals.get(id); if (q) { q.tx = x; q.ty = y; } else pals.set(id, { name, x, y, tx: x, ty: y }); } for (const id of pals.keys()) if (!seen.has(id)) pals.delete(id); },
+    hide() { if (!root) return; if (send && me) report(performance.now(), true); cancelAnimationFrame(raf); removeEventListener('keydown', key); removeEventListener('keyup', key); removeEventListener('blur', calm); root = null; },
+    peek: () => ({ me, level, best }), press(d, j) { dir = d; if (j) jump = true; }, open: openPanel
+  };
+})();
 // ================= Student view =================
 function studentView() {
 const app = document.getElementById('app'), hud = document.getElementById('hud'), toast = document.getElementById('toast'), net = document.getElementById('net');
@@ -3222,12 +3473,13 @@ const linkCode = (new URLSearchParams(location.search).get('code') || '').replac
 let seat = store.get(), code = linkCode, shown = null, endAt = null, toastTimer, view = null, tick;
 if (seat && linkCode && seat.code !== linkCode) seat = null;
 
-const show = (...kids) => { clearInterval(tick); put(app, kids); scrollTo(0, 0); };
+const show = (...kids) => { clearInterval(tick); Climb.hide(); document.body.classList.remove('climbing'); put(app, kids); scrollTo(0, 0); };
 const say = text => { toast.textContent = text; toast.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('on'), 3500); };
 
 const link = classLink({
   open() { link.send(seat ? { t: 'back', code: seat.code, token: seat.token } : { t: 'find', code }); },
   status(ok, why, tries) {
+    if (!ok) Climb.hide();
     if (ok) { net.hidden = true; shown = null; return; }
     if (seat) {                                   // mid-game: keep trying, and let the student give up
       net.hidden = false;
@@ -3244,6 +3496,7 @@ const link = classLink({
     else if (m.t === 'gone') { link.stop(); leave(); askCode(); }
     else if (m.t === 'removed') { link.stop(); leave(); askCode('Your teacher removed you from the game.'); }
     else if (m.t === 'moved') { link.stop(); leave(); askCode('You are now playing on another iPad.'); }
+    else if (m.t === 'pals') Climb.pals(m.list);
     else if (m.t === 'state') { render(m); if (m.state === 'ended') { link.stop(); store.set(null); } }
   }
 });
@@ -3277,9 +3530,10 @@ function askName(m) {
   input.focus();
 }
 
+const unit = v => v.mode === 'climb' ? ' m' : ' gold';
 function drawHud(v) {
   hud.hidden = false;
-  hud.replaceChildren(h('span', { className: 'who' }, v.name), h('span', { className: 'time' }, endAt ? clock(Math.max(0, endAt - Date.now())) : ''), h('span', { className: 'gold' }, v.gold + ' gold'));
+  hud.replaceChildren(h('span', { className: 'who' }, v.name), h('span', { className: 'time' }, endAt ? clock(Math.max(0, endAt - Date.now())) : ''), h('span', { className: 'gold' }, v.gold + unit(v)));
 }
 setInterval(() => { const t = hud.querySelector('.time'); if (t && endAt) t.textContent = clock(Math.max(0, endAt - Date.now())); }, 500);
 
@@ -3289,10 +3543,11 @@ function render(v) {
   drawHud(v);
   if (v.note) say(v.note);
   const id = v.state + ':' + v.phase + ':' + v.key;
+  if (v.mode === 'climb' && v.state === 'playing') { shown = id; document.body.classList.add('climbing'); return Climb.show(app, v, link.send); }
   if (id === shown) return;              // only the gold changed, so leave the screen alone
   shown = id;
   const act = (t, extra) => { if (!link.send({ t, key: v.key, ...extra })) return false; app.querySelectorAll('button').forEach(b => { b.disabled = true; }); return true; };
-  if (v.state === 'lobby') return show(h('h1', {}, 'You’re in, ' + v.name + '!'), h('p', {}, 'Game mode: Treasure Tide. Answer questions to open treasure chests. Your teacher will start the game soon.'));
+  if (v.state === 'lobby') return show(h('h1', {}, 'You’re in, ' + v.name + '!'), h('p', {}, (v.mode === 'climb' ? 'Game mode: Cloud Climb. Answer questions for energy, then run and jump up the mountain. Tap Jump twice to go higher.' : 'Game mode: Treasure Tide. Answer questions to open treasure chests.') + ' Your teacher will start the game soon.'));
   if (v.state === 'paused') return show(h('h1', {}, 'Paused'), h('p', {}, 'Eyes on your teacher.'));
   if (v.state === 'ended') return ended(v);
   if (v.phase === 'question') return show(h('div', { className: 'question' }, v.q), h('div', { className: 'answers' }, v.options.map((o, i) =>
@@ -3315,8 +3570,8 @@ function render(v) {
 }
 function ended(v) {
   const again = h('button', { className: 'go', onclick() { leave(); code = ''; askCode(); } }, 'Join another game');
-  show(h('h1', {}, v.rank === 1 ? 'You came first!' : `You came ${v.rank} of ${v.players}`), h('p', {}, `${v.gold} gold. ${v.correct} of ${v.answered} answers correct.`),
-    h('ol', { className: 'board' }, v.top.map((t, i) => h('li', { className: t.me ? 'me' : '' }, i + 1, h('span', {}, t.name), t.gold))),
+  show(h('h1', {}, v.rank === 1 ? 'You came first!' : `You came ${v.rank} of ${v.players}`), h('p', {}, `${v.mode === 'climb' ? 'You climbed ' + v.gold + ' m' : v.gold + ' gold'}. ${v.correct} of ${v.answered} answers correct.`),
+    h('ol', { className: 'board' }, v.top.map((t, i) => h('li', { className: t.me ? 'me' : '' }, i + 1, h('span', {}, t.name), t.gold + (v.mode === 'climb' ? ' m' : '')))),
     v.review.length > 0 && h('h2', {}, 'Look at these again'),
     v.review.map(r => h('div', { className: 'fix' }, h('p', {}, r.q), h('div', { className: 'ans' }, r.a), r.explain && h('p', {}, r.explain))), again);
 }
@@ -3383,14 +3638,16 @@ function hostBox(s, classes) {
   if (classes.length) cls.value = classes[0].id;
   const mins = h('select', {}, [5, 7, 10, 15, 20, 30].map(n => h('option', { value: n, selected: n === 10 }, n + ' minutes')), h('option', { value: 0 }, 'No limit: I will end it'));
   const open = h('button', { className: 'main' }, 'Open game');
-  const steal = h('input', { type: 'checkbox', checked: true }), err = h('div', { className: 'err', role: 'alert' });
+  let picked = 'climb';
+  const mode = (id, name, text) => h('label', { className: 'mode' }, h('input', { type: 'radio', name: 'mode', checked: id === picked, onchange: () => { picked = id; stealRow.hidden = id !== 'chest'; } }), h('span', {}, h('b', {}, name), h('small', {}, text)));
+  const steal = h('input', { type: 'checkbox', checked: true }), err = h('div', { className: 'err', role: 'alert' }), stealRow = h('label', { className: 'check', hidden: true }, steal, 'Chests can take or swap other students’ gold');
   ask.onclose = null;
   put(ask, h('form', { onsubmit: attempt(err, async () => {
     open.disabled = true; open.textContent = 'Opening…';
-    try { const g = await call('POST', 'games', { setId: s.id, classId: cls.value, minutes: Number(mins.value), stealing: steal.checked }); ask.close(); location.hash = '#/game/' + g.code; }
+    try { const g = await call('POST', 'games', { setId: s.id, classId: cls.value, minutes: Number(mins.value), stealing: steal.checked, mode: picked }); ask.close(); location.hash = '#/game/' + g.code; }
     finally { open.disabled = false; open.textContent = 'Open game'; }
   }) },
-    h('div', {}, h('h1', {}, s.title), h('div', { className: 'dim' }, 'Game mode: Treasure Tide')), h('label', {}, 'Class', cls), !classes.length && h('small', { className: 'dim' }, 'Add a class under Classes to track each student across games.'), h('label', {}, 'Time', mins), h('label', { className: 'check' }, steal, 'Chests can take or swap other students’ gold'), err,
+    h('div', {}, h('h1', {}, s.title), h('div', { className: 'modes' }, mode('climb', 'Cloud Climb', 'Answers give energy to run and jump up a mountain.'), mode('chest', 'Treasure Tide', 'Answers open chests that win or lose gold.'))), h('label', {}, 'Class', cls), !classes.length && h('small', { className: 'dim' }, 'Add a class under Classes to track each student across games.'), h('label', {}, 'Time', mins), stealRow, err,
     h('div', { className: 'row' }, open, h('button', { type: 'button', onclick: () => ask.close() }, 'Cancel'))));
   ask.showModal();
 }
@@ -3418,7 +3675,7 @@ async function game(code) {
       const lobby = g.state === 'lobby';
       if (head.dataset.k !== g.state + (n > 0)) {
         head.dataset.k = g.state + (n > 0);
-        put(head, h('div', {}, h('h1', {}, g.title), h('p', {}, g.className || 'No class chosen'),
+        put(head, h('div', {}, h('h1', {}, g.title), h('p', {}, (g.mode === 'climb' ? 'Cloud Climb' : 'Treasure Tide') + (g.className ? ', ' + g.className : '')),
           g.state !== 'ended' && [h('div', { className: 'code' }, g.code), h('p', {}, 'Students go to ' + SITE.replace(/^https?:\/\//, '')), /iPhone|iPad|Android/.test(navigator.userAgent) && h('p', { className: 'err' }, 'Hosting on a phone or tablet: keep this page on screen. The game stops if you switch apps or tabs. A laptop is better.'), location.protocol === 'file:' && h('p', { className: 'err' }, 'iPads cannot open a file on this computer. Upload index.html to your website, then open it from there.')],
           h('div', { className: 'row' },
             lobby && h('button', { className: 'main', disabled: !n, onclick: go('start') }, 'Start game'),
@@ -3434,9 +3691,9 @@ async function game(code) {
       put(body,
         g.saveError && h('p', { className: 'err' }, g.saveError, ' ', g.state === 'ended' && h('button', { onclick: go('save') }, 'Try saving again')),
         h('div', { className: 'stats' }, h('div', {}, h('b', {}, n), 'students'), !lobby && [h('div', {}, h('b', {}, ans), 'answers'), h('div', {}, h('b', {}, ans ? pct(ok, ans) + '%' : '–'), 'correct'), h('div', {}, h('b', {}, g.players.filter(p => status(p, g.state)[0] === 'Needs help').length), 'need help')]),
-        n ? h('div', { className: 'scroll' }, h('table', {}, h('thead', {}, h('tr', {}, h('th', { className: 'first' }, 'Student'), h('th', {}, 'Status'), !lobby && [h('th', {}, 'Last answers'), h('th', { className: 'n' }, 'Correct'), h('th', { className: 'c' }, 'Accuracy'), h('th', { className: 'n' }, 'Questions mastered'), h('th', { className: 'n' }, 'Gold')], h('th', {}, ''))),
+        n ? h('div', { className: 'scroll' }, h('table', {}, h('thead', {}, h('tr', {}, h('th', { className: 'first' }, 'Student'), h('th', {}, 'Status'), !lobby && [h('th', {}, 'Last answers'), h('th', { className: 'n' }, 'Correct'), h('th', { className: 'c' }, 'Accuracy'), h('th', { className: 'n' }, 'Questions mastered'), h('th', { className: 'n' }, g.mode === 'climb' ? 'Height' : 'Gold')], h('th', {}, ''))),
           h('tbody', {}, g.players.map(p => { const s = status(p, g.state); return h('tr', {}, h('td', { className: 'first' }, h('b', {}, p.name)), h('td', {}, h('span', { className: 'tag ' + s[1] }, s[0])),
-            !lobby && [h('td', {}, h('div', { className: 'dots' }, p.recent.map(x => h('i', { className: x ? 'good' : 'bad' }, x ? '✓' : '✗')))), h('td', { className: 'n' }, `${p.correct} of ${p.answered}`), h('td', { className: 'c' }, score(p.correct, p.answered)), h('td', { className: 'n' }, `${p.mastered} of ${g.total}`), h('td', { className: 'n' }, p.gold)], h('td', { className: 'n' }, g.state !== 'ended' && kick(p))); })))) : h('p', {}, 'Waiting for students. Open the class screen on your projector so they can scan the code.'),
+            !lobby && [h('td', {}, h('div', { className: 'dots' }, p.recent.map(x => h('i', { className: x ? 'good' : 'bad' }, x ? '✓' : '✗')))), h('td', { className: 'n' }, `${p.correct} of ${p.answered}`), h('td', { className: 'c' }, score(p.correct, p.answered)), h('td', { className: 'n' }, `${p.mastered} of ${g.total}`), h('td', { className: 'n' }, p.gold + (g.mode === 'climb' ? ' m' : ''))], h('td', { className: 'n' }, g.state !== 'ended' && kick(p))); })))) : h('p', {}, 'Waiting for students. Open the class screen on your projector so they can scan the code.'),
         missing.length > 0 && h('p', { style: 'margin-top:16px' }, 'Not joined yet: ' + missing.join(', ')) || '',
         !lobby && ans > 0 ? h('div', {}, h('h2', {}, 'Hardest questions so far'), h('div', { className: 'scroll' }, h('table', {}, h('tbody', {}, g.questions.filter(q => q.n).sort((a, b) => a.ok / a.n - b.ok / b.n).slice(0, 5).map(q => h('tr', {}, h('td', { className: 'wrap' }, q.q), h('td', { className: 'n' }, `${q.ok} of ${q.n}`), h('td', { className: 'c' }, score(q.ok, q.n)))))))) : '');
       if (focused) { const f = [...body.querySelectorAll('[aria-label]')].find(x => x.getAttribute('aria-label') === focused); if (f) f.focus(); }
@@ -3595,7 +3852,7 @@ function draw(g) {
     const top = g.players.slice(0, 8);
     put(app, 
       h('div', { className: 'bar' }, h('h1', {}, g.state === 'ended' ? (top[0] ? top[0].name + ' wins!' : 'Game over') : g.state === 'paused' ? 'Paused' : g.title), g.state !== 'ended' && g.left != null && h('div', { className: 'time' }, clock(g.left))),
-      h('div', { className: 'play' }, h('ol', {}, top.map((p, i) => h('li', {}, i + 1, h('span', {}, p.name), p.gold))), h('div', { className: 'feed' }, g.feed.slice(0, 6).map(f => h('p', {}, f)))),
+      h('div', { className: 'play' }, h('ol', {}, top.map((p, i) => h('li', {}, i + 1, h('span', {}, p.name), p.gold + (g.mode === 'climb' ? ' m' : '')))), h('div', { className: 'feed' }, g.feed.slice(0, 6).map(f => h('p', {}, f)))),
       g.state !== 'ended' && h('div', { className: 'bar' }, `Join at ${site} with code ${code}`));
   }
   last = g.state;
