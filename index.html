@@ -94,6 +94,8 @@ main:has(.scenery){justify-content:flex-start;padding-top:max(20px,8vh)}main:has
 .f-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.f-cards>div{background:#fff;border:3.500px solid #14202e;border-radius:20px;padding:12px;display:grid;justify-items:center;gap:4px;text-align:center;align-content:start}.f-cards canvas{width:120px;height:78px;object-fit:contain}.f-cards b{font-size:21px;font-weight:900}.f-cards span{font-weight:700}.f-cards small{font-size:15px;font-weight:600;color:#3d5564}.f-cards .go{margin-top:6px;padding:9px 14px;font-size:18px;width:100%}.f-cards .go:disabled{background:#dfe8ee;opacity:1;color:#4b626f;box-shadow:none}.f-cards i{font-style:normal;font-weight:800;padding:11px 0;color:#1f7a33}.f-cards .far{background:#dbe8ef}
 .f-box h3{margin:14px 0 6px;font-size:18px;font-weight:900}.f-book{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}.f-book div{background:#d9e6ed;border-radius:14px;padding:6px 4px;display:grid;justify-items:center;text-align:center}.f-book .got{background:#fff;box-shadow:inset 0 0 0 3px #14202e}.f-book canvas{width:86px;height:60px}.f-book b{font-size:14px;font-weight:800;line-height:1.15}.f-book small{font-size:13px;font-weight:600;color:#3d5564}
 @media(max-height:560px){.f-stick{width:124px;height:124px;left:14px;bottom:12px}.f-stick i{width:54px;height:54px}.f-bookbtn{top:102px;font-size:14px;padding:5px 11px}.f-act{font-size:21px}.f-catch{top:50px;padding:2px 14px 4px 8px}.f-catch canvas{width:100px;height:70px}.f-catch b{font-size:18px}.f-catch span,.f-catch em{font-size:14px}.f-head h2{font-size:22px}.f-head p{font-size:14px}.f-head{margin-bottom:8px}.f-box{padding:10px 14px}.f-cards{gap:8px}.f-cards>div{padding:6px}.f-cards canvas{width:78px;height:50px}.f-cards b{font-size:16px}.f-cards small,.f-cards span{font-size:13px}.f-cards .go{font-size:15px;padding:6px}}
+.f-meter{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:min(46vw,540px);text-align:center;pointer-events:none;z-index:1}.f-meter[hidden]{display:none}.f-meter b{display:inline-block;background:#14202e;color:#fff;font-size:21px;font-weight:900;border-radius:13px;padding:5px 18px;margin-bottom:12px}.f-meter div{position:relative;height:50px;border:4.500px solid #14202e;border-radius:17px;box-shadow:0 5px 0 #14202e}.f-meter i{position:absolute;top:-13px;bottom:-13px;width:15px;margin-left:-7.500px;background:#fff;border:4px solid #14202e;border-radius:9px}.f-meter.green b{background:#3fc463;color:#14202e}.f-meter.yellow b{background:#ffd23e;color:#14202e}.f-meter.red b{background:#f0564a;color:#14202e}.f-catch .top{background:#3fc463;margin-left:5px}
+@media(max-height:560px){.f-meter{bottom:16px;width:44vw}.f-meter b{font-size:16px;padding:3px 13px;margin-bottom:9px}.f-meter div{height:34px;border-width:3.500px;border-radius:12px}.f-meter i{top:-9px;bottom:-9px;width:12px;margin-left:-6px}}
 </style>
 <style data-view="teacher">
 .gain{display:flex;align-items:center;gap:12px;margin-bottom:14px}.gain select{width:auto}
@@ -2953,18 +2955,22 @@ const BAY = {
   // Five fish in each place, from common to legendary.
   FISH: ['Anchovy', 'Tilapia', 'Catfish', 'Snakehead', 'Golden Arowana', 'Mudskipper', 'Archerfish', 'Tiger Prawn', 'Mud Crab', 'Giant Grouper', 'Damselfish', 'Clownfish', 'Butterflyfish', 'Pufferfish', 'Rainbow Parrotfish',
     'Squid', 'Lanternfish', 'Moon Jellyfish', 'Moray Eel', 'Swordfish', 'Herring', 'Cod', 'Snow Crab', 'Arctic Char', 'King Salmon', 'Lava Carp', 'Crystal Koi', 'Ghost Ray', 'Star Puffer', 'Noodle Dragon'],
-  RARE: ['Common', 'Common', 'Uncommon', 'Rare', 'Legendary'], WORTH: [5, 8, 14, 30, 90], RICH: [1, 2.2, 4.5, 9, 17, 32], FARE: [0, 80, 280, 750, 1700, 3800],
-  // How often each kind bites. Better rods, quick hands and golden water move you down the table.
-  ODDS: [[48, 28, 16, 7, 1], [38, 30, 20, 10, 2], [28, 29, 25, 14, 4], [18, 26, 29, 20, 7], [10, 22, 32, 26, 10], [6, 16, 32, 32, 14]],
+  RARE: ['Common', 'Common', 'Uncommon', 'Rare', 'Legendary'], WORTH: [5, 8, 14, 30, 90], RICH: [1, 2.2, 4.5, 9, 17, 32], FARE: [0, 60, 220, 650, 1600, 3800],
+  // How often each kind bites. Better rods, a green hit and golden water move you down the table.
+  ODDS: [[48, 28, 16, 7, 1], [38, 30, 20, 10, 2], [28, 29, 25, 14, 4], [18, 26, 29, 20, 7], [10, 22, 32, 26, 10], [6, 16, 32, 32, 14], [3, 10, 30, 38, 19], [1, 5, 27, 42, 25]],
   KIT: [
     { name: 'Fishing rod', note: 'Rare fish bite more often', cost: [80, 500, 2500], levels: ['Bamboo rod', 'Steel rod', 'Pro rod', 'Star rod'] },
     { name: 'Fish bag', note: 'Carry more fish before selling', cost: [40, 250, 1200], levels: ['Holds 6', 'Holds 10', 'Holds 16', 'Holds 25'], size: [6, 10, 16, 25] },
     { name: 'Shoes', note: 'Run faster', cost: [60, 600], levels: ['Slippers', 'Sneakers', 'Rocket shoes'], speed: [235, 300, 370] }],
   worth(f) { const n = f % 100; return Math.round(this.WORTH[n % 5] * this.RICH[Math.floor(n / 5)]) * (f >= 100 ? 3 : 1); },
   pick(place, luck, roll) {                              // roll is 0 to 1
-    const a = Math.min(4, Math.floor(luck)), f = Math.min(1, luck - a), w = this.ODDS[a].map((x, i) => x + (this.ODDS[a + 1][i] - x) * f); let n = roll * 100, i = 0;
+    const a = Math.min(6, Math.floor(luck)), f = Math.min(1, luck - a), w = this.ODDS[a].map((x, i) => x + (this.ODDS[a + 1][i] - x) * f); let n = roll * 100, i = 0;
     while (i < 4 && n >= w[i]) n -= w[i++]; return place * 5 + i;
   },
+  // The timing bar: farther waters have a faster marker and a thinner green; better rods widen it. Widths are shares of the bar.
+  bar(place, rod) { return { sweep: 1350 - place * 110, green: .17 - place * .014 + rod * .02, yellow: .15 }; },
+  mark(ms, sweep) { const k = ms / sweep % 2; return k > 1 ? 2 - k : k; },
+  zone(at, mid, b) { const d = Math.abs(at - mid); return d <= b.green / 2 ? 2 : d <= b.green / 2 + b.yellow ? 1 : 0; },
   turn: () => Math.floor(Date.now() / 30000),
   hot: (turn, place) => (turn * 2 + place) % 5,          // which spot has golden water; it moves every 30 seconds
   PLACES: [
@@ -3186,9 +3192,10 @@ class Game {
   }
   earn(p, n) { p.coins += n; p.gold += n; }
   cast(p, m) {                                           // one bait, one fish; m.n stops a repeated tap from counting twice
-    const now = Date.now(); if (m.n !== p.casts || p.bait < 1 || p.bag.length >= BAY.KIT[1].size[p.kit[1]] || now - p.castAt < 700 || ![0, 1, 2, 3, 4].includes(m.s)) return;
-    const luck = p.kit[0] + (m.quick ? .5 : 0) + (m.s === BAY.hot(BAY.turn(), p.place) ? 1 : 0), n = BAY.pick(p.place, luck, rand(1e6) / 1e6), f = n + (rand(20) ? 0 : 100);
-    p.bait--; p.casts++; p.castAt = now; p.bag.push(f); p.caught = { f, first: 0 }; p.spot = -1;
+    const now = Date.now(); if (m.n !== p.casts || p.bait < 1 || p.bag.length >= BAY.KIT[1].size[p.kit[1]] || now - p.castAt < 700 || ![0, 1, 2, 3, 4].includes(m.s) || ![0, 1, 2].includes(m.hit)) return;
+    if (!m.hit) { p.bait--; p.casts++; p.castAt = now; p.spot = -1; p.caught = { miss: 1 }; return; }     // red: the fish takes the bait and gets away
+    const luck = p.kit[0] + (m.hit === 2 ? 2 : 0) + (m.s === BAY.hot(BAY.turn(), p.place) ? 1 : 0), n = BAY.pick(p.place, luck, rand(1e6) / 1e6), f = n + (rand(20) ? 0 : 100);
+    p.bait--; p.casts++; p.castAt = now; p.bag.push(f); p.caught = { f, first: 0, hit: m.hit }; p.spot = -1;
     if (!p.book.includes(n)) { p.book.push(n); p.caught.first = BAY.worth(n); this.earn(p, p.caught.first); if (p.book.length === 30) this.say(`${p.name} filled the whole fish book!`); }
     if (n % 5 === 4 || (f >= 100 && n % 5 > 1)) this.say(`${p.name} caught a ${f >= 100 ? 'golden ' : ''}${BAY.FISH[n]}!`);
   }
@@ -4407,7 +4414,7 @@ function bayPainter() {
 }
 const fishPic = (n, size, o = {}) => { const c = h('canvas', { width: size * 2, height: size * 1.4, 'aria-hidden': 'true' }); Art.fish(c.getContext('2d'), size * .97, size * .7, n % 100, size / 78, 1, { shiny: n >= 100, ...o }); return c; };
 const Fish = (() => {
-  let root, cv, painter, v, send, raf, last, me, code = null, place = -1, pals = new Map(), crowd = [], bits = [], line = null, near = null, stick = null, keys = {}, sentAt = 0, sentKey = '', fast = false, shownQ, panel, card, sheet, board, msg, big, act, askBtn, bookBtn, popup, popTimer, top, gainText, tapped = 0, signed = true;
+  let root, cv, painter, v, send, raf, last, me, code = null, place = -1, pals = new Map(), crowd = [], bits = [], line = null, near = null, stick = null, keys = {}, sentAt = 0, sentKey = '', fast = false, shownQ, panel, card, sheet, board, msg, big, act, askBtn, bookBtn, popup, popTimer, meter, top, gainText, tapped = 0, signed = true;
   const flash = text => { msg.textContent = text; msg.classList.remove('on'); void msg.offsetWidth; msg.classList.add('on'); };
   const room = () => BAY.KIT[1].size[v.kit[1]], full = () => v.bag.length >= room(), here = () => BAY.PLACES[v.place], open = () => !panel.hidden || !sheet.hidden;
   const tell = (t, x) => send({ t, key: v.key, ...x });
@@ -4418,9 +4425,16 @@ const Fish = (() => {
     const p = here(), far = q => Math.hypot(q[0] - me.x, q[1] - me.y); if (far(p.market) < BAY.NEAR) return { k: 'sell' }; if (far(p.shop) < BAY.NEAR) return { k: 'shop' };
     const s = p.spots.map((q, i) => [far(q), i]).sort((a, b) => a[0] - b[0])[0]; if (far(p.boat) < BAY.NEAR && far(p.boat) < s[0]) return { k: 'boat' }; if (s[0] < BAY.REACH) return { k: 'cast', s: s[1] }; return far(p.boat) < BAY.NEAR ? { k: 'boat' } : null;
   }
+  function pull(now, hit) {                              // stop the marker, show how it went, and tell the teacher's game
+    line.reel = now; line.hit = hit; meter.className = 'f-meter ' + ['red', 'yellow', 'green'][hit]; meter.firstChild.textContent = ['Missed!', 'Good!', 'Perfect!'][hit]; tell('cast', { n: v.casts, s: line.s, hit });
+  }
+  function bitten(now) {                                 // a fish is on: the bar appears with green in a new spot each time
+    const b = BAY.bar(v.place, v.kit[0]), mid = .3 + Math.random() * .4, p = x => (x * 100).toFixed(1) + '%', g0 = mid - b.green / 2, g1 = mid + b.green / 2;
+    Object.assign(line, { bite: now, bar: b, mid }); meter.className = 'f-meter'; meter.firstChild.textContent = 'Stop it on green!'; meter.children[1].style.background = `linear-gradient(90deg,#f0564a ${p(g0 - b.yellow)},#ffd23e 0 ${p(g0)},#3fc463 0 ${p(g1)},#ffd23e 0 ${p(g1 + b.yellow)},#f0564a 0)`; meter.hidden = false;
+  }
   function press() {
     const now = performance.now(); if (open() || now - tapped < 140) return; tapped = now;
-    if (line) { if (line.reel) return; if (line.bite) { line.reel = now; tell('cast', { n: v.casts, s: line.s, quick: now - line.bite < 900 }); } else if (now - line.at > 450) { flash('Too soon! Wait for the !'); line.due = Math.max(line.due, now + 700); } return; }
+    if (line) { if (line.reel) return; if (line.bite) { if (now - line.bite > 250) pull(now, BAY.zone(BAY.mark(now - line.bite, line.bar.sweep), line.mid, line.bar)); } else if (now - line.at > 450) { flash('Too soon! Wait for the !'); line.due = Math.max(line.due, now + 700); } return; }
     if (!near) return flash('Walk to a fishing spot, the market, the shop or the boat.');
     if (near.k === 'sell') { if (!v.bag.length) return flash('Your bag is empty. Go and catch some fish!'); tell('sell'); }
     else if (near.k === 'shop') shop(); else if (near.k === 'boat') trips();
@@ -4432,10 +4446,11 @@ const Fish = (() => {
     raf = requestAnimationFrame(frame); const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; if (innerHeight > innerWidth) stick = null;
     let dx = 0, dy = 0; if (!open()) { if (stick) { dx = stick.x; dy = stick.y; } else { dx = (keys.ArrowRight || keys.d ? 1 : 0) - (keys.ArrowLeft || keys.a ? 1 : 0); dy = (keys.ArrowDown || keys.s ? 1 : 0) - (keys.ArrowUp || keys.w ? 1 : 0); const n = Math.hypot(dx, dy) || 1; dx /= n; dy /= n; } }
     if (line) {
-      line.fly = Math.min(1, (now - line.at) / 420); if (!line.bite && now > line.due) line.bite = now;
-      if (line.bite && !line.reel && now - line.bite > 2600) { line.reel = now; tell('cast', { n: v.casts, s: line.s, quick: false }); }
+      line.fly = Math.min(1, (now - line.at) / 420); if (!line.bite && now > line.due) bitten(now);
+      if (line.bite && !line.reel) { const at = BAY.mark(now - line.bite, line.bar.sweep); line.over = BAY.zone(at, line.mid, line.bar); meter.children[1].firstChild.style.left = at * 100 + '%'; if (now - line.bite > 9000) pull(now, 0); }
       if (line.reel && now - line.reel > 5000) line = null; else if ((dx || dy) && !line.bite) line = null;
     }
+    if (!meter.hidden && !(line && line.bite) && now - (meter.until || 0) > 0) meter.hidden = true;
     const ox = me.x, oy = me.y; if ((dx || dy) && !line) { const far = BAY.KIT[2].speed[v.kit[2]] * dt; bayWalk(here(), me, dx, dy, far); if (Math.abs(dx) > .15) me.face = Math.sign(dx); } me.vx = dt ? (me.x - ox) / dt : 0; me.vy = dt ? (me.y - oy) / dt : 0;
     near = look(); const label = line ? (line.reel ? 'Reeling' : line.bite ? 'Pull!' : 'Wait') : near ? { sell: 'Sell', shop: 'Shop', boat: 'Boat', cast: 'Fish' }[near.k] : ''; if (act.textContent !== label) act.textContent = label; act.classList.toggle('idle', !label); act.classList.toggle('bite', !!(line && line.bite && !line.reel));
     const p = here(), next = v.place === v.boats && v.boats < 5 && v.coins >= BAY.FARE[v.boats + 1], goal = open() || line ? null : full() ? p.market : next && !v.bag.length ? p.boat : null;
@@ -4448,7 +4463,7 @@ const Fish = (() => {
   }
   const place_ = n => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
   function caught(c) {
-    const n = c.f % 100, kind = BAY.RARE[n % 5]; clearTimeout(popTimer); put(popup, fishPic(c.f, 104), h('div', {}, h('small', { className: 'r' + n % 5 }, c.f >= 100 ? 'Golden ' + kind.toLowerCase() : kind), h('b', {}, BAY.FISH[n]), h('span', {}, `Worth ${BAY.worth(c.f)} coins`), c.first && h('em', {}, `New fish! +${c.first} coins`)));
+    const n = c.f % 100, kind = BAY.RARE[n % 5]; clearTimeout(popTimer); put(popup, fishPic(c.f, 104), h('div', {}, h('small', { className: 'r' + n % 5 }, c.f >= 100 ? 'Golden ' + kind.toLowerCase() : kind), c.hit === 2 && h('small', { className: 'top' }, 'Perfect pull'), h('b', {}, BAY.FISH[n]), h('span', {}, `Worth ${BAY.worth(c.f)} coins`), c.first > 0 && h('em', {}, `New fish! +${c.first} coins`)));
     popup.hidden = false; popup.style.animation = 'none'; void popup.offsetWidth; popup.style.animation = ''; popTimer = setTimeout(() => { popup.hidden = true; }, 2300); if (c.first || n % 5 > 2) shower(n % 5 > 3 ? 40 : 14);
   }
   const shower = n => { for (let i = 0; i < n; i++) bits.push({ x: me.x, y: me.y - 40, vx: (Math.random() - .5) * 460, vy: -260 - Math.random() * 380, r: 8 + Math.random() * 6, q: Math.random() * 6, a: 1.1 }); };
@@ -4468,7 +4483,7 @@ const Fish = (() => {
     else if (v.phase === 'wrong') { const next = h('button', { className: 'go', disabled: true, onclick: () => { if (tell('next')) next.disabled = true; } }, 'Next question'); put(card, h('h2', {}, 'Not this time'), h('div', { className: 'fix' }, h('p', {}, v.q), h('div', { className: 'no' }, 'You chose: ' + v.picked), h('div', { className: 'ans' }, 'Answer: ' + v.right), v.explain && h('p', {}, v.explain)), next); setTimeout(() => { if (v.key === key) next.disabled = false; }, v.wait + 150); }
     panel.scrollTop = 0;
   }
-  const openPanel = on => { panel.hidden = !on; askBtn.hidden = bookBtn.hidden = on; board.hidden = on; stick = null; keys = {}; if (on) { sheet.hidden = true; if (line && !line.reel) line = null; } else sign(); };
+  const openPanel = on => { panel.hidden = !on; askBtn.hidden = bookBtn.hidden = on; board.hidden = on; stick = null; keys = {}; if (on) { sheet.hidden = true; if (line && !line.bite) line = null; } else sign(); };
   const key = e => { const k = e.key.length === 1 ? e.key.toLowerCase() : e.key; if (!panel || open()) return; if (k === ' ' || k === 'Enter') { if (e.target.tagName === 'BUTTON') return; e.preventDefault(); if (e.type === 'keydown' && !e.repeat) press(); } else if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'a', 's', 'd', 'w'].includes(k)) { e.preventDefault(); keys[k] = e.type === 'keydown'; } };
   const calm = () => { stick = null; keys = {}; };
   function arrive(first) { place = v.place; if (!first) { [me.x, me.y] = here().start; line = null; sheet.hidden = true; } painter = painter || bayPainter(); put(big, h('small', {}, `Place ${place + 1} of 6`), h('b', {}, here().name)); big.classList.remove('on'); signed = false; sign(); }
@@ -4476,19 +4491,19 @@ const Fish = (() => {
   function mount(app, view, tx) {
     send = tx; v = view; if (code !== v.code) { code = v.code; me = null; pals.clear(); } last = performance.now(); sentKey = ''; sentAt = 0; shownQ = null; bits = []; line = null; painter = bayPainter(); keys = {}; stick = null;
     if (!me || place !== v.place) { me = { x: v.px, y: v.py, vx: 0, vy: 0, face: 1 }; if (!bayFree(here(), me.x, me.y)) [me.x, me.y] = here().start; }
-    cv = h('canvas', { 'aria-label': 'Fishing game' }); top = { coins: h('div', { className: 'c-height f-coins' }), time: h('div', { className: 'c-time' }), bag: h('div', { className: 'c-energy f-bag' }) }; msg = h('div', { className: 'c-msg', role: 'status' }); big = h('div', { className: 'c-big' }); card = h('div', { className: 'c-card' }); board = h('div', { className: 'h-board' }); popup = h('div', { className: 'f-catch', hidden: true, role: 'status' }); sheet = h('div', { className: 'f-sheet', hidden: true });
+    cv = h('canvas', { 'aria-label': 'Fishing game' }); top = { coins: h('div', { className: 'c-height f-coins' }), time: h('div', { className: 'c-time' }), bag: h('div', { className: 'c-energy f-bag' }) }; msg = h('div', { className: 'c-msg', role: 'status' }); big = h('div', { className: 'c-big' }); card = h('div', { className: 'c-card' }); board = h('div', { className: 'h-board' }); popup = h('div', { className: 'f-catch', hidden: true, role: 'status' }); sheet = h('div', { className: 'f-sheet', hidden: true }); meter = h('div', { className: 'f-meter', hidden: true }, h('b', { role: 'status' }), h('div', {}, h('i', {})));
     askBtn = h('button', { className: 'c-ask', onclick: () => openPanel(true) }, 'Questions'); bookBtn = h('button', { className: 'f-bookbtn', onclick: () => { line = null; book(); } }); act = h('div', { className: 'c-jump f-act', role: 'button', 'aria-label': 'Fish, sell or buy' });
     const knob = h('i', {}), pad = h('div', { className: 'f-stick', 'aria-hidden': 'true' }, knob), steer = e => { const r = pad.getBoundingClientRect(), R = r.width / 2; let x = (e.clientX - r.left - R) / R, y = (e.clientY - r.top - R) / R; const n = Math.hypot(x, y), k = n > 1 ? 1 / n : 1; x *= k; y *= k; knob.style.transform = `translate(${x * R * .6}px,${y * R * .6}px)`; const f = Math.min(1, n); stick = f < .22 ? { x: 0, y: 0 } : { x: x / f * Math.min(1, f * 1.3), y: y / f * Math.min(1, f * 1.3) }; }, rest = () => { stick = null; knob.style.transform = ''; };
     pad.onpointerdown = e => { e.preventDefault(); pad.setPointerCapture(e.pointerId); steer(e); }; pad.onpointermove = e => { if (stick) steer(e); }; pad.onpointerup = pad.onpointercancel = pad.onlostpointercapture = rest;
     act.onpointerdown = e => { e.preventDefault(); act.classList.add('on'); press(); }; act.onpointerup = act.onpointercancel = act.onpointerleave = () => act.classList.remove('on');
     panel = h('div', { className: 'c-panel' }, h('div', { className: 'c-bar' }, gainText = h('span', {}), h('button', { className: 'go', onclick: () => openPanel(false) }, 'Go fishing!')), card);
-    root = h('div', { className: 'climb fishing' }, cv, big, board, pad, act, askBtn, bookBtn, popup, panel, h('div', { className: 'c-top' }, top.coins, top.time, top.bag), sheet, msg); put(app, root); paint(); openPanel(v.bait < 1 && !v.bag.length); arrive(true);
+    root = h('div', { className: 'climb fishing' }, cv, big, board, pad, act, askBtn, bookBtn, popup, meter, panel, h('div', { className: 'c-top' }, top.coins, top.time, top.bag), sheet, msg); put(app, root); paint(); openPanel(v.bait < 1 && !v.bag.length); arrive(true);
     addEventListener('keydown', key); addEventListener('keyup', key); addEventListener('blur', calm); question(); raf = requestAnimationFrame(frame);
   }
   return {
     show(app, view, tx) {
       if (!root || !root.isConnected) return mount(app, view, tx); const old = v; v = view;
-      if (v.casts > old.casts) { line = null; if (v.caught) caught(v.caught); } else if (line && line.reel) line = null;
+      if (v.casts > old.casts) { line = null; meter.until = performance.now() + 650; if (v.caught && v.caught.miss) flash('It got away with your bait!'); else if (v.caught) caught(v.caught); } else if (line && line.reel) line = null;
       if (v.bait > old.bait) flash(`Correct! +${v.bait - old.bait} bait${v.streak >= 3 ? ` (${v.streak} in a row)` : ''}`); if (v.sold > old.sold) { flash(`Sold for ${v.sold - old.sold} coins!`); shower(Math.min(36, 8 + (v.sold - old.sold) / 12)); }
       v.kit.forEach((l, i) => { if (l > old.kit[i]) { flash(`${BAY.KIT[i].levels[l]}: yours!`); shower(16); } }); if (v.place !== old.place) arrive(); else if (!sheet.hidden) ({ shop, boat: trips, book })[sheet.dataset.is](); paint(); question();
     },
@@ -4620,7 +4635,7 @@ function choose(v) {
   }
   choosing.on = v.char; choosing.cards.forEach((b, i) => b.classList.toggle('on', i === v.char));
   choosing.title.textContent = v.char < 0 ? `Hi ${v.name}! Choose your character` : `${Art.CHARS[v.char].name} is ready ${({ climb: 'to climb', fish: 'to fish' })[v.mode] || 'to hunt'}!`;
-  choosing.note.textContent = v.state === 'lobby' ? (v.char < 0 ? 'Tap the one you like. You can change until the game starts.' : v.mode === 'climb' ? 'Your teacher will start soon. Hold your iPad sideways, and tap Jump twice to go higher.' : v.mode === 'fish' ? 'Your teacher will start soon. Answer for bait, catch fish, sell them, and sail to new places!' : 'Your teacher will start soon. Answer to open chests: safe, lucky or wild. Clear all six islands!') : 'The game has started. Tap one to join in.';
+  choosing.note.textContent = v.state === 'lobby' ? (v.char < 0 ? 'Tap the one you like. You can change until the game starts.' : v.mode === 'climb' ? 'Your teacher will start soon. Hold your iPad sideways, and tap Jump twice to go higher.' : v.mode === 'fish' ? 'Your teacher will start soon. Answer for bait. When a fish bites, stop the marker on green for better fish!' : 'Your teacher will start soon. Answer to open chests: safe, lucky or wild. Clear all six islands!') : 'The game has started. Tap one to join in.';
 }
 function drawHud(v) {
   hud.hidden = false;
