@@ -97,6 +97,11 @@ main:has(.scenery){justify-content:flex-start;padding-top:max(20px,8vh)}main:has
 .f-meter{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:min(46vw,540px);text-align:center;pointer-events:none;z-index:1}.f-meter[hidden]{display:none}.f-meter b{display:inline-block;background:#14202e;color:#fff;font-size:21px;font-weight:900;border-radius:13px;padding:5px 18px;margin-bottom:12px}.f-meter div{position:relative;height:50px;border:4.500px solid #14202e;border-radius:17px;box-shadow:0 5px 0 #14202e}.f-meter i{position:absolute;top:-13px;bottom:-13px;width:15px;margin-left:-7.500px;background:#fff;border:4px solid #14202e;border-radius:9px}.f-meter.green b{background:#3fc463;color:#14202e}.f-meter.yellow b{background:#ffd23e;color:#14202e}.f-meter.red b{background:#f0564a;color:#14202e}.f-catch .top{background:#3fc463;margin-left:5px}
 @media(max-height:560px){.f-meter{bottom:16px;width:44vw}.f-meter b{font-size:16px;padding:3px 13px;margin-bottom:9px}.f-meter div{height:34px;border-width:3.500px;border-radius:12px}.f-meter i{top:-9px;bottom:-9px;width:12px;margin-left:-6px}}
 .frac{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:middle;text-align:center;line-height:1.1;font-size:.86em;margin:.05em .14em;white-space:nowrap}.frac u{text-decoration:none;padding:0 .2em}.frac u:first-child{border-bottom:.1em solid currentColor;padding-bottom:.04em}.frac u:last-child{padding-top:.04em}
+.g-chips{background:none!important;border:0!important;padding:0!important;display:flex;gap:6px;white-space:nowrap}.g-chips div{border:3.500px solid #14202e;border-radius:14px;padding:4px 11px;display:flex;gap:7px;align-items:center;color:#14202e;font-size:18px}.g-chips b{font-size:24px;line-height:1}.g-chips .me{box-shadow:0 0 0 4px #fff}
+.g-map{position:absolute;top:76px;left:16px;width:138px;height:138px;pointer-events:none}.climb>canvas.g-map{inset:76px auto auto 16px;width:138px;height:138px}.g-up{grid-template-columns:repeat(4,1fr)!important}.flagging .c-big b{-webkit-text-stroke-width:0;text-shadow:0 0 0 #14202e;filter:drop-shadow(0 0 1px #14202e)}
+.g-pick{display:flex;gap:10px;width:100%;justify-content:center}.g-pick[hidden]{display:none}.g-pick button,.g-pick div{border:4px solid #14202e;border-radius:18px;color:#14202e;font-weight:800;padding:10px 24px;min-width:150px;box-shadow:0 5px 0 #14202e}.g-pick button b{display:block;font-size:22px;font-weight:900;line-height:1.1}.g-pick small{font-size:15px;font-weight:700}.g-pick button:disabled{opacity:.45;filter:saturate(.4)}.g-pick .on{box-shadow:0 0 0 5px #fff,0 0 0 9px #14202e}.grouping .chars canvas{height:min(20vh,16vw,140px)}
+.board .g-spot{width:26px;height:26px;border-radius:50%;border:3px solid #14202e}
+@media(max-height:560px){.climb>canvas.g-map{inset:50px auto auto 12px;width:98px;height:98px}.g-chips div{font-size:14px;padding:2px 8px;border-width:3px}.g-chips b{font-size:18px}.g-pick button,.g-pick div{padding:2px 12px;min-width:84px;border-width:3px;border-radius:13px}.g-pick button b{font-size:16px}.g-pick small{font-size:12px}.grouping .chars canvas{height:17vh}.grouping .chars button{padding:1px 2px 3px}}
 </style>
 <style data-view="teacher">
 .gain{display:flex;align-items:center;gap:12px;margin-bottom:14px}.gain select{width:auto}
@@ -166,6 +171,7 @@ body.present nav,body.present header,body.present .private,body.present .tabs{di
 @media print{nav,header,.toolbar,.seg,.filter,button{display:none!important}body{background:#fff;padding:0}.card,.tile{box-shadow:none;break-inside:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .scenery{position:fixed;inset:0;width:100%;height:100%;z-index:-1}.login{border:4px solid #14202e;box-shadow:0 9px 0 #14202e;max-width:400px;margin:9vh auto;text-align:center;gap:10px;padding:22px 28px 26px}.login h1{font-size:33px;font-weight:900;margin:0}.login .sub{margin:0 auto}.login label{text-align:left}.login input{font-size:27px;text-align:center;letter-spacing:.25em;border:3px solid #14202e;border-radius:14px;padding:11px}.login .row{display:grid;gap:9px}.login .main{font-size:20px;padding:13px}.login .btn{border-color:transparent;text-decoration:underline}.crew{display:flex;justify-content:center;margin-top:-70px}.crew .face{border:4px solid #14202e;margin:0 -7px;width:84px;height:84px}.crew .face:nth-child(2){transform:translateY(-12px);z-index:1}.plain{border-color:transparent;color:#5b21b6}
 .frac{display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:middle;text-align:center;line-height:1.1;font-size:.86em;margin:.05em .14em;white-space:nowrap}.frac u{text-decoration:none;padding:0 .2em}.frac u:first-child{border-bottom:.1em solid currentColor;padding-bottom:.04em}.frac u:last-child{padding-top:.04em}
+.g-rows{display:grid;gap:10px}.g-rows[hidden]{display:none}.g-score{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}.g-score div{flex:1;min-width:120px;border:3px solid;border-radius:16px;padding:10px 16px;color:#14202e}.g-score span{display:block;font-weight:800}.g-score b{font-size:34px;line-height:1.1;margin-right:8px}.g-field{width:100%;height:auto;display:block;cursor:pointer}.g-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:10px 0 22px}.g-cols>div{border:2.500px solid;border-radius:16px;padding:12px;color:#14202e}.g-cols>div>b{font-size:18px}.g-cols label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;font-weight:600}.g-cols label span{overflow:hidden;text-overflow:ellipsis}.g-cols select{width:auto;padding:3px 6px;font-size:13px}
 </style>
 <style data-view="screen">
 :root{font-family:ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",system-ui,sans-serif;--ink:#0d2f3a;--gold:#ffc83d}
@@ -182,6 +188,7 @@ ol{list-style:none;margin:0;padding:0;display:grid;gap:1vh}
 li{display:flex;gap:1.5vw;background:#0a5e6b;border-radius:14px;padding:1.1vh 1.6vw;font-weight:700;font-size:clamp(18px,2.2vw,36px)}li:first-child{background:var(--gold);color:var(--ink)}li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .feed{font-size:clamp(16px,1.5vw,26px);line-height:1.35}.feed p{margin:0 0 1.4vh;overflow-wrap:anywhere}
 a{color:#fff}@media(max-width:700px){.join,.play{grid-template-columns:1fr}}
+.g-wall{display:flex;gap:18px;margin:10px 0 24px}.g-wall div{flex:1;border-radius:24px;padding:14px 10px;text-align:center;color:#14202e;font-weight:800;border:5px solid #14202e}.g-wall span{display:block;font-size:30px}.g-wall b{font-size:72px;line-height:1;margin-right:8px}.g-wall small{font-size:22px}
 </style>
 </head><body>
 <template id="student"><header id="hud" hidden></header><main id="app"></main><div id="toast" role="status"></div><div id="turn"><div><i></i><b>Turn your iPad sideways</b><span>If the screen doesn’t turn, swipe down from the top-right corner and tap the lock with an arrow around it.</span></div></div><div id="net" role="status" hidden></div></template>
@@ -2991,8 +2998,8 @@ const WRONG_WAIT = 2500;   // ms a student must look at the explanation after a 
 const MAX_PLAYERS = 80;
 
 // ================= Fishing Bay: places, fish and prices =================
-const BUILD = 13;                                        // raise this whenever the rules between teacher and student change
-const MODES = { climb: ['Cloud Climb', ' m'], chest: ['Treasure Hunt', ' gold'], fish: ['Fishing Bay', ' coins'] };
+const BUILD = 14;                                        // raise this whenever the rules between teacher and student change
+const MODES = { climb: ['Cloud Climb', ' m'], chest: ['Treasure Hunt', ' gold'], fish: ['Fishing Bay', ' coins'], flag: ['Capture the Flag', ' points'] };
 const modeName = m => (MODES[m] || MODES.chest)[0], unitOf = m => (MODES[m] || MODES.chest)[1];
 const BAY = {
   W: 1800, H: 1300, REACH: 210, NEAR: 135,
@@ -3049,16 +3056,49 @@ function bayWalk(p, me, dx, dy, far) {                   // walk, sliding along 
   return false;
 }
 
+// ================= Capture the Flag: groups, map and rules =================
+const FLAG = {
+  TEAMS: [['Red', '#f0564a', '#ffd3cb'], ['Blue', '#3f8fe0', '#cfe4ff'], ['Green', '#35b25c', '#cdf0d0'], ['Yellow', '#f5b81f', '#fff0b8'], ['Purple', '#9a5be0', '#e6d6ff']],
+  RING: 112, HOME: 188, GRAB: 92, TAG: 78, CALM: .2, FREEZE: 2500, CAMP: 6000, DASH: { time: 850, wait: 4000, boost: 1.9, cost: 40 }, COST: 1 / 12,
+  POINTS: { grab: 10, capture: 100, tag: 15, save: 40 },
+  KIT: [
+    { name: 'Speed', note: 'Run faster', cost: [450, 900, 1500], speed: [250, 285, 320, 355] },
+    { name: 'Light feet', note: 'Running uses less energy', cost: [350, 700, 1200], use: [1, .8, .62, .5] },
+    { name: 'Brain boost', note: 'More energy for each answer', cost: [400, 800, 1400], gain: [1, 1.25, 1.5, 1.8] }],
+  SHIELD: 300,
+  price(base, gain) { return Math.round(base * gain / 300 / 10) * 10; },
+  map(n) {
+    if (this.maps[n]) return this.maps[n];
+    const R = [0, 0, 1120, 1160, 1260, 1360][n], turn = 2 * Math.PI / n, bases = [], walls = [], spin = k => Math.PI + k * turn;
+    for (let k = 0; k < n; k++) {
+      const c = Math.cos(spin(k)), s = Math.sin(spin(k)), at = (r, q) => [r * R * c - q * R * s, r * R * s + q * R * c], wall = (...p) => walls.push([...at(p[0], p[1]), ...at(p[2], p[3])]);
+      const [x, y] = at(.72, 0); bases.push({ x, y, a: spin(k), home: at(.72 + 170 / R, 0) });
+      wall(.5, -.3, .5, -.11); wall(.5, .11, .5, .3); wall(.31, 0, .4, 0); wall(.64, -.25, .78, -.25); wall(.64, .25, .78, .25); wall(.86, -.37, .86, -.37); wall(.86, .37, .86, .37); wall(.36, -.17, .36, -.17); wall(.36, .17, .36, .17);
+      if (n < 4) for (const e of [-1, 1]) { const a = e * turn * .4, C = Math.cos(a), S = Math.sin(a); wall(.42 * C, .42 * S, .56 * C, .56 * S); wall(.78 * C, .78 * S, .78 * C, .78 * S); }
+    }
+    return this.maps[n] = { n, R, turn, bases, walls, spin };
+  },
+  maps: {},
+  side(m, x, y) { return Math.hypot(x, y) < m.R * this.CALM ? -1 : ((Math.round((Math.atan2(y, x) - Math.PI) / m.turn) % m.n) + m.n) % m.n; },     // whose ground this is; -1 is the calm middle
+  stands(m, k, many) { const b = m.bases[k]; return [...Array(many)].map((_, i) => { const q = (i - (many - 1) / 2) * 52; return [b.x - Math.sin(b.a) * q, b.y + Math.cos(b.a) * q]; }); },
+  free(m, x, y, team) {
+    if (Math.hypot(x, y) > m.R - 34) return false; const b = m.bases[team]; if (b && Math.hypot(x - b.x, y - b.y) < this.RING + 16) return false;      // nobody may stand on their own flag
+    return !m.walls.some(([a, c, d, e]) => { const l = (d - a) ** 2 + (e - c) ** 2, u = l ? Math.max(0, Math.min(1, ((x - a) * (d - a) + (y - c) * (e - c)) / l)) : 0; return Math.hypot(x - a - u * (d - a), y - c - u * (e - c)) < 44; });
+  },
+  walk(m, me, dx, dy, far, team) { for (const a of [0, .5, -.5, 1, -1, 1.4, -1.4]) { const c = Math.cos(a), s = Math.sin(a), x = me.x + (dx * c - dy * s) * far * c, y = me.y + (dx * s + dy * c) * far * c; if (this.free(m, x, y, team)) { me.x = x; me.y = y; return true; } } return false; }
+};
+
 class Game {
   static speeds(n) { return [0, 1, 2, 3].includes(Number(n)) && n !== '' && n != null ? Number(n) : 1; }     // how fast the fishing marker moves
   static baits(n) { return Math.max(1, Math.min(10, Math.round(Number(n)))) || 3; }     // bait for each correct answer in Fishing Bay
   static energy(n) { return Math.max(100, Math.min(1000, Math.round(Number(n) / 100) * 100)) || 100; }     // 100, 200 ... 1000
-  constructor({ code, set, minutes, stealing, cls, onChange, mode, gain, tough, bait, speed }) {
+  constructor({ code, set, minutes, stealing, cls, onChange, mode, gain, tough, bait, speed, teams, pick, expect }) {
     this.tough = [0, 1, 2].includes(tough) ? tough : 1;
     this.gain = Game.energy(gain);
     this.mode = MODES[mode] ? mode : 'chest';
     this.bait = Game.baits(bait);
     this.speed = Game.speeds(speed);
+    this.teams = [2, 3, 4, 5].includes(teams) ? teams : 2; this.pick = pick === 'choose' ? 'choose' : 'random'; this.expect = Math.max(0, Math.min(MAX_PLAYERS, Math.floor(Number(expect)) || 0)); this.scores = Array(this.teams).fill(0); this.flags = []; this.each = 1;     // Capture the Flag
     this.id = Date.now().toString(36) + '-' + rid(4);
     this.code = code;
     this.title = set.title;
@@ -3111,11 +3151,14 @@ class Game {
       id: rid(6), token: rid(18), name, gold: 0, streak: 0, bestStreak: 0,
       char: -1, isle: 0, digs: 0, shield: 0, relics: 0,   // Treasure Hunt
       bait: 0, coins: 0, sold: 0, bag: [], kit: [0, 0, 0], place: 0, boats: 0, book: [], casts: 0, caught: null, castAt: 0, spot: -1,   // Fishing Bay; gold holds the coins earned
+      team: -1, teamAt: 0, warp: 0, spent: 0, carry: -1, up: [0, 0, 0], guard: 0, frozen: 0, safe: 0, ringAt: 0, caps: 0, tags: 0, dash: 0,   // Capture the Flag
       earned: 0, used: 0, px: CLIMB.START - 10 + this.players.size % 8 * 40, py: 0, top: 0, bonus: 0, posAt: Date.now(),   // Cloud Climb; gold holds the height in metres
       phase: 'wait', key: 0, queue: [], last: -1, answers: [], lastAt: Date.now(), send: null, note: ''
     };
     if (this.mode === 'fish') { p.px = BAY.PLACES[0].start[0] - 60 + this.players.size % 5 * 30; p.py = BAY.PLACES[0].start[1] - 20 + this.players.size % 3 * 24; }
     this.players.set(p.id, p);
+    if (this.mode === 'flag' && (this.pick === 'random' || this.state !== 'lobby')) { this.setGroup(p, this.smallest(p)); if (this.state !== 'lobby') this.sendHome(p); }
+    if (this.mode === 'flag' && this.state === 'lobby') setTimeout(() => this.state === 'lobby' && this.sendAll(), 50);
     if (this.state !== 'lobby') this.nextQuestion(p);
     this.touch();
     return { player: p };
@@ -3127,6 +3170,7 @@ class Game {
   start() {
     if (this.state !== 'lobby' || !this.players.size) return;
     this.startedAt = Date.now();
+    if (this.mode === 'flag') this.setField();
     for (const p of this.players.values()) this.nextQuestion(p);
     this.run();
   }
@@ -3180,8 +3224,10 @@ class Game {
 
   act(p, m) {
     if (m.t === 'char') { if (this.state !== 'ended' && Number.isInteger(m.c) && m.c >= 0 && m.c < Art.CHARS.length) { p.char = m.c; this.touch(); this.sendTo(p); } return; }
+    if (m.t === 'team') { if (this.mode === 'flag') this.pickGroup(p, m.k); return; }
     if (this.state !== 'playing') return;
-    if (m.t === 'pos') return this.mode === 'fish' ? this.walked(p, m) : this.climbed(p, m);
+    if (this.mode === 'flag' && m.t === 'up') { this.upgrade(p, m); this.touch(); return this.sendTo(p); }
+    if (m.t === 'pos') return this.mode === 'flag' ? this.ran(p, m) : this.mode === 'fish' ? this.walked(p, m) : this.climbed(p, m);
     if (this.mode === 'fish' && ['cast', 'sell', 'buy', 'sail'].includes(m.t)) { p.lastAt = Date.now(); this[m.t](p, m); this.touch(); return this.sendTo(p); }
     // Every screen has a key. A late or repeated tap from an older screen is ignored.
     if (m.key !== p.key) return this.sendTo(p);
@@ -3208,6 +3254,7 @@ class Game {
         if (p.top >= CLIMB_TOP) { p.bonus += 10; this.height(p); }     // at the summit, answers keep adding height
         return this.nextQuestion(p);
       }
+      if (this.mode === 'flag') { p.earned += Math.round(this.gain * FLAG.KIT[2].gain[p.up[2]]); return this.nextQuestion(p); }
       if (this.mode === 'fish') { p.bait += this.bait + (p.streak >= 5 ? 2 : p.streak >= 3 ? 1 : 0); return this.nextQuestion(p); }     // a streak brings extra bait
       p.chests = shuffle(['safe', 'lucky', 'wild']);
       this.setPhase(p, 'chest');
@@ -3232,6 +3279,55 @@ class Game {
     if (stage > before) this.say(stage >= CAMPS.length - 1 ? `${p.name} reached the ${CAMPS[stage]}!` : `${p.name} reached level ${stage + 1}: ${CAMPS[stage]}`);
     this.touch();
   }
+
+  // ---- Capture the Flag ----
+  groupSizes(skip) { const n = Array(this.teams).fill(0); for (const p of this.players.values()) if (p !== skip && p.team >= 0) n[p.team]++; return n; }
+  // Groups stay as equal as they can: with 11 students in 2 groups, one may hold 6 and the other 5. First come, first served.
+  groupOpen(k, p) { const n = Math.max(this.expect, this.players.size), low = Math.floor(n / this.teams), extra = n % this.teams, size = this.groupSizes(p); return size[k] < low || (size[k] === low && size.filter((x, i) => i !== k && x > low).length < extra); }
+  smallest(p) { const n = this.groupSizes(p), low = Math.min(...n); return shuffle(n.map((x, i) => i).filter(i => n[i] === low))[0]; }
+  setGroup(p, k) { p.team = k; p.teamAt = Date.now(); }
+  pickGroup(p, k) { if (this.pick !== 'choose' || this.state !== 'lobby' || !Number.isInteger(k) || k < 0 || k >= this.teams || k === p.team) return; if (!this.groupOpen(k, p)) { p.note = `${FLAG.TEAMS[k][0]} is full. Choose another group.`; return this.sendTo(p); } this.setGroup(p, k); this.touch(); this.sendAll(); }
+  evenUp() {                                             // before the start: place anyone without a group, then move the latest to choose until sizes differ by one at most
+    for (const p of shuffle([...this.players.values()])) if (p.team < 0 || p.team >= this.teams) { this.setGroup(p, this.smallest(p)); p.note = `You are in the ${FLAG.TEAMS[p.team][0]} group.`; }
+    for (let i = 0; i < 99; i++) {
+      const n = this.groupSizes(), big = n.indexOf(Math.max(...n)), small = n.indexOf(Math.min(...n)); if (n[big] - n[small] < 2) break;
+      const list = [...this.players.values()].filter(p => p.team === big), p = this.pick === 'choose' ? list.sort((a, b) => b.teamAt - a.teamAt)[0] : list[rand(list.length)]; this.setGroup(p, small); p.note = `You moved to ${FLAG.TEAMS[small][0]} to keep the groups even.`;
+    }
+  }
+  setField() {
+    this.evenUp(); this.scores = Array(this.teams).fill(0); const each = Math.max(1, Math.min(3, Math.ceil(this.players.size / this.teams / 6))); this.flags = []; for (let k = 0; k < this.teams; k++) for (let i = 0; i < each; i++) this.flags.push({ team: k, i, by: null }); this.each = each;
+    for (const p of this.players.values()) this.sendHome(p);
+  }
+  sendHome(p) { const m = FLAG.map(this.teams), b = m.bases[p.team], q = (rand(9) - 4) * 26; p.px = b.home[0] - Math.sin(b.a) * q; p.py = b.home[1] + Math.cos(b.a) * q; p.warp++; p.carry = -1; p.ringAt = 0; }
+  ran(p, m) {
+    if (![m.x, m.y, m.used].every(Number.isFinite) || m.w !== p.warp || Math.hypot(m.x, m.y) > 1500) return;
+    p.px = m.x; p.py = m.y; p.ask = m.ask ? 1 : 0; p.used = Math.max(p.used, Math.min(m.used, p.earned - p.spent)); p.dash = m.d ? 1 : 0; p.lastAt = Date.now();
+  }
+  power(p) { return Math.max(0, p.earned - p.used - p.spent); }
+  upgrade(p, m) {
+    if (m.i === 3) { const c = FLAG.price(FLAG.SHIELD, this.gain); if (p.guard || this.power(p) < c) return; p.spent += c; p.guard = 1; return; }
+    const k = FLAG.KIT[m.i]; if (!k || m.l !== p.up[m.i] + 1 || !k.cost[p.up[m.i]]) return; const c = FLAG.price(k.cost[p.up[m.i]], this.gain); if (this.power(p) < c) return; p.spent += c; p.up[m.i]++;
+  }
+  referee() {                                            // runs five times a second on the teacher's page
+    const now = Date.now(), m = FLAG.map(this.teams), all = [...this.players.values()].filter(p => p.team >= 0), name = k => FLAG.TEAMS[k][0], tell = new Set(), near = (p, b, r) => Math.hypot(p.px - b.x, p.py - b.y) < r; let news = false;
+    this.flags.forEach((f, i) => { const p = f.by && this.players.get(f.by); if (f.by && (!p || p.carry !== i || !p.send)) { f.by = null; if (p) p.carry = -1; news = true; } });
+    for (const p of all) {
+      if (!p.send || p.char < 0) continue; const on = FLAG.side(m, p.px, p.py);
+      if (p.carry >= 0 && near(p, m.bases[p.team], FLAG.HOME)) { const f = this.flags[p.carry]; f.by = null; p.carry = -1; p.caps++; p.gold += FLAG.POINTS.capture; this.scores[p.team]++; p.note = `You captured ${name(f.team)}’s flag! +1 for ${name(p.team)}`; this.say(`${p.name} captured ${name(f.team)}’s flag for ${name(p.team)}`); tell.add(p); news = true; continue; }
+      if (on < 0 || on === p.team) { p.ringAt = 0; continue; }
+      const base = m.bases[on];
+      if (p.carry < 0 && near(p, base, FLAG.GRAB)) { const i = this.flags.findIndex(f => f.team === on && !f.by); if (i >= 0) { this.flags[i].by = p.id; p.carry = i; p.gold += FLAG.POINTS.grab; p.note = `You have ${name(on)}’s flag! Run home!`; this.say(`${p.name} grabbed ${name(on)}’s flag`); tell.add(p); news = true; } }
+      if (near(p, base, FLAG.RING + 20)) { p.ringAt = p.ringAt || now; if (now - p.ringAt > FLAG.CAMP) { p.note = 'You stayed at the flag too long, so you were sent home.'; this.lose(p, now); tell.add(p); news = true; continue; } } else p.ringAt = 0;
+      if (now < p.safe) continue;
+      const by = all.find(q => q.team === on && q.send && !q.ask && now > q.frozen && now - q.lastAt < 20000 && FLAG.side(m, q.px, q.py) === on && Math.hypot(q.px - p.px, q.py - p.py) < FLAG.TAG); if (!by) continue;
+      if (p.guard) { p.guard = 0; p.safe = now + 2500; p.note = `Your shield stopped ${by.name}!`; by.note = `${p.name} had a shield!`; tell.add(p); tell.add(by); continue; }
+      const had = p.carry >= 0; by.tags++; by.gold += had ? FLAG.POINTS.save : FLAG.POINTS.tag; by.note = had ? `You tagged ${p.name} and saved the flag!` : `You tagged ${p.name}!`; p.note = `${by.name} tagged you!`; if (had) this.say(`${by.name} saved ${name(on)}’s flag`); this.lose(p, now); tell.add(p); tell.add(by); news = true;
+    }
+    if (tell.size) this.touch(); for (const p of tell) this.sendTo(p); return news;
+  }
+  lose(p, now) { if (p.carry >= 0) { this.flags[p.carry].by = null; p.carry = -1; } this.sendHome(p); p.frozen = now + FLAG.FREEZE; p.safe = now + FLAG.FREEZE + 1500; }
+  field() { return this.flags.map(f => { const p = f.by && this.players.get(f.by); return p ? [f.team, f.i, p.team, p.name, Math.round(p.px), Math.round(p.py), p.id] : [f.team, f.i]; }); }
+  places() { const n = this.scores.map((s, k) => ({ k, s, g: [...this.players.values()].filter(p => p.team === k).reduce((a, p) => a + p.gold, 0) })).sort((a, b) => b.s - a.s || b.g - a.g); return n; }
 
   // ---- Fishing Bay ----
   walked(p, m) {
@@ -3312,6 +3408,7 @@ class Game {
       t: 'state', build: BUILD, state: this.state, title: this.title, name: p.name, gold: p.gold, streak: p.streak,
       phase: p.phase, key: p.key, mode: this.mode, char: p.char, gain: this.gain, tough: this.tough, left: this.timeLeft(), note: p.note, players: this.players.size
     };
+    if (this.mode === 'flag') Object.assign(v, { id: p.id, team: p.team, teams: this.teams, pick: this.pick, scores: this.scores, ...(this.state === 'lobby' && { sizes: this.groupSizes(), open: this.scores.map((x, k) => k === p.team || this.groupOpen(k, p)) }), ...(this.state === 'ended' && { places: this.places() }) });
     if (this.state === 'ended') {
       const list = this.ranked();
       v.rank = list.indexOf(p) + 1;
@@ -3327,6 +3424,7 @@ class Game {
     }
     if (this.state === 'lobby') return v;
     if (this.mode === 'chest') Object.assign(v, { isle: p.isle, digs: p.digs, shield: p.shield, relics: p.relics, ...this.standing(p) }, p.phase === 'question' || p.phase === 'wrong' ? {} : { chests: p.chests, opened: p.opened });
+    if (this.mode === 'flag') Object.assign(v, { code: this.code, gainNow: Math.round(this.gain * FLAG.KIT[2].gain[p.up[2]]), earned: p.earned, used: p.used, spent: p.spent, up: p.up, guard: p.guard, px: p.px, py: p.py, warp: p.warp, freeze: Math.max(0, p.frozen - Date.now()), caps: p.caps, tags: p.tags, flags: this.field(), each: this.each });
     if (this.mode === 'fish') Object.assign(v, { code: this.code, gainBait: this.bait, speed: Game.speeds(this.speed), bait: p.bait, coins: p.coins, sold: p.sold, bag: p.bag, kit: p.kit, place: p.place, boats: p.boats, book: p.book, casts: p.casts, caught: p.caught, px: p.px, py: p.py, hot: BAY.turn(), ...this.standing(p) });
     if (this.mode === 'climb') Object.assign(v, { code: this.code, earned: p.earned, used: p.used, px: p.px, py: p.py, top: p.top });
     const q = this.questions[p.qi];
@@ -3343,7 +3441,7 @@ class Game {
   hostView() {
     const now = Date.now();
     return {
-      t: 'host', mode: this.mode, gain: this.gain, bait: this.bait, speed: Game.speeds(this.speed), tough: this.tough, id: this.id, code: this.code, state: this.state, title: this.title, className: this.className,
+      t: 'host', mode: this.mode, gain: this.gain, bait: this.bait, speed: Game.speeds(this.speed), ...(this.mode === 'flag' && { teams: this.teams, pick: this.pick, expect: this.expect, places: this.places() }), tough: this.tough, id: this.id, code: this.code, state: this.state, title: this.title, className: this.className,
       left: this.timeLeft(), total: this.questions.length, feed: this.feed.map(f => f.text), roster: this.roster,
       players: this.ranked().map(p => {
         const latest = new Map(p.answers.map(a => [a.q, a.ok]));
@@ -3352,6 +3450,7 @@ class Game {
           answered: p.answers.length, correct: p.answers.filter(a => a.ok).length,
           mastered: [...latest.values()].filter(Boolean).length,
           ...(this.mode === 'climb' && { px: p.px, py: p.py, top: p.top, earned: p.earned, used: p.used, ask: p.ask, phase: p.phase, q: this.state === 'playing' && this.questions[p.qi] ? this.questions[p.qi].q : '' }),
+          ...(this.mode === 'flag' && { team: p.team, caps: p.caps, tags: p.tags, carry: p.carry, power: this.power(p), ask: p.ask, phase: p.phase, q: this.state === 'playing' && this.questions[p.qi] ? this.questions[p.qi].q : '' }),
           ...(this.mode === 'fish' && { place: p.place, boats: p.boats, bait: p.bait, bagged: p.bag.length, book: p.book.length, spot: p.spot, ask: p.ask, phase: p.phase, q: this.state === 'playing' && this.questions[p.qi] ? this.questions[p.qi].q : '' }),
           ...(this.mode === 'chest' && { isle: p.isle, relics: p.relics }),
           recent: p.answers.slice(-8).map(a => a.ok ? 1 : 0), idle: Math.round((now - p.lastAt) / 1000)
@@ -3572,7 +3671,7 @@ const Host = (() => {
       pushing = false; if (!game) return;
       const v = { ...game.hostView(), online, saveError };
       for (const w of watchers) w(v);
-      if (screens) screens.postMessage({ code: game.code, site: SITE, v: { state: v.state, mode: v.mode, title: v.title, left: v.left, feed: v.feed, players: v.players.map(p => ({ name: p.name, gold: p.gold })) } });
+      if (screens) screens.postMessage({ code: game.code, site: SITE, v: { state: v.state, mode: v.mode, places: v.places, title: v.title, left: v.left, feed: v.feed, players: v.players.map(p => ({ name: p.name, gold: p.gold })) } });
     }, 300);
   }
   function snapshot() {
@@ -3608,6 +3707,13 @@ const Host = (() => {
     const all = [...game.players.values()], who = all.map(p => [p.id, p.name, charOf(p)]), key = JSON.stringify(who), at = all.map((p, i) => p.send && [i, Math.round(p.px), Math.round(p.py), p.ask ? 1 : 0, p.place, p.spot]).filter(Boolean), hot = BAY.turn();
     all.forEach((p, i) => { if (!p.send) return; if (p.whoKey !== key) { p.whoKey = key; p.palKey = ''; p.send({ t: 'who', list: who }); } const list = at.filter(x => x[0] !== i && x[4] === p.place), k = hot + JSON.stringify(list); if (p.palKey !== k) { p.palKey = k; p.send({ t: 'pals', list, hot }); } });
   }, 800);
+  let beat = 0;
+  setInterval(() => {                       // Capture the Flag: judge tags and flags, then tell everyone what is near them
+    if (!game || game.mode !== 'flag' || game.state !== 'playing') return;
+    const news = game.referee(); if (++beat % 2 && !news) return;
+    const all = [...game.players.values()], who = all.map(p => [p.id, p.name, charOf(p), p.team]), key = JSON.stringify(who), flags = game.field(), at = all.map((p, i) => p.send && [i, Math.round(p.px), Math.round(p.py), p.ask ? 1 : 0, p.dash ? 1 : 0, p.guard ? 1 : 0]);
+    all.forEach((p, i) => { if (!p.send) return; if (p.whoKey !== key) { p.whoKey = key; p.palKey = ''; p.send({ t: 'who', list: who }); } const list = at.filter((x, j) => x && j !== i && (all[j].team === p.team || all[j].carry >= 0 || Math.hypot(all[j].px - p.px, all[j].py - p.py) < 1000)), k = JSON.stringify([list, flags, game.scores]); if (p.palKey !== k) { p.palKey = k; p.send({ t: 'pals', list, flags, scores: game.scores }); } });
+  }, 200);
   const lastRank = new Map();
   setInterval(() => {                       // keep every treasure hunter's leaderboard fresh
     if (!game || !['chest', 'fish'].includes(game.mode) || game.state !== 'playing') return;
@@ -3716,6 +3822,8 @@ const Host = (() => {
     if (!game) return;
     if (['start', 'pause', 'resume', 'end'].includes(m.t)) game[m.t]();
     if (m.t === 'remove') { const p = game.players.get(m.id); if (!p) return; game.players.delete(p.id); if (p.send) { p.send({ t: 'removed' }); p.close(); } game.touch(); }
+    if (m.t === 'group' && game.mode === 'flag' && game.state === 'lobby') { const p = game.players.get(m.id); if (p && m.k >= 0 && m.k < game.teams) { game.setGroup(p, m.k); p.note = `Your teacher put you in the ${FLAG.TEAMS[m.k][0]} group.`; game.touch(); game.sendAll(); } }
+    if (m.t === 'expect') { game.expect = Math.max(0, Math.min(MAX_PLAYERS, Math.floor(m.n) || 0)); game.touch(); game.sendAll(); }
     if (m.t === 'speed') { game.speed = Game.speeds(m.n); game.touch(); game.sendAll(); }
     if (m.t === 'gain') { if (game.mode === 'fish') game.bait = Game.baits(m.n); else game.gain = Game.energy(m.n); game.touch(); game.sendAll(); }
     if (m.t === 'watch') {                  // the watched student reports more often, so the teacher sees smooth movement
@@ -3744,7 +3852,7 @@ const Host = (() => {
       const set = get(sets(), body.setId, 'Question set'), cls = body.classId ? get(classes(), body.classId, 'Class') : null;
       for (let i = 0; i < 4; i++) {
         if (link) { link.close(); link = null; }
-        const g = game = new Game({ code: String(100000 + rand(900000)), set, cls, minutes: body.minutes, stealing: body.stealing, mode: body.mode, gain: body.gain, tough: body.tough, bait: body.bait, speed: body.speed, onChange: changed });
+        const g = game = new Game({ code: String(100000 + rand(900000)), set, cls, minutes: body.minutes, stealing: body.stealing, mode: body.mode, gain: body.gain, tough: body.tough, bait: body.bait, speed: body.speed, teams: body.teams, pick: body.pick, expect: body.expect, onChange: changed });
         try { await listen(g, true); dirty = true; return { code: g.code }; }
         catch (e) { game = null; link = null; if (e.message !== 'refused') throw e; }
       }
@@ -3759,7 +3867,7 @@ const Host = (() => {
     throw new Bad('Not found.');
   }
   return {
-    call, restore, running, reports, player: id => game && game.players.get(id), players: () => game ? [...game.players.values()] : [],
+    call, restore, running, reports, game: () => game, player: id => game && game.players.get(id), players: () => game ? [...game.players.values()] : [],
     watch(code, { message }) {
       if (!game || game.code !== code) { setTimeout(() => message({ t: 'gone' })); return { send() {}, stop() {} }; }
       watchers.add(message); push();
@@ -4125,7 +4233,30 @@ const Art = (() => {
     g = ctx; g.save(); g.translate(x, y); if (i === 1) { const k = .8 + l * .1; g.scale(k, k); curve('M-14 -16Q-14 -34 0 -34Q14 -34 14 -16', null, 5); curve('M-28 -14H28L22 28H-22Z', ['#43a867', '#3f8fe0', '#8a4be0', '#ffb52e'][l]); box(-31, -20, 62, 12, 5, '#fff4de', 3.500); fishArt(g, 0, 10, 10, .4, 0); }
     else for (const s of [0, 1]) { g.save(); g.translate(s * 22 - 14, s * 9 - 4); curve('M-20 -14L-4 -14Q2 0 22 2Q28 12 20 14H-20Z', ['#ffb35c', '#43b8f2', '#ff5f57'][l]); box(-22, 10, 46, 7, 3, '#fff', 3); if (l === 2) curve('M-20 2Q-42 -2 -36 12Q-30 8 -20 12Z', '#ffe25a', 3); seg([[-2, -8], [4, -12]], 2.800, '#fff'); g.restore(); } g.restore();
   }
-  return { bay, fish: fishArt, hut, boat, trim, rod, pointer, gear, isle, ISLES, trunk, coin, relic, shieldArt, street, get, cracks, ground, hero, badge, CHARS, cloud, arrow, sign, lantern, star, PAD, INK, names: Object.keys(DRAW) };
+  // ---- Capture the Flag: the field, hedges, bases and flags ----
+  const fields = new Map();
+  function flagPole(ctx, x, y, c, t, k = 1) { g = ctx; g.save(); g.translate(x, y); g.scale(k, k); const w = i => Math.sin(t * 5 - i * 1.1) * 3.500 * i / 2; seg([[0, 2], [0, -76]], 10); seg([[0, 2], [0, -76]], 4.500, '#fff3d6'); oval(0, -79, 5.500, 5.500, '#ffe25a', 3); g.beginPath(); g.moveTo(2, -73); for (let i = 1; i < 5; i++) g.lineTo(2 + i * 12, -73 + w(i)); for (let i = 4; i >= 0; i--) g.lineTo(2 + i * 12, -39 + w(i)); g.closePath(); fill(c, 4); star(ctx, 26, -56 + w(2), 10, '#fff', .3); g = ctx; g.restore(); }
+  function field(ctx, n, L, T, W, H, t, mine) {          // everything flat; flags and people are drawn after this
+    g = ctx; const m = FLAG.map(n), R = m.R; g.fillStyle = '#5cbf6a'; g.fillRect(L, T, W, H); g.fillStyle = '#4fae5e'; for (let y = Math.floor(T / 90) * 90; y < T + H; y += 90) for (let x = Math.floor(L / 120) * 120; x < L + W; x += 120) { const r = Math.abs(Math.sin(x * 3.700 + y * 9.100)); g.beginPath(); g.ellipse(x + r * 80, y + r * 50, 13, 5, 0, 0, 7); g.fill(); }
+    g.beginPath(); g.arc(0, 26, R, 0, 7); line(12); g.stroke(); g.fillStyle = '#8a5a36'; g.fill(); g.beginPath(); g.arc(0, 0, R, 0, 7); line(12); g.stroke();
+    for (let k = 0; k < n; k++) { const a = m.spin(k); g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, R, a - m.turn / 2, a + m.turn / 2); g.closePath(); g.fillStyle = FLAG.TEAMS[k][2]; g.fill(); }
+    let tiles = fields.get(n); if (!tiles) { tiles = new Path2D(); for (let i = -15; i <= 15; i++) { const q = i * 92, h2 = Math.sqrt(Math.max(0, R * R - q * q)); tiles.moveTo(q, -h2); tiles.lineTo(q, h2); tiles.moveTo(-h2, q); tiles.lineTo(h2, q); } fields.set(n, tiles); } g.strokeStyle = 'rgba(20,32,46,.09)'; g.lineWidth = 4; g.stroke(tiles);
+    for (let k = 0; k < n; k++) { const a = m.spin(k) + m.turn / 2; g.setLineDash([]); seg([[0, 0], [Math.cos(a) * R, Math.sin(a) * R]], 18, '#fff'); g.setLineDash([26, 22]); seg([[0, 0], [Math.cos(a) * R, Math.sin(a) * R]], 6, INK); g.setLineDash([]); }
+    oval(0, 0, R * FLAG.CALM, R * FLAG.CALM, '#fff', 8); oval(0, 0, R * FLAG.CALM - 22, R * FLAG.CALM - 22, '#e9f4f8', 0); star(ctx, 0, 0, 92, '#ffe25a', t * .12); g = ctx; word('CALM ZONE', 0, 142, 30, '#fff', 7);
+    for (let k = 0; k < n; k++) { const b = m.bases[k], c = FLAG.TEAMS[k]; g.globalAlpha = .5; oval(b.x, b.y, FLAG.HOME - 18, FLAG.HOME - 18, c[1], 0); g.globalAlpha = 1; g.strokeStyle = '#fff'; g.lineWidth = 6; g.setLineDash([20, 16]); g.lineDashOffset = -t * 24; g.beginPath(); g.arc(b.x, b.y, FLAG.HOME - 18, 0, 7); g.stroke(); g.setLineDash([]); oval(b.x, b.y + 12, FLAG.RING, FLAG.RING, '#4a3524', 6); oval(b.x, b.y, FLAG.RING, FLAG.RING, c[1], 6); oval(b.x, b.y, FLAG.RING - 20, FLAG.RING - 20, c[2], 0); word(c[0].toUpperCase(), b.x, b.y + FLAG.RING - 28, 25, '#fff', 6); if (k === mine) word('YOUR BASE', b.x, b.y - FLAG.HOME - 4, 24, '#fff', 6); }
+  }
+  function hedge(ctx, w) {                               // one solid hedge, drawn standing up a little
+    g = ctx; const [a, b, c, d] = w, same = a === c && b === d, path = (dy, wd, col) => { g.lineCap = g.lineJoin = 'round'; g.strokeStyle = col; g.lineWidth = wd; g.beginPath(); g.moveTo(a, b + dy); g.lineTo(c + (same ? .1 : 0), d + dy); g.stroke(); };
+    path(4, 66, 'rgba(12,30,20,.22)'); path(-2, 64, INK); path(-26, 64, INK); path(-2, 54, '#2f7d46'); path(-14, 54, '#2f7d46'); path(-26, 54, '#4fb866'); path(-32, 34, '#6fd083'); const l = Math.hypot(c - a, d - b), n = Math.max(1, Math.round(l / 46)); for (let i = 0; i <= (same ? 0 : n); i++) { const u = same ? .5 : i / n, x = a + (c - a) * u, y = b + (d - b) * u - 26; for (let q = 0; q < 3; q++) oval(x + [-13, 11, 1][q], y + [2, 7, -12][q], 4, 4, ['#ff8fb0', '#fff', '#ffe25a'][(i + q) % 3], 1.500); }
+  }
+  function mini(ctx, S, o) {                             // the little map: where flags, carriers and your own group are
+    const m = FLAG.map(o.n), k = S / 2 / (m.R + 60); g = ctx; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, S, S); g.translate(S / 2, S / 2); g.scale(k, k);
+    for (let i = 0; i < o.n; i++) { g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, m.R, m.spin(i) - m.turn / 2, m.spin(i) + m.turn / 2); g.closePath(); g.fillStyle = FLAG.TEAMS[i][2]; g.fill(); } g.beginPath(); g.arc(0, 0, m.R, 0, 7); line(44); g.stroke();
+    for (const w of m.walls) seg([[w[0], w[1]], [w[2] + .1, w[3]]], 50, 'rgba(47,125,70,.55)'); for (let i = 0; i < o.n; i++) oval(m.bases[i].x, m.bases[i].y, 120, 120, FLAG.TEAMS[i][1], 28);
+    for (const p of o.dots) oval(p.x, p.y, p.big ? 82 : 60, p.big ? 82 : 60, p.c, p.big ? 26 : 18); for (const f of o.flags) if (f.length > 2) star(ctx, f[4], f[5], 130, FLAG.TEAMS[f[0]][1], Math.sin(o.t * 5) * .3); g.setTransform(1, 0, 0, 1, 0, 0);
+  }
+  const mark = (ctx, x, y, c, t) => { g = ctx; g.lineWidth = 6; g.strokeStyle = INK; g.fillStyle = c; g.beginPath(); g.ellipse(x, y + 2, 27, 10, 0, 0, 7); g.stroke(); g.fill(); };
+  return { field, hedge, flagPole, mini, mark, bay, fish: fishArt, hut, boat, trim, rod, pointer, gear, isle, ISLES, trunk, coin, relic, shieldArt, street, get, cracks, ground, hero, badge, CHARS, cloud, arrow, sign, lantern, star, PAD, INK, names: Object.keys(DRAW) };
 })();
 // ---- Cloud Climb: the moving picture, touch buttons and question card ----
 // ---- Cloud Climb: the moving picture, shared by the student's game and the teacher's live view ----
@@ -4598,6 +4729,110 @@ function fishBoard(send) {
   return { el, watch, update(g) { state = g.state; list = g.players.slice().sort((a, b) => a.name.localeCompare(b.name)); draw(); }, stop() { cancelAnimationFrame(raf); send({ t: 'watch', id: null }); } };
 }
 
+// ================= Capture the Flag on screen =================
+const FLAG_SPAN = 880;
+function flagPainter() {
+  let cam = null;
+  return function draw(o, t, dt) {
+    const { cv, n, me } = o, ctx = cv.getContext('2d'), r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1), W = Math.round(r.width * d), H = Math.round(r.height * d); if (!W || !H) return; if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+    const s = W / FLAG_SPAN, high = H / s, m = FLAG.map(n); if (!cam || Math.hypot(cam.x - me.x, cam.y - me.y) > 700) cam = { x: me.x, y: me.y }; const e = Math.min(1, dt * 7); cam.x += (me.x + me.vx * .16 - cam.x) * e; cam.y += (me.y - 16 + me.vy * .12 - cam.y) * e;
+    const L = cam.x - FLAG_SPAN / 2, T = cam.y - high / 2, see = (x, y, q = 90) => x > L - q && x < L + FLAG_SPAN + q && y > T - q && y < T + high + q + 60, all = []; ctx.setTransform(s, 0, 0, s, -L * s, -T * s); Art.field(ctx, n, L, T, FLAG_SPAN, high, t, o.team);
+    for (const w of m.walls) { const x = (w[0] + w[2]) / 2, y = (w[1] + w[3]) / 2; if (see(x, y, 330)) all.push([Math.max(w[1], w[3]) + 12, () => Art.hedge(ctx, w)]); }
+    for (const f of o.flags) if (f.length === 2) { const [x, y] = FLAG.stands(m, f[0], o.each)[f[1]]; if (see(x, y)) all.push([y, () => Art.flagPole(ctx, x, y, FLAG.TEAMS[f[0]][1], t + f[1])]); }
+    const person = (q, x, y, vx, vy, name, run, face) => { Art.mark(ctx, x, y, FLAG.TEAMS[q.team][1], t); const f = o.flags.find(f => f[6] === q.id); if (f) Art.flagPole(ctx, x - face * 15, y - 16, FLAG.TEAMS[f[0]][1], t, .92); if (q.dash) { ctx.globalAlpha = .35; for (let i = 1; i < 4; i++) Art.hero(ctx, { x: x - vx * .022 * i, y: y - vy * .022 * i, look: q.char, t, seed: 1, run: true, sq: 1, lift: 0, vx, face, name: '' }); ctx.globalAlpha = 1; } Art.hero(ctx, { x, y, look: q.char, ask: q.ask, t, seed: name.length, run, sq: 1, lift: 0, vx, face, name }); if (q.guard) { ctx.globalAlpha = .3 + .1 * Math.sin(t * 4); ctx.fillStyle = '#7fe3ff'; ctx.beginPath(); ctx.arc(x, y - 28, 42, 0, 7); ctx.fill(); ctx.globalAlpha = .9; ctx.strokeStyle = '#fff'; ctx.lineWidth = 3.500; ctx.stroke(); ctx.globalAlpha = 1; } };
+    for (const q of o.pals.values()) { const k = Math.min(1, dt * 7), ox = q.x, oy = q.y; if (Math.hypot(q.tx - q.x, q.ty - q.y) > 520) { q.x = q.tx; q.y = q.ty; } q.x += (q.tx - q.x) * k; q.y += (q.ty - q.y) * k; if (!see(q.x, q.y) || q.team < 0) continue; const vx = (q.x - ox) / Math.max(dt, .001), vy = (q.y - oy) / Math.max(dt, .001); if (Math.abs(vx) > 14) q.face = Math.sign(vx); all.push([q.y, () => person(q, q.x, q.y, vx, vy, q.name, Math.hypot(vx, vy) > 30, q.face || 1)]); }
+    all.push([me.y, () => { person({ team: o.team, id: o.id, char: o.char, ask: false, dash: o.dash, guard: o.guard }, me.x, me.y, me.vx, me.vy, o.name, Math.hypot(me.vx, me.vy) > 30, me.face); if (o.frozen) for (let i = 0; i < 3; i++) Art.star(ctx, me.x + Math.cos(t * 5 + i * 2.1) * 26, me.y - 66 + Math.sin(t * 5 + i * 2.1) * 8, 8, '#ffe25a', t * 4); }]);
+    all.sort((a, b) => a[0] - b[0]).forEach(a => a[1]()); for (const q of o.goals || []) if (Math.hypot(q[0] - me.x, q[1] - me.y) > 230) Art.pointer(ctx, me.x, me.y, q[0], q[1], t);
+    for (const b of o.bits) { b.a -= dt; b.vy += 700 * dt; b.x += b.vx * dt; b.y += b.vy * dt; if (b.a > 0) Art.star(ctx, b.x, b.y, b.r, b.c, b.a * 6); }
+  };
+}
+const Flag = (() => {
+  let root, cv, painter, v, send, raf, last, me, code = null, warp = -1, pals = new Map(), crowd = [], bits = [], stick = null, keys = {}, sentAt = 0, sentKey = '', fast = false, shownQ, panel, card, sheet, msg, big, act, askBtn, upBtn, chips, energy, clockBox, mapBox, gainText, used = 0, dashAt = -1e9, frozen = 0, mapAt = 0;
+  const flash = text => { msg.textContent = text; msg.classList.remove('on'); void msg.offsetWidth; msg.classList.add('on'); }, tell = (t, x) => send({ t, key: v.key, ...x }), open = () => !panel.hidden || !sheet.hidden, power = () => Math.max(0, v.earned - v.spent - used), T = k => FLAG.TEAMS[k];
+  const carrying = () => v.flags.find(f => f[6] === v.id);
+  function report(now, force) { if (!force && now - sentAt < (fast ? 200 : 300)) return; const m = { t: 'pos', x: Math.round(me.x), y: Math.round(me.y), w: v.warp, used: Math.round(used), ask: panel && !panel.hidden ? 1 : 0, d: now - dashAt < FLAG.DASH.time ? 1 : 0 }, k = JSON.stringify(m); if ((k !== sentKey || now - sentAt > 6000) && send(m)) { sentKey = k; sentAt = now; } }
+  function dash() { const now = performance.now(); if (open() || now < frozen) return; if (now - dashAt < FLAG.DASH.wait) return; if (power() < FLAG.DASH.cost) { askBtn.classList.add('need'); return flash('Not enough energy. Tap Questions.'); } dashAt = now; used += FLAG.DASH.cost; }
+  function frame(now) {
+    raf = requestAnimationFrame(frame); const dt = Math.min(.05, (now - last) / 1000 || 0), m = FLAG.map(v.teams); last = now; let dx = 0, dy = 0;
+    if (!open() && now > frozen && innerHeight <= innerWidth) { if (stick) { dx = stick.x; dy = stick.y; } else { dx = (keys.ArrowRight || keys.d ? 1 : 0) - (keys.ArrowLeft || keys.a ? 1 : 0); dy = (keys.ArrowDown || keys.s ? 1 : 0) - (keys.ArrowUp || keys.w ? 1 : 0); const n = Math.hypot(dx, dy) || 1; dx /= n; dy /= n; } }
+    const ox = me.x, oy = me.y, zip = now - dashAt < FLAG.DASH.time, got = carrying(), e0 = power();
+    if ((dx || dy) && e0 > 0) { const far = FLAG.KIT[0].speed[v.up[0]] * (zip ? FLAG.DASH.boost : 1) * (got ? .86 : 1) * dt; FLAG.walk(m, me, dx, dy, far, v.team); used += Math.hypot(me.x - ox, me.y - oy) * FLAG.COST * FLAG.KIT[1].use[v.up[1]] / (zip ? FLAG.DASH.boost : 1); if (Math.abs(dx) > .15) me.face = Math.sign(dx); }
+    else if ((dx || dy) && e0 <= 0 && now - (me.warned || 0) > 2600) { me.warned = now; flash('Out of energy! Tap Questions.'); }
+    me.vx = dt ? (me.x - ox) / dt : 0; me.vy = dt ? (me.y - oy) / dt : 0;
+    const base = m.bases[v.team], theirs = v.flags.filter(f => f[0] !== v.team && f.length === 2).map(f => m.bases[f[0]]).sort((a, b) => Math.hypot(a.x - me.x, a.y - me.y) - Math.hypot(b.x - me.x, b.y - me.y))[0], goals = open() ? [] : got ? [[base.x, base.y]] : theirs ? [[theirs.x, theirs.y]] : [];
+    painter({ cv, n: v.teams, me, pals, bits, flags: v.flags, each: v.each, team: v.team, id: v.id, char: charOf(v), name: v.name, dash: zip, guard: v.guard, frozen: now < frozen, goals }, now / 1000, dt); bits = bits.filter(b => b.a > 0); report(now);
+    const e = Math.floor(power()); if (energy.dataset.e !== String(e)) { energy.dataset.e = e; energy.lastChild.textContent = e; energy.classList.toggle('low', e < 40); askBtn.classList.toggle('need', e < 40); }
+    const wait = Math.ceil((FLAG.DASH.wait - now + dashAt) / 1000), label = now < frozen ? 'Wait' : wait > 0 ? String(wait) : 'Dash'; if (act.textContent !== label) act.textContent = label; act.classList.toggle('idle', label !== 'Dash');
+    if (now - mapAt > 180) { mapAt = now; Art.mini(mapBox.getContext('2d'), mapBox.width, { n: v.teams, t: now / 1000, flags: v.flags, dots: [...[...pals.values()].filter(q => q.team === v.team).map(q => ({ x: q.tx, y: q.ty, c: T(v.team)[1] })), { x: me.x, y: me.y, c: '#fff', big: true }] }); }
+    const c = document.querySelector('#hud .time'); if (c && clockBox.textContent !== c.textContent) { clockBox.textContent = c.textContent; clockBox.hidden = !c.textContent; }
+  }
+  const party = (n, c) => { for (let i = 0; i < n; i++) bits.push({ x: me.x, y: me.y - 40, vx: (Math.random() - .5) * 620, vy: -240 - Math.random() * 420, r: 7 + Math.random() * 8, c: [c, '#ffe25a', '#fff'][i % 3], a: 1.4 }); };
+  function paint() { put(chips, v.scores.map((s, k) => h('div', { className: k === v.team ? 'me' : '', style: `background:${T(k)[1]}` }, h('span', {}, v.teams > 3 && k !== v.team ? T(k)[0][0] : T(k)[0]), h('b', {}, s)))); gainText.textContent = `Correct answer: +${v.gainNow} energy`; }
+  function shop() {
+    const e = Math.floor(power()), item = (name, note, now, cost, label, go) => h('div', {}, h('b', {}, name), h('small', {}, note), h('span', {}, now), cost ? h('button', { className: 'go', disabled: e < cost, onclick: ev => { if (go()) ev.currentTarget.disabled = true; } }, e < cost ? `${cost - e} more energy` : `${label}: ${cost}`) : h('i', {}, label)); stick = null; keys = {};
+    put(sheet, h('div', { className: 'f-box' }, h('div', { className: 'f-head' }, h('div', {}, h('h2', {}, 'Upgrades'), h('p', {}, `You have ${e} energy. Upgrades last the whole game.`)), h('button', { className: 'go', onclick: () => { sheet.hidden = true; } }, 'Close')),
+      h('div', { className: 'f-cards g-up' }, FLAG.KIT.map((k, i) => { const l = v.up[i], c = k.cost[l]; return item(k.name, k.note, `Level ${l + 1} of 4`, c && FLAG.price(c, v.gain), c ? 'Upgrade' : 'Best there is!', () => tell('up', { i, l: l + 1 })); }), item('Shield', 'Stops one tag', v.guard ? 'Ready' : 'None', !v.guard && FLAG.price(FLAG.SHIELD, v.gain), v.guard ? 'You have one!' : 'Buy', () => tell('up', { i: 3 }))))); sheet.hidden = false;
+  }
+  function question() {
+    if (shownQ === v.key) return; shownQ = v.key; const key = v.key, lock = () => card.querySelectorAll('button').forEach(b => { b.disabled = true; });
+    if (v.phase === 'question') put(card, h('div', { className: 'question' }, frac(v.q)), h('div', { className: 'answers' }, v.options.map((o, i) => h('button', { onclick(e) { if (tell('answer', { choice: i })) { e.currentTarget.classList.add('sent'); lock(); } } }, h('b', {}, 'ABCD'[i]), h('span', {}, frac(o))))));
+    else if (v.phase === 'wrong') { const next = h('button', { className: 'go', disabled: true, onclick: () => { if (tell('next')) next.disabled = true; } }, 'Next question'); put(card, h('h2', {}, 'Not this time'), h('div', { className: 'fix' }, h('p', {}, frac(v.q)), h('div', { className: 'no' }, frac('You chose: ' + v.picked)), h('div', { className: 'ans' }, frac('Answer: ' + v.right)), v.explain && h('p', {}, frac(v.explain))), next); setTimeout(() => { if (v.key === key) next.disabled = false; }, v.wait + 150); } panel.scrollTop = 0;
+  }
+  const openPanel = on => { panel.hidden = !on; askBtn.hidden = upBtn.hidden = on; stick = null; keys = {}; if (on) sheet.hidden = true; }, calm = () => { stick = null; keys = {}; };
+  const key = e => { const k = e.key.length === 1 ? e.key.toLowerCase() : e.key; if (!panel || open()) return; if (k === ' ') { e.preventDefault(); if (e.type === 'keydown' && !e.repeat) dash(); } else if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'a', 's', 'd', 'w'].includes(k)) { e.preventDefault(); keys[k] = e.type === 'keydown'; } };
+  function moved() { warp = v.warp; me.x = v.px; me.y = v.py; me.vx = me.vy = 0; dashAt = -1e9; if (v.freeze > 0) frozen = performance.now() + v.freeze; }
+  function mount(app, view, tx) {
+    send = tx; v = view; if (code !== v.code) { code = v.code; me = null; pals.clear(); used = 0; } last = performance.now(); sentKey = ''; sentAt = 0; shownQ = null; bits = []; painter = flagPainter(); keys = {}; stick = null; used = Math.max(used, v.used); if (!me || warp !== v.warp) { me = { face: 1 }; moved(); } me.vx = me.vy = 0;
+    cv = h('canvas', { 'aria-label': 'Capture the Flag field' }); chips = h('div', { className: 'g-chips' }); clockBox = h('div', { className: 'c-time' }); energy = h('div', { className: 'c-energy' }, h('small', {}, 'Energy '), h('span', {}, '')); mapBox = h('canvas', { className: 'g-map', width: 260, height: 260, 'aria-label': 'Map' }); msg = h('div', { className: 'c-msg', role: 'status' }); big = h('div', { className: 'c-big' }); card = h('div', { className: 'c-card' }); sheet = h('div', { className: 'f-sheet', hidden: true });
+    askBtn = h('button', { className: 'c-ask', onclick: () => openPanel(true) }, 'Questions'); upBtn = h('button', { className: 'f-bookbtn', onclick: shop }, 'Upgrades'); act = h('div', { className: 'c-jump f-act', role: 'button', 'aria-label': 'Dash' });
+    const knob = h('i', {}), pad = h('div', { className: 'f-stick', 'aria-hidden': 'true' }, knob), steer = e => { const r = pad.getBoundingClientRect(), R = r.width / 2; let x = (e.clientX - r.left - R) / R, y = (e.clientY - r.top - R) / R; const n = Math.hypot(x, y), k = n > 1 ? 1 / n : 1; x *= k; y *= k; knob.style.transform = `translate(${x * R * .6}px,${y * R * .6}px)`; const f = Math.min(1, n); stick = f < .22 ? { x: 0, y: 0 } : { x: x / f * Math.min(1, f * 1.3), y: y / f * Math.min(1, f * 1.3) }; }, rest = () => { stick = null; knob.style.transform = ''; };
+    pad.onpointerdown = e => { e.preventDefault(); pad.setPointerCapture(e.pointerId); steer(e); }; pad.onpointermove = e => { if (stick) steer(e); }; pad.onpointerup = pad.onpointercancel = pad.onlostpointercapture = rest; act.onpointerdown = e => { e.preventDefault(); act.classList.add('on'); dash(); }; act.onpointerup = act.onpointercancel = act.onpointerleave = () => act.classList.remove('on');
+    panel = h('div', { className: 'c-panel' }, h('div', { className: 'c-bar' }, gainText = h('span', {}), h('button', { className: 'go', onclick: () => openPanel(false) }, 'Play!')), card); root = h('div', { className: 'climb flagging' }, cv, big, mapBox, pad, act, askBtn, upBtn, panel, h('div', { className: 'c-top' }, chips, clockBox, energy), sheet, msg);
+    put(app, root); paint(); openPanel(power() < 40); put(big, h('small', {}, 'You are in the'), h('b', { style: `color:${T(v.team)[1]};-webkit-text-stroke-color:#fff` }, T(v.team)[0] + ' group')); if (panel.hidden) big.classList.add('on'); addEventListener('keydown', key); addEventListener('keyup', key); addEventListener('blur', calm); question(); raf = requestAnimationFrame(frame);
+  }
+  return {
+    show(app, view, tx) {
+      if (!root || !root.isConnected) return mount(app, view, tx); const old = v, more = view.earned - v.earned; view.flags = view.flags || v.flags; v = view; if (v.warp !== warp) moved(); used = Math.max(used, v.used); if (more > 0) flash(`Correct! +${more} energy`); if (v.note) flash(v.note); if (v.caps > old.caps) party(46, T(v.team)[1]);
+      if (v.spent > old.spent) party(12, '#7fe3ff'); if (!sheet.hidden) shop(); paint(); question();
+    },
+    who(list) { crowd = list; },
+    pals(m) {
+      const now = new Set(); for (const [i, x, y, ask, dash, guard] of m.list) { const w = crowd[i]; if (!w) continue; now.add(w[0]); const q = pals.get(w[0]); if (q) Object.assign(q, { tx: x, ty: y, ask, dash, guard, char: w[2], team: w[3] }); else pals.set(w[0], { id: w[0], name: w[1], char: w[2], team: w[3], ask, dash, guard, x, y, tx: x, ty: y }); } for (const id of pals.keys()) if (!now.has(id)) pals.delete(id);
+      if (!v || !root || !v.flags) return; const lost = m.flags.find((f, i) => f[0] === v.team && f.length > 2 && v.flags[i] && v.flags[i].length === 2), up = m.scores.findIndex((s, k) => k !== v.team && s > v.scores[k]); v.flags = m.flags; v.scores = m.scores; if (lost) flash(`${T(lost[2])[0]} has your flag! Tag ${lost[3]}!`); else if (up >= 0) flash(`${T(up)[0]} scored!`); paint();
+    },
+    hide() { if (!root) return; if (send && me) report(performance.now(), true); cancelAnimationFrame(raf); removeEventListener('keydown', key); removeEventListener('keyup', key); removeEventListener('blur', calm); root = null; },
+    fast(on) { fast = !!on; }, peek: () => ({ me, v, pals, power: v && power(), frozen }), steer(x, y) { stick = x || y ? { x, y } : null; }, dash, open: openPanel
+  };
+})();
+// ---- Teacher's live view: the whole field, and one student's screen ----
+function flagBoard(send, n) {
+  let id = null, me = null, last = 0, raf = 0, list = [], state = ''; const pals = new Map(); let paint = flagPainter();
+  const score = h('div', { className: 'g-score' }), map = h('canvas', { width: 900, height: 900, className: 'g-field', 'aria-label': 'Map of the whole field' }), pick = h('select', { 'aria-label': 'Choose a student to watch', onchange: () => watch(pick.value || null) }), cv = h('canvas', { 'aria-label': 'Live view of the student' }), info = h('div', { className: 'w-info' }), hint = h('div', { className: 'w-hint' }, h('b', {}, 'Watch a student'), h('span', {}, 'Tap a student on the map, or choose a name above.'));
+  const step = k => () => { if (!list.length) return; const s = list.map(p => p.id), i = s.indexOf(id); watch(s[(i + k + s.length) % s.length]); }; let order = '';
+  const el = h('div', {}, score, h('section', { className: 'climbboard' }, h('div', { className: 'map' }, map), h('div', { className: 'watch' }, h('div', { className: 'row w-pick' }, h('button', { 'aria-label': 'Previous student', onclick: step(-1) }, '‹'), pick, h('button', { 'aria-label': 'Next student', onclick: step(1) }, '›')), h('div', { className: 'w-view' }, cv, hint), info)));
+  map.onclick = e => { const r = map.getBoundingClientRect(), k = (FLAG.map(n).R + 60) * 2 / r.width, x = (e.clientX - r.left - r.width / 2) * k, y = (e.clientY - r.top - r.height / 2) * k, q = Host.players().filter(p => p.team >= 0).sort((a, b) => Math.hypot(a.px - x, a.py - y) - Math.hypot(b.px - x, b.py - y))[0]; if (q && Math.hypot(q.px - x, q.py - y) < 200) watch(q.id); };
+  function watch(next) { id = next; send({ t: 'watch', id }); me = null; pals.clear(); paint = flagPainter(); draw(); }
+  function frame(now) {
+    if (!el.isConnected) { raf = 0; return; } raf = requestAnimationFrame(frame); const dt = Math.min(.1, (now - last) / 1000 || .016), G = Host.game(); last = now; if (!G || !G.flags) return; const flags = G.field();
+    if (now - (frame.at || 0) > 150) { frame.at = now; const g = map.getContext('2d'); Art.mini(g, 900, { n, t: now / 1000, flags, dots: Host.players().filter(p => p.team >= 0).map(p => ({ x: p.px, y: p.py, c: FLAG.TEAMS[p.team][1], big: p.id === id })) }); const k = 450 / (FLAG.map(n).R + 60); g.font = '800 23px system-ui,sans-serif'; g.textAlign = 'center'; for (const p of Host.players()) if (p.team >= 0 && (list.length < 13 || p.id === id)) { g.lineWidth = 6; g.strokeStyle = '#fff'; g.strokeText(p.name, 450 + p.px * k, 484 + p.py * k); g.fillStyle = '#14202e'; g.fillText(p.name, 450 + p.px * k, 484 + p.py * k); } }
+    const p = id && Host.player(id); if (!p || p.team < 0) return; if (!me || Math.hypot(p.px - me.x, p.py - me.y) > 520) me = { x: p.px, y: p.py, vx: 0, vy: 0, face: 1 }; const k = Math.min(1, dt * 7), ox = me.x, oy = me.y; me.x += (p.px - me.x) * k; me.y += (p.py - me.y) * k; me.vx = (me.x - ox) / dt; me.vy = (me.y - oy) / dt; if (Math.abs(me.vx) > 20) me.face = Math.sign(me.vx);
+    for (const q of Host.players()) if (q.id !== id && q.send && q.team >= 0) { const s = pals.get(q.id); if (s) Object.assign(s, { tx: q.px, ty: q.py, ask: q.ask, char: charOf(q), team: q.team, dash: q.dash, guard: q.guard }); else pals.set(q.id, { id: q.id, name: q.name, char: charOf(q), team: q.team, x: q.px, y: q.py, tx: q.px, ty: q.py }); } else pals.delete(q.id);
+    paint({ cv, n, me, pals, bits: [], flags, each: G.each, team: p.team, id: p.id, char: charOf(p), name: p.name, dash: p.dash, guard: p.guard, frozen: Date.now() < p.frozen, goals: [] }, now / 1000, dt);
+  }
+  function draw() {
+    if (!raf) raf = requestAnimationFrame(frame); const key = list.map(p => p.id + p.name).join(); if (key !== order) { order = key; put(pick, h('option', { value: '' }, 'Choose a student'), list.map(p => h('option', { value: p.id }, `${p.name} (${FLAG.TEAMS[p.team] ? FLAG.TEAMS[p.team][0] : 'no group'})`))); } pick.value = id || ''; if (id && !list.some(p => p.id === id)) { id = null; send({ t: 'watch', id }); }
+    const p = list.find(p => p.id === id); hint.hidden = !!p; cv.hidden = !p; info.hidden = !p; if (!p) return; const doing = state === 'ended' ? ['Finished', 'none'] : !p.online ? ['Offline', 'none'] : state === 'paused' ? ['Paused', 'none'] : p.phase === 'wrong' && p.ask ? ['Reading the explanation', 'mid'] : p.ask ? ['Answering questions', 'mid'] : p.carry >= 0 ? ['Carrying a flag', 'good'] : ['Playing', 'good'];
+    put(info, h('div', { className: 'row' }, h('b', { className: 'w-name' }, p.name), h('span', { className: 'tag', style: `background:${FLAG.TEAMS[p.team][2]};color:#14202e` }, FLAG.TEAMS[p.team][0]), h('span', { className: 'tag ' + doing[1] }, doing[0])), h('div', { className: 'w-stats' }, h('div', {}, h('b', {}, p.caps), 'flags captured'), h('div', {}, h('b', {}, p.tags), 'students tagged'), h('div', {}, h('b', {}, Math.floor(p.power)), 'energy left'), h('div', {}, h('b', {}, p.answered ? Math.round(100 * p.correct / p.answered) + '%' : '–'), `${p.correct} of ${p.answered} correct`)), p.recent.length > 0 && h('div', { className: 'dots' }, p.recent.map(x => h('i', { className: x ? 'good' : 'bad' }, x ? '✓' : '✗'))), p.q && h('p', {}, h('b', {}, 'Question on their screen: '), frac(p.q)));
+  }
+  return { el, watch, update(g) { state = g.state; list = g.players.slice().sort((a, b) => a.name.localeCompare(b.name)); put(score, g.places.map((q, i) => h('div', { style: `background:${FLAG.TEAMS[q.k][2]};border-color:${FLAG.TEAMS[q.k][1]}` }, h('span', {}, FLAG.TEAMS[q.k][0]), h('b', {}, q.s), h('small', {}, `${q.s === 1 ? 'flag' : 'flags'}, ${q.g} points`)))); draw(); }, stop() { cancelAnimationFrame(raf); send({ t: 'watch', id: null }); } };
+}
+// The groups while students are joining. The teacher can move anyone.
+function groupList(g, send) {
+  return h('section', { className: 'g-groups' }, h('h2', {}, 'Groups'), h('p', { className: 'dim' }, g.pick === 'choose' ? `Students choose, first come, first served. Groups fill evenly for ${Math.max(g.expect, g.players.length)} students.` : 'Students are placed at random, and groups are kept even.'),
+    h('div', { className: 'g-cols' }, FLAG.TEAMS.slice(0, g.teams).map((T, k) => { const list = g.players.filter(p => p.team === k); return h('div', { style: `border-color:${T[1]};background:${T[2]}` }, h('b', {}, `${T[0]}: ${list.length}`), list.map(p => h('label', {}, h('span', {}, p.name), h('select', { 'aria-label': `Group for ${p.name}`, onchange: e => send({ t: 'group', id: p.id, k: Number(e.target.value) }) }, FLAG.TEAMS.slice(0, g.teams).map((q, i) => h('option', { value: i, selected: i === k }, q[0])))))); })),
+    g.players.some(p => p.team < 0) && h('p', {}, 'Still choosing: ' + g.players.filter(p => p.team < 0).map(p => p.name).join(', ') + '. Anyone without a group is placed when you start.'));
+}
+
 // ================= Student view =================
 function studentView() {
 // No pinch, double-tap or scroll zoom for students. Safari ignores the page setting alone, so each gesture is stopped too.
@@ -4616,13 +4851,13 @@ const linkCode = (new URLSearchParams(location.search).get('code') || '').replac
 let seat = store.get(), code = linkCode, shown = null, endAt = null, toastTimer, view = null, tick;
 if (seat && linkCode && seat.code !== linkCode) seat = null;
 
-const show = (...kids) => { clearInterval(tick); Climb.hide(); Hunt.hide(); Fish.hide(); document.body.classList.remove('climbing'); put(app, kids); scrollTo(0, 0); };
+const show = (...kids) => { clearInterval(tick); Climb.hide(); Hunt.hide(); Fish.hide(); Flag.hide(); document.body.classList.remove('climbing'); put(app, kids); scrollTo(0, 0); };
 const say = text => { toast.textContent = text; toast.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('on'), 3500); };
 
 const link = classLink({
   open() { link.send(seat ? { t: 'back', code: seat.code, token: seat.token } : { t: 'find', code }); },
   status(ok, why, tries) {
-    if (!ok) { Climb.hide(); Hunt.hide(); Fish.hide(); }
+    if (!ok) { Climb.hide(); Hunt.hide(); Fish.hide(); Flag.hide(); }
     if (ok) { net.hidden = true; shown = null; return; }
     if (seat) {                                   // mid-game: keep trying, and let the student give up
       net.hidden = false;
@@ -4639,10 +4874,10 @@ const link = classLink({
     else if (m.t === 'gone') { link.stop(); leave(); askCode(); }
     else if (m.t === 'removed') { link.stop(); leave(); askCode('Your teacher removed you from the game.'); }
     else if (m.t === 'moved') { link.stop(); leave(); askCode('You are now playing on another iPad.'); }
-    else if (m.t === 'who') { Climb.who(m.list); Fish.who(m.list); }
-    else if (m.t === 'pals') { if (m.hot != null) Fish.pals(m); else Climb.pals(m.list); }
+    else if (m.t === 'who') { Climb.who(m.list); Fish.who(m.list); Flag.who(m.list); }
+    else if (m.t === 'pals') { if (m.hot != null) Fish.pals(m); else if (m.flags) Flag.pals(m); else Climb.pals(m.list); }
     else if (m.t === 'ranks') { Hunt.ranks(m); Fish.ranks(m); }
-    else if (m.t === 'watch') { Climb.fast(m.on); Fish.fast(m.on); }
+    else if (m.t === 'watch') { Climb.fast(m.on); Fish.fast(m.on); Flag.fast(m.on); }
     else if (m.t === 'state') { render(m); if (m.state === 'ended') { link.stop(); store.set(null); } }
   }
 });
@@ -4657,7 +4892,7 @@ function error(text) {
 function askCode(msg) {
   view = 'code';
   const input = h('input', { className: 'code', id: 'code', inputMode: 'numeric', autocomplete: 'off', maxLength: 7, placeholder: '000000', value: code });
-  show(backdrop(), h('h1', { className: 'logo' }, 'Brainoodle'), h('p', { className: 'tagline' }, 'Answer. Climb. Hunt. Fish!'),
+  show(backdrop(), h('h1', { className: 'logo' }, 'Brainoodle'), h('p', { className: 'tagline' }, 'Answer. Climb. Hunt. Fish. Capture!'),
     h('form', { className: 'panel', onsubmit(e) { e.preventDefault(); const c = input.value.replace(/\D/g, ''); if (c.length !== 6) return error('The code has 6 numbers.'); find(c); } },
       h('label', { htmlFor: 'code' }, 'Game code'), input,
       h('div', { className: 'err', role: 'alert' }, msg || ''),
@@ -4683,7 +4918,7 @@ function choose(v) {
   if (!choosing || !choosing.el.isConnected) {
     const cards = Art.CHARS.map((C, i) => { const c = h('canvas', { width: 220, height: 220 }); const b = h('button', { 'aria-label': C.name, onclick: () => link.send({ t: 'char', c: i }) }, c, h('b', {}, C.name)); b.cv = c; return b; });
     const el = h('div', { className: 'chars' }, cards), title = h('h2', {}), note = h('p', { role: 'status' });
-    show(title, el, note); choosing = { el, cards, title, note, on: -1 };
+    const groups = h('div', { className: 'g-pick', hidden: true }); show(title, groups, el, note); choosing = { el, cards, title, note, groups, on: -1 };
     const mine = choosing, t0 = performance.now();
     (function spin(now) {
       if (choosing !== mine || !el.isConnected) return;
@@ -4692,8 +4927,13 @@ function choose(v) {
     })(t0);
   }
   choosing.on = v.char; choosing.cards.forEach((b, i) => b.classList.toggle('on', i === v.char));
-  choosing.title.textContent = v.char < 0 ? `Hi ${v.name}! Choose your character` : `${Art.CHARS[v.char].name} is ready ${({ climb: 'to climb', fish: 'to fish' })[v.mode] || 'to hunt'}!`;
-  choosing.note.textContent = v.state === 'lobby' ? (v.char < 0 ? 'Tap the one you like. You can change until the game starts.' : v.mode === 'climb' ? 'Your teacher will start soon. Hold your iPad sideways, and tap Jump twice to go higher. Everything is solid: jump around it, not through it!' : v.mode === 'fish' ? 'Your teacher will start soon. Answer for bait. When a fish bites, stop the marker on green for better fish!' : 'Your teacher will start soon. Answer to open chests: safe, lucky or wild. Clear all six islands!') : 'The game has started. Tap one to join in.';
+  choosing.title.textContent = v.char >= 0 && v.mode === 'flag' && v.pick === 'choose' && v.state === 'lobby' && v.team < 0 ? 'Now choose your group!' : v.char < 0 ? `Hi ${v.name}! Choose your character` : `${Art.CHARS[v.char].name} is ready ${({ climb: 'to climb', fish: 'to fish', flag: 'to run' })[v.mode] || 'to hunt'}!`;
+  choosing.groups.hidden = v.mode !== 'flag'; document.body.classList.toggle('grouping', v.mode === 'flag');
+  if (v.mode === 'flag') {
+    const T = FLAG.TEAMS, free = v.pick === 'choose' && v.state === 'lobby';
+    put(choosing.groups, free ? T.slice(0, v.teams).map((t, k) => h('button', { className: k === v.team ? 'on' : '', style: `background:${t[1]}`, disabled: !v.open[k], onclick: () => link.send({ t: 'team', k }) }, h('b', {}, t[0]), h('small', {}, k === v.team ? `You are here (${v.sizes[k]})` : v.open[k] ? `${v.sizes[k]} in` : `Full (${v.sizes[k]})`))) : v.team >= 0 && h('div', { style: `background:${T[v.team][1]}` }, `You are in the ${T[v.team][0]} group`));
+  }
+  choosing.note.textContent = v.mode === 'flag' && v.state === 'lobby' ? (v.pick === 'choose' && v.team < 0 ? 'Choose your group too. When a group is full, pick another one.' : 'Grab another group’s flag and run it home. Tag anyone on your side of the field!') : v.state === 'lobby' ? (v.char < 0 ? 'Tap the one you like. You can change until the game starts.' : v.mode === 'climb' ? 'Your teacher will start soon. Hold your iPad sideways, and tap Jump twice to go higher. Everything is solid: jump around it, not through it!' : v.mode === 'fish' ? 'Your teacher will start soon. Answer for bait. When a fish bites, stop the marker on green for better fish!' : 'Your teacher will start soon. Answer to open chests: safe, lucky or wild. Clear all six islands!') : 'The game has started. Tap one to join in.';
 }
 function drawHud(v) {
   hud.hidden = false;
@@ -4710,6 +4950,7 @@ function render(v) {
   if (v.note && !(v.mode !== 'climb' && v.state === 'playing')) say(v.note);
   const id = v.state + ':' + v.phase + ':' + v.key;
   if ((v.state === 'lobby' || (v.state === 'playing' && v.char < 0))) { shown = 'choose'; return choose(v); }
+  if (v.mode === 'flag' && v.state === 'playing') { shown = id; document.body.classList.add('climbing'); return Flag.show(app, v, link.send); }
   if (v.mode === 'fish' && v.state === 'playing') { shown = id; document.body.classList.add('climbing'); return Fish.show(app, v, link.send); }
   if (v.mode !== 'climb' && v.state === 'playing') { shown = id; document.body.classList.add('climbing'); return Hunt.show(app, v, link.send); }
   if (v.mode === 'climb' && v.state === 'playing') { shown = id; document.body.classList.add('climbing'); return Climb.show(app, v, link.send); }
@@ -4739,6 +4980,11 @@ function render(v) {
 }
 function ended(v) {
   const again = h('button', { className: 'go', onclick() { leave(); code = ''; askCode(); } }, 'Join another game');
+  if (v.mode === 'flag' && v.team >= 0) {
+    const at = v.places.findIndex(q => q.k === v.team), won = v.places[0], T = FLAG.TEAMS;
+    return show(h('h1', {}, at === 0 ? `Your group won! Well done, ${T[v.team][0]}!` : `${T[won.k][0]} won. ${T[v.team][0]} came ${place(at + 1)}.`), h('p', {}, `You scored ${v.gold} points for your group. ${v.correct} of ${v.answered} answers correct.`), h('ol', { className: 'board' }, v.places.map((q, i) => h('li', { className: q.k === v.team ? 'me' : '' }, i + 1, h('i', { className: 'g-spot', style: `background:${T[q.k][1]}` }), h('span', {}, T[q.k][0]), `${q.s} ${q.s === 1 ? 'flag' : 'flags'}`))), h('h2', {}, 'Top players'), h('ol', { className: 'board' }, v.top.map((t, i) => h('li', { className: t.me ? 'me' : '' }, i + 1, h('span', {}, t.name), t.gold))),
+      v.review.length > 0 && h('h2', {}, 'Look at these again'), v.review.map(r => h('div', { className: 'fix' }, h('p', {}, frac(r.q)), h('div', { className: 'ans' }, frac(r.a)), r.explain && h('p', {}, frac(r.explain)))), again);
+  }
   show(h('h1', {}, v.rank === 1 ? 'You came first!' : `You came ${v.rank} of ${v.players}`), h('p', {}, `${v.mode === 'climb' ? 'You climbed ' + v.gold + ' m' : v.mode === 'fish' ? 'You earned ' + v.gold + ' coins' : v.gold + ' gold'}. ${v.correct} of ${v.answered} answers correct.`),
     h('ol', { className: 'board' }, v.top.map((t, i) => h('li', { className: t.me ? 'me' : '' }, i + 1, h('span', {}, t.name), t.gold + (v.mode === 'climb' ? ' m' : '')))),
     v.review.length > 0 && h('h2', {}, 'Look at these again'),
@@ -4972,18 +5218,24 @@ function hostBox(s, classes) {
   const mins = h('select', {}, [5, 7, 10, 15, 20, 30].map(n => h('option', { value: n, selected: n === 10 }, n + ' minutes')), h('option', { value: 0 }, 'No limit: I will end it'));
   const open = h('button', { className: 'main' }, 'Open game');
   let picked = 'climb';
-  const mode = (id, name, text) => h('label', { className: 'mode' }, h('input', { type: 'radio', name: 'mode', checked: id === picked, onchange: () => { picked = id; stealRow.hidden = id !== 'chest'; gainRow.hidden = toughRow.hidden = id !== 'climb'; fishRows.hidden = id !== 'fish'; } }), h('span', {}, h('b', {}, name), h('small', {}, text)));
+  const mode = (id, name, text) => h('label', { className: 'mode' }, h('input', { type: 'radio', name: 'mode', checked: id === picked, onchange: () => { picked = id; stealRow.hidden = id !== 'chest'; gainRow.hidden = id !== 'climb' && id !== 'flag'; toughRow.hidden = id !== 'climb'; flagRows.hidden = id !== 'flag'; fishRows.hidden = id !== 'fish'; } }), h('span', {}, h('b', {}, name), h('small', {}, text)));
   const gain = h('select', { onchange: () => { try { localStorage.setItem('tt-gain', gain.value); } catch {} } }, [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000].map(n => h('option', { value: n }, n + ' energy'))); gain.value = load('tt-gain', 300); const gainRow = h('label', {}, 'Energy for each correct answer', gain);
   const tough = h('select', { onchange: () => { try { localStorage.setItem('tt-challenge', tough.value); } catch {} } }, CHALLENGE.map((c, i) => h('option', { value: i }, c))); tough.value = load('tt-challenge', 1); const toughRow = h('label', {}, 'Challenge', tough);
   const bait = h('select', { onchange: () => { try { localStorage.setItem('tt-bait', bait.value); } catch {} } }, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => h('option', { value: n }, n + ' bait'))); bait.value = load('tt-bait', 3); const baitRow = h('label', {}, 'Bait for each correct answer', bait), speed = h('select', { onchange: () => { try { localStorage.setItem('tt-speed', speed.value); } catch {} } }, BAY.SPEEDS.map((n, i) => h('option', { value: i }, n))); speed.value = load('tt-speed', 1); const fishRows = h('div', { className: 'two', hidden: true }, h('label', {}, 'Difficulty: marker speed', speed), baitRow);
+  const keepSel = (k, el, d) => { el.value = load(k, d); el.addEventListener('change', () => { try { localStorage.setItem(k, JSON.stringify(el.value)); } catch {} }); return el; };
+  const teams = keepSel('tt-teams', h('select', {}, [2, 3, 4, 5].map(n => h('option', { value: n }, `${n} groups`))), 2), how = keepSel('tt-pick', h('select', {}, h('option', { value: 'random' }, 'Random'), h('option', { value: 'choose' }, 'Students choose')), 'random');
+  const expect = h('input', { type: 'number', min: 0, max: 80, inputMode: 'numeric' }), roll = () => { const c = classes.find(c => c.id === cls.value); expect.value = c ? (c.students ? c.students.length : c.count || c.size || '') : ''; }, expectRow = h('label', {}, 'Students playing today', expect), max = h('small', { className: 'dim' });
+  const sums = () => { const n = Number(expect.value) || 0, t = Number(teams.value), lo = Math.floor(n / t), ex = n % t; expectRow.hidden = max.hidden = how.value !== 'choose'; max.textContent = !n ? 'Leave it blank to fill the groups evenly as students join.' : ex ? `Groups fill to ${lo + 1} in ${ex} ${ex === 1 ? 'group' : 'groups'} and ${lo} in the rest, first come, first served.` : `Each group fills to ${lo}, first come, first served.`; };
+  cls.addEventListener('change', () => { roll(); sums(); }); for (const x of [teams, how, expect]) x.addEventListener('input', sums); roll(); sums();
+  const flagRows = h('div', { hidden: true, className: 'g-rows' }, h('div', { className: 'two' }, h('label', {}, 'Number of groups', teams), h('label', {}, 'Who goes where', how)), expectRow, max);
   const steal = h('input', { type: 'checkbox', checked: true }), err = h('div', { className: 'err', role: 'alert' }), stealRow = h('label', { className: 'check', hidden: true }, steal, 'Chests can take or swap other students’ gold');
   ask.onclose = null;
   put(ask, h('form', { onsubmit: attempt(err, async () => {
     open.disabled = true; open.textContent = 'Opening…';
-    try { const g = await call('POST', 'games', { setId: s.id, classId: cls.value, minutes: Number(mins.value), stealing: steal.checked, mode: picked, gain: Number(gain.value), tough: Number(tough.value), bait: Number(bait.value), speed: Number(speed.value) }); ask.close(); location.hash = '#/game/' + g.code; }
+    try { const g = await call('POST', 'games', { setId: s.id, classId: cls.value, minutes: Number(mins.value), stealing: steal.checked, mode: picked, gain: Number(gain.value), tough: Number(tough.value), bait: Number(bait.value), speed: Number(speed.value), teams: Number(teams.value), pick: how.value, expect: how.value === 'choose' ? Number(expect.value) || 0 : 0 }); ask.close(); location.hash = '#/game/' + g.code; }
     finally { open.disabled = false; open.textContent = 'Open game'; }
   }) },
-    h('div', {}, h('h1', {}, s.title), h('div', { className: 'modes' }, mode('climb', 'Cloud Climb', 'Answers give energy to run and jump through 10 levels, each harder than the last. Landing places are solid, so jump around them. iPads are held sideways.'), mode('chest', 'Treasure Hunt', 'Answers open safe, lucky or wild chests on six islands. iPads are held sideways.'), mode('fish', 'Fishing Bay', 'Answers give bait. Catch 30 kinds of fish, sell them for better gear and sail to six places. iPads are held sideways.'))), h('label', {}, 'Class', cls), !classes.length && h('small', { className: 'dim' }, 'Add a class under Classes to track each student across games.'), h('label', {}, 'Time', mins), h('div', { className: 'two' }, gainRow, toughRow), fishRows, stealRow, err,
+    h('div', {}, h('h1', {}, s.title), h('div', { className: 'modes' }, mode('climb', 'Cloud Climb', 'Answers give energy to run and jump through 10 levels, each harder than the last. Landing places are solid, so jump around them. iPads are held sideways.'), mode('chest', 'Treasure Hunt', 'Answers open safe, lucky or wild chests on six islands. iPads are held sideways.'), mode('fish', 'Fishing Bay', 'Answers give bait. Catch 30 kinds of fish, sell them for better gear and sail to six places. iPads are held sideways.'), mode('flag', 'Capture the Flag', 'Play in 2 to 5 groups. Answers give energy to run, grab flags and tag others. iPads are held sideways.'))), h('label', {}, 'Class', cls), !classes.length && h('small', { className: 'dim' }, 'Add a class under Classes to track each student across games.'), h('label', {}, 'Time', mins), h('div', { className: 'two' }, gainRow, toughRow), fishRows, flagRows, stealRow, err,
     h('div', { className: 'row' }, open, h('button', { type: 'button', onclick: () => ask.close() }, 'Cancel'))));
   ask.showModal();
 }
@@ -5013,7 +5265,7 @@ async function game(code) {
       if (head.dataset.k !== g.state + (n > 0)) {
         head.dataset.k = g.state + (n > 0);
         put(head, h('div', {}, h('h1', {}, g.title), h('p', {}, modeName(g.mode) + (g.className ? ', ' + g.className : '')),
-          g.mode === 'climb' && g.state !== 'ended' && h('label', { className: 'gain' }, 'Energy for each correct answer', h('select', { onchange: e => link.send({ t: 'gain', n: Number(e.target.value) }) }, [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000].map(n => h('option', { value: n, selected: n === g.gain }, n)))),
+          ['climb', 'flag'].includes(g.mode) && g.state !== 'ended' && h('label', { className: 'gain' }, 'Energy for each correct answer', h('select', { onchange: e => link.send({ t: 'gain', n: Number(e.target.value) }) }, [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000].map(n => h('option', { value: n, selected: n === g.gain }, n)))),
           g.mode === 'fish' && g.state !== 'ended' && h('label', { className: 'gain' }, 'Difficulty: marker speed', h('select', { onchange: e => link.send({ t: 'speed', n: Number(e.target.value) }) }, BAY.SPEEDS.map((n, i) => h('option', { value: i, selected: i === g.speed }, n)))),
           g.mode === 'fish' && g.state !== 'ended' && h('label', { className: 'gain' }, 'Bait for each correct answer', h('select', { onchange: e => link.send({ t: 'gain', n: Number(e.target.value) }) }, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => h('option', { value: n, selected: n === g.bait }, n)))),
           g.state !== 'ended' && [h('div', { className: 'code' }, g.code), h('p', {}, 'Students go to ' + SITE.replace(/^https?:\/\//, '')), /iPhone|iPad|Android/.test(navigator.userAgent) && h('p', { className: 'err' }, 'Hosting on a phone or tablet: keep this page on screen. The game stops if you switch apps or tabs. A laptop is better.'), location.protocol === 'file:' && h('p', { className: 'err' }, 'iPads cannot open a file on this computer. Upload index.html to your website, then open it from there.')],
@@ -5025,16 +5277,17 @@ async function game(code) {
             g.state === 'ended' && ans > 0 && h('a', { className: 'btn main', href: '#/report/' + g.id }, 'See full results'))),
           lobby ? qrImage(g.code, 'qr') : g.left != null && g.state !== 'ended' && h('div', {}, h('div', { className: 'dim' }, 'Time left'), h('div', { className: 'code left' }, clock(g.left)))||'');
       }
-      if (g.mode !== 'chest' && g.state !== 'lobby') { if (!board) { board = g.mode === 'fish' ? fishBoard(m => link.send(m)) : climbBoard(g.code, m => link.send(m), g.tough); put(mid, board.el); } board.update(g); }
+      if (g.mode !== 'chest' && g.state !== 'lobby') { if (!board) { board = g.mode === 'flag' ? flagBoard(m => link.send(m), g.teams) : g.mode === 'fish' ? fishBoard(m => link.send(m)) : climbBoard(g.code, m => link.send(m), g.tough); put(mid, board.el); } board.update(g); }
       const missing = (g.roster || []).filter(r => !g.players.some(p => p.name === r));
       const kick = p => h('button', { className: 'quiet danger', 'aria-label': 'Remove ' + p.name, onclick: async () => { if (await confirmBox('Remove ' + p.name + '?', 'They leave the game and their answers in this game are deleted.', 'Remove')) link.send({ t: 'remove', id: p.id }); } }, 'Remove');
       const focused = document.activeElement && body.contains(document.activeElement) ? document.activeElement.getAttribute('aria-label') : null;
       put(body,
         g.saveError && h('p', { className: 'err' }, g.saveError, ' ', g.state === 'ended' && h('button', { onclick: go('save') }, 'Try saving again')),
         h('div', { className: 'stats' }, h('div', {}, h('b', {}, n), 'students'), !lobby && [h('div', {}, h('b', {}, ans), 'answers'), h('div', {}, h('b', {}, ans ? pct(ok, ans) + '%' : '–'), 'correct'), h('div', {}, h('b', {}, g.players.filter(p => status(p, g.state)[0] === 'Needs help').length), 'need help')]),
-        n ? h('div', { className: 'scroll' }, h('table', {}, h('thead', {}, h('tr', {}, h('th', { className: 'first' }, 'Student'), h('th', {}, 'Status'), !lobby && [h('th', {}, 'Last answers'), h('th', { className: 'n' }, 'Correct'), h('th', { className: 'c' }, 'Accuracy'), h('th', { className: 'n' }, 'Questions mastered'), h('th', { className: 'n' }, g.mode === 'climb' ? 'Height' : g.mode === 'fish' ? 'Coins earned' : 'Gold')], h('th', {}, ''))),
+        g.mode === 'flag' && lobby && n > 0 && groupList(g, m => link.send(m)),
+        n ? h('div', { className: 'scroll' }, h('table', {}, h('thead', {}, h('tr', {}, h('th', { className: 'first' }, 'Student'), h('th', {}, 'Status'), !lobby && [h('th', {}, 'Last answers'), h('th', { className: 'n' }, 'Correct'), h('th', { className: 'c' }, 'Accuracy'), h('th', { className: 'n' }, 'Questions mastered'), h('th', { className: 'n' }, g.mode === 'climb' ? 'Height' : g.mode === 'fish' ? 'Coins earned' : g.mode === 'flag' ? 'Points' : 'Gold')], h('th', {}, ''))),
           h('tbody', {}, g.players.map(p => { const s = status(p, g.state); return h('tr', {}, h('td', { className: 'first' }, board && g.state !== 'ended' ? h('button', { 'aria-label': 'Watch ' + p.name, onclick: () => { board.watch(p.id); mid.scrollIntoView({ behavior: 'smooth' }); } }, p.name) : h('b', {}, p.name)), h('td', {}, h('span', { className: 'tag ' + s[1] }, s[0])),
-            !lobby && [h('td', {}, h('div', { className: 'dots' }, p.recent.map(x => h('i', { className: x ? 'good' : 'bad' }, x ? '✓' : '✗')))), h('td', { className: 'n' }, `${p.correct} of ${p.answered}`), h('td', { className: 'c' }, score(p.correct, p.answered)), h('td', { className: 'n' }, `${p.mastered} of ${g.total}`), h('td', { className: 'n' }, g.mode === 'climb' ? `${p.gold} m (level ${Math.min(CAMPS.length - 1, levelOf(p.top))})` : g.mode === 'fish' ? `${p.gold} (${BAY.PLACES[p.place].name})` : `${p.gold} (island ${p.isle + 1})`)], h('td', { className: 'n' }, g.state !== 'ended' && kick(p))); })))) : h('p', {}, 'Waiting for students. Open the class screen on your projector so they can scan the code.'),
+            !lobby && [h('td', {}, h('div', { className: 'dots' }, p.recent.map(x => h('i', { className: x ? 'good' : 'bad' }, x ? '✓' : '✗')))), h('td', { className: 'n' }, `${p.correct} of ${p.answered}`), h('td', { className: 'c' }, score(p.correct, p.answered)), h('td', { className: 'n' }, `${p.mastered} of ${g.total}`), h('td', { className: 'n' }, g.mode === 'climb' ? `${p.gold} m (level ${Math.min(CAMPS.length - 1, levelOf(p.top))})` : g.mode === 'fish' ? `${p.gold} (${BAY.PLACES[p.place].name})` : g.mode === 'flag' ? `${p.gold} (${p.team >= 0 ? FLAG.TEAMS[p.team][0] : 'no group'})` : `${p.gold} (island ${p.isle + 1})`)], h('td', { className: 'n' }, g.state !== 'ended' && kick(p))); })))) : h('p', {}, 'Waiting for students. Open the class screen on your projector so they can scan the code.'),
         missing.length > 0 && h('p', { style: 'margin-top:16px' }, 'Not joined yet: ' + missing.join(', ')) || '',
         !lobby && ans > 0 ? h('div', {}, h('h2', {}, 'Hardest questions so far'), h('div', { className: 'scroll' }, h('table', {}, h('tbody', {}, g.questions.filter(q => q.n).sort((a, b) => a.ok / a.n - b.ok / b.n).slice(0, 5).map(q => h('tr', {}, h('td', { className: 'wrap' }, frac(q.q)), h('td', { className: 'n' }, `${q.ok} of ${q.n}`), h('td', { className: 'c' }, score(q.ok, q.n)))))))) : '');
       if (focused) { const f = [...body.querySelectorAll('[aria-label]')].find(x => x.getAttribute('aria-label') === focused); if (f) f.focus({ preventScroll: true }); }
@@ -5217,9 +5470,10 @@ function draw(g) {
     document.getElementById('n').textContent = g.players.length + ' joined';
     document.getElementById('chips').replaceChildren(...g.players.map(p => h('span', {}, p.name)));
   } else {
-    const top = g.players.slice(0, 8);
+    const top = g.players.slice(0, g.places ? 5 : 8), T = FLAG.TEAMS;
     put(app, 
-      h('div', { className: 'bar' }, h('h1', {}, g.state === 'ended' ? (top[0] ? top[0].name + ' wins!' : 'Game over') : g.state === 'paused' ? 'Paused' : g.title), g.state !== 'ended' && g.left != null && h('div', { className: 'time' }, clock(g.left))),
+      h('div', { className: 'bar' }, h('h1', {}, g.state === 'ended' ? (g.places ? (g.places[0].s ? T[g.places[0].k][0] + ' wins!' : 'Game over') : top[0] ? top[0].name + ' wins!' : 'Game over') : g.state === 'paused' ? 'Paused' : g.title), g.state !== 'ended' && g.left != null && h('div', { className: 'time' }, clock(g.left))),
+      g.places && h('div', { className: 'g-wall' }, g.places.map(q => h('div', { style: `background:${T[q.k][1]}` }, h('span', {}, T[q.k][0]), h('b', {}, q.s), h('small', {}, q.s === 1 ? 'flag' : 'flags')))),
       h('div', { className: 'play' }, h('ol', {}, top.map((p, i) => h('li', {}, i + 1, h('span', {}, p.name), p.gold + (g.mode === 'climb' ? ' m' : '')))), h('div', { className: 'feed' }, g.feed.slice(0, 6).map(f => h('p', {}, f)))),
       g.state !== 'ended' && h('div', { className: 'bar' }, `Join at ${site} with code ${code}`));
   }
