@@ -114,6 +114,8 @@ main:has(.pod){justify-content:flex-start}.l-top{position:absolute;top:12px;left
 .hud-again{background:#ff6b4a;color:#14202e;border:3px solid #fff;border-radius:14px;padding:7px 16px;font-weight:800;font-size:17px;white-space:nowrap}@media(max-width:600px){.hud-again{font-size:14px;padding:5px 10px}}
 .copy{text-align:center;font-size:13px;font-weight:600;padding:10px;color:#fff;position:relative;flex:none}body.climbing .copy{display:none}@media(max-height:560px){main:has(.chars)~.copy{display:none}}main:has(.scenery)~.copy{position:fixed;left:0;right:0;bottom:4px;padding:4px}
 .l-tip small{display:block;font-size:12px;font-weight:700;text-align:center;opacity:.8}
+.fix .ans{background:#dcf6df;border:3px solid #2f8a3e;border-radius:14px;padding:9px 16px;color:#17592b!important}.go.held{opacity:1!important;background:#dfe8ee!important;color:#33475a!important;box-shadow:none!important}.c-bar .go:disabled{opacity:.35}.hold{width:min(420px,80%);height:13px;border:3px solid #14202e;border-radius:9px;background:#fff;overflow:hidden;flex:none}.hold i{display:block;height:100%;background:#3fc463;transform-origin:left;animation:hold linear both}@keyframes hold{from{transform:scaleX(0)}}
+@media(max-height:560px){.fix .ans{padding:4px 11px}.hold{height:9px}.climb .c-card .go{padding:7px 20px;font-size:17px}.climb .c-card h2{margin:0}}
 </style>
 <style data-view="teacher">
 .gain{display:flex;align-items:center;gap:12px;margin-bottom:14px}.gain select{width:auto}
@@ -2856,6 +2858,14 @@ function frac(text) {
   for (const m of t.matchAll(find)) { const a = m[1] || m[4], b = m[2] || m[5]; out.push(t.slice(at, m.index), m[3] || '', h('span', { className: 'frac', role: 'img', 'aria-label': `${m[3] ? m[3] + ' and ' : ''}${a} over ${b}` }, h('u', {}, a), h('u', {}, b))); at = m.index + m[0].length; }
   out.push(t.slice(at)); return out.filter(x => x !== '');
 }
+// After a wrong answer the solution stays up: no next question, and no way back to the game, until the time is over.
+function holdSolution(v, next) {
+  const until = performance.now() + v.wait + 150, out = () => document.querySelectorAll('.c-bar .go'), bar = h('div', { className: 'hold', 'aria-hidden': 'true' }, h('i', { style: `animation-duration:${v.wait + 150}ms` })); next.disabled = true; next.classList.add('held'); queueMicrotask(() => next.before(bar));
+  (function count() {
+    const left = until - performance.now(); if (left <= 0) { next.disabled = false; next.classList.remove('held'); next.textContent = 'Next question'; bar.remove(); out().forEach(b => { b.disabled = false; }); return; }
+    next.textContent = `Read the solution: ${Math.ceil(left / 1000)}`; out().forEach(b => { b.disabled = true; }); if (next.isConnected || left > v.wait - 400) setTimeout(count, 100); else out().forEach(b => { b.disabled = false; });
+  })();
+}
 // Swaps an element's contents, flattening lists and skipping anything switched off.
 const put = (el, ...kids) => el.replaceChildren(...kids.flat(Infinity).filter(x => x != null && x !== false && x !== ''));
 const clock = ms => { const s = Math.ceil(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
@@ -3017,11 +3027,11 @@ const shuffle = a => {
   return a;
 };
 
-const WRONG_WAIT = 2500;   // ms a student must look at the explanation after a wrong answer
+const WRONG_WAIT = 8000;   // ms a student must look at the explanation after a wrong answer
 const MAX_PLAYERS = 80;
 
 // ================= Fishing Bay: places, fish and prices =================
-const BUILD = 16;                                        // raise this whenever the rules between teacher and student change
+const BUILD = 17;                                        // raise this whenever the rules between teacher and student change
 const MODES = { climb: ['Cloud Climb', ' m'], chest: ['Treasure Hunt', ' gold'], fish: ['Fishing Bay', ' coins'], flag: ['Capture the Flag', ' points'] };
 const modeName = m => (MODES[m] || MODES.chest)[0], unitOf = m => (MODES[m] || MODES.chest)[1];
 const BAY = {
@@ -4455,7 +4465,7 @@ const Climb = (() => {
     else if (v.phase === 'wrong') {
       const next = h('button', { className: 'go', disabled: true, onclick: () => act('next') }, 'Next question');
       put(card, h('h2', {}, 'Not this time'), h('div', { className: 'fix' }, h('p', {}, frac(v.q)), h('div', { className: 'no' }, frac('You chose: ' + v.picked)), h('div', { className: 'ans' }, frac('Answer: ' + v.right)), v.explain && h('p', {}, frac(v.explain))), next);
-      setTimeout(() => { next.disabled = false; }, v.wait + 150);
+      holdSolution(v, next);
     }
     panel.scrollTop = 0;
   }
@@ -4481,7 +4491,7 @@ const Climb = (() => {
     up.onpointerdown = e => { e.preventDefault(); jump = true; up.classList.add('on'); }; up.onpointerup = up.onpointercancel = up.onpointerleave = () => up.classList.remove('on');
     panel = h('div', { className: 'c-panel' }, h('div', { className: 'c-bar' }, gainText = h('span', {}, `Correct answer: +${v.gain} energy`), h('button', { className: 'go', onclick: () => openPanel(false) }, 'Climb!')), card);
     root = h('div', { className: 'climb' }, cv, bigSign, pad, up, askBtn, panel, h('div', { className: 'c-top' }, height, clockBox, meter), msg);
-    put(app, root); openPanel(me.energy < 30);
+    put(app, root); openPanel(me.energy < 30 || (v.phase === 'wrong' && v.wait > 0));
     addEventListener('keydown', key); addEventListener('keyup', key); addEventListener('blur', calm);
     question(); raf = requestAnimationFrame(frame);
   }
@@ -4618,7 +4628,7 @@ const Hunt = (() => {
     panel.hidden = v.phase !== 'question' && v.phase !== 'wrong'; chestRow.hidden = v.phase !== 'chest'; target.hidden = v.phase !== 'target'; result.hidden = true; board.hidden = !panel.hidden;
     const now = v.phase === 'result' && v.result ? v.result.at : v.isle; if (now !== isle) { const first = isle < 0; isle = now; put(big, h('small', {}, `Island ${isle + 1} of 6`), h('b', {}, Art.ISLES[isle])); big.classList.remove('on'); void big.offsetWidth; big.classList.add('on'); x = first ? 125 : -60; if (v.phase === 'question') { panel.hidden = true; board.hidden = false; clearTimeout(arrive); arrive = setTimeout(() => { if (v.phase === 'question' && root) { panel.hidden = false; board.hidden = true; big.classList.remove('on'); } }, first ? 1300 : 1700); } }
     if (v.phase === 'question') { dest = 125; chosen = -1; step = opened = shake = 0; put(card, h('div', { className: 'question' }, frac(v.q)), h('div', { className: 'answers' }, v.options.map((o, i) => h('button', { onclick(e) { if (act('answer', { choice: i })) { e.currentTarget.classList.add('sent'); card.querySelectorAll('button').forEach(b => { b.disabled = true; }); } } }, h('b', {}, 'ABCD'[i]), h('span', {}, frac(o)))))); }
-    else if (v.phase === 'wrong') { dest = 125; const next = h('button', { className: 'go', disabled: true, onclick: () => { if (act('next')) next.disabled = true; } }, 'Next question'); put(card, h('h2', {}, 'Not this time'), h('div', { className: 'fix' }, h('p', {}, frac(v.q)), h('div', { className: 'no' }, frac('You chose: ' + v.picked)), h('div', { className: 'ans' }, frac('Answer: ' + v.right)), v.explain && h('p', {}, frac(v.explain))), next); setTimeout(() => { if (v.key === key) next.disabled = false; }, v.wait + 150); }
+    else if (v.phase === 'wrong') { dest = 125; const next = h('button', { className: 'go', disabled: true, onclick: () => { if (act('next')) next.disabled = true; } }, 'Next question'); put(card, h('h2', {}, 'Not this time'), h('div', { className: 'fix' }, h('p', {}, frac(v.q)), h('div', { className: 'no' }, frac('You chose: ' + v.picked)), h('div', { className: 'ans' }, frac('Answer: ' + v.right)), v.explain && h('p', {}, frac(v.explain))), next); holdSolution(v, next); }
     else if (v.phase === 'chest') { chosen = -1; step = opened = 0; if (x < 0) dest = 125; put(chestRow, h('h2', {}, v.streak >= 3 ? `Correct! ${v.streak} in a row` : 'Correct! Choose a chest'), v.chests.map((k, i) => h('button', { className: k, style: `left:${SPOT[i] * 100}%`, 'aria-label': `${HUNT.KINDS[k][0]} chest: ${HUNT.KINDS[k][1]}`, onclick: () => { if (chosen >= 0 || !act('chest', { choice: i })) return; chosen = i; dest = SPAN * SPOT[i] - 118; chestRow.hidden = true; } }, h('span', {}, h('b', {}, HUNT.KINDS[k][0]), h('small', {}, HUNT.KINDS[k][1]))))); }
     else if (v.phase === 'target') { chosen = v.opened; dest = SPAN * SPOT[chosen] - 118; put(target, h('h2', {}, v.power === 'steal' ? 'A pirate’s hook! Take 20% of someone’s gold' : 'A magic mirror! Swap all your gold with someone'), h('div', { className: 'names' }, v.targets.map(p => h('button', { onclick: () => { if (act('target', { id: p.id })) target.querySelectorAll('button').forEach(b => { b.disabled = true; }); } }, p.name, h('small', {}, p.gold + ' gold'))))); }
     else if (v.phase === 'result') { chosen = v.opened; dest = SPAN * SPOT[chosen] - 118; step = opened = 0; }
@@ -4729,7 +4739,7 @@ const Fish = (() => {
   function question() {
     if (shownQ === v.key) return; shownQ = v.key; const key = v.key, lock = () => card.querySelectorAll('button').forEach(b => { b.disabled = true; });
     if (v.phase === 'question') put(card, h('div', { className: 'question' }, frac(v.q)), h('div', { className: 'answers' }, v.options.map((o, i) => h('button', { onclick(e) { if (tell('answer', { choice: i })) { e.currentTarget.classList.add('sent'); lock(); } } }, h('b', {}, 'ABCD'[i]), h('span', {}, frac(o))))));
-    else if (v.phase === 'wrong') { const next = h('button', { className: 'go', disabled: true, onclick: () => { if (tell('next')) next.disabled = true; } }, 'Next question'); put(card, h('h2', {}, 'Not this time'), h('div', { className: 'fix' }, h('p', {}, frac(v.q)), h('div', { className: 'no' }, frac('You chose: ' + v.picked)), h('div', { className: 'ans' }, frac('Answer: ' + v.right)), v.explain && h('p', {}, frac(v.explain))), next); setTimeout(() => { if (v.key === key) next.disabled = false; }, v.wait + 150); }
+    else if (v.phase === 'wrong') { const next = h('button', { className: 'go', disabled: true, onclick: () => { if (tell('next')) next.disabled = true; } }, 'Next question'); put(card, h('h2', {}, 'Not this time'), h('div', { className: 'fix' }, h('p', {}, frac(v.q)), h('div', { className: 'no' }, frac('You chose: ' + v.picked)), h('div', { className: 'ans' }, frac('Answer: ' + v.right)), v.explain && h('p', {}, frac(v.explain))), next); holdSolution(v, next); }
     panel.scrollTop = 0;
   }
   const openPanel = on => { panel.hidden = !on; askBtn.hidden = bookBtn.hidden = on; board.hidden = on; stick = null; keys = {}; if (on) { sheet.hidden = true; if (line && !line.bite) line = null; } else sign(); };
@@ -4746,7 +4756,7 @@ const Fish = (() => {
     pad.onpointerdown = e => { e.preventDefault(); pad.setPointerCapture(e.pointerId); steer(e); }; pad.onpointermove = e => { if (stick) steer(e); }; pad.onpointerup = pad.onpointercancel = pad.onlostpointercapture = rest;
     act.onpointerdown = e => { e.preventDefault(); act.classList.add('on'); press(); }; act.onpointerup = act.onpointercancel = act.onpointerleave = () => act.classList.remove('on');
     panel = h('div', { className: 'c-panel' }, h('div', { className: 'c-bar' }, gainText = h('span', {}), h('button', { className: 'go', onclick: () => openPanel(false) }, 'Go fishing!')), card);
-    root = h('div', { className: 'climb fishing' }, cv, big, board, pad, act, askBtn, bookBtn, popup, meter, panel, h('div', { className: 'c-top' }, top.coins, top.time, top.bag), sheet, msg); put(app, root); paint(); openPanel(v.bait < 1 && !v.bag.length); arrive(true);
+    root = h('div', { className: 'climb fishing' }, cv, big, board, pad, act, askBtn, bookBtn, popup, meter, panel, h('div', { className: 'c-top' }, top.coins, top.time, top.bag), sheet, msg); put(app, root); paint(); openPanel(v.bait < 1 && !v.bag.length || (v.phase === 'wrong' && v.wait > 0)); arrive(true);
     addEventListener('keydown', key); addEventListener('keyup', key); addEventListener('blur', calm); question(); raf = requestAnimationFrame(frame);
   }
   return {
@@ -4836,7 +4846,7 @@ const Flag = (() => {
   function question() {
     if (shownQ === v.key) return; shownQ = v.key; const key = v.key, lock = () => card.querySelectorAll('button').forEach(b => { b.disabled = true; });
     if (v.phase === 'question') put(card, h('div', { className: 'question' }, frac(v.q)), h('div', { className: 'answers' }, v.options.map((o, i) => h('button', { onclick(e) { if (tell('answer', { choice: i })) { e.currentTarget.classList.add('sent'); lock(); } } }, h('b', {}, 'ABCD'[i]), h('span', {}, frac(o))))));
-    else if (v.phase === 'wrong') { const next = h('button', { className: 'go', disabled: true, onclick: () => { if (tell('next')) next.disabled = true; } }, 'Next question'); put(card, h('h2', {}, 'Not this time'), h('div', { className: 'fix' }, h('p', {}, frac(v.q)), h('div', { className: 'no' }, frac('You chose: ' + v.picked)), h('div', { className: 'ans' }, frac('Answer: ' + v.right)), v.explain && h('p', {}, frac(v.explain))), next); setTimeout(() => { if (v.key === key) next.disabled = false; }, v.wait + 150); } panel.scrollTop = 0;
+    else if (v.phase === 'wrong') { const next = h('button', { className: 'go', disabled: true, onclick: () => { if (tell('next')) next.disabled = true; } }, 'Next question'); put(card, h('h2', {}, 'Not this time'), h('div', { className: 'fix' }, h('p', {}, frac(v.q)), h('div', { className: 'no' }, frac('You chose: ' + v.picked)), h('div', { className: 'ans' }, frac('Answer: ' + v.right)), v.explain && h('p', {}, frac(v.explain))), next); holdSolution(v, next); } panel.scrollTop = 0;
   }
   const openPanel = on => { panel.hidden = !on; askBtn.hidden = upBtn.hidden = on; stick = null; keys = {}; if (on) sheet.hidden = true; }, calm = () => { stick = null; keys = {}; };
   const key = e => { const k = e.key.length === 1 ? e.key.toLowerCase() : e.key; if (!panel || open()) return; if (k === ' ') { e.preventDefault(); if (e.type === 'keydown' && !e.repeat) dash(); } else if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'a', 's', 'd', 'w'].includes(k)) { e.preventDefault(); keys[k] = e.type === 'keydown'; } };
@@ -4848,7 +4858,7 @@ const Flag = (() => {
     const knob = h('i', {}), pad = h('div', { className: 'f-stick', 'aria-hidden': 'true' }, knob), steer = e => { const r = pad.getBoundingClientRect(), R = r.width / 2; let x = (e.clientX - r.left - R) / R, y = (e.clientY - r.top - R) / R; const n = Math.hypot(x, y), k = n > 1 ? 1 / n : 1; x *= k; y *= k; knob.style.transform = `translate(${x * R * .6}px,${y * R * .6}px)`; const f = Math.min(1, n); stick = f < .22 ? { x: 0, y: 0 } : { x: x / f * Math.min(1, f * 1.3), y: y / f * Math.min(1, f * 1.3) }; }, rest = () => { stick = null; knob.style.transform = ''; };
     pad.onpointerdown = e => { e.preventDefault(); pad.setPointerCapture(e.pointerId); steer(e); }; pad.onpointermove = e => { if (stick) steer(e); }; pad.onpointerup = pad.onpointercancel = pad.onlostpointercapture = rest; act.onpointerdown = e => { e.preventDefault(); act.classList.add('on'); dash(); }; act.onpointerup = act.onpointercancel = act.onpointerleave = () => act.classList.remove('on');
     panel = h('div', { className: 'c-panel' }, h('div', { className: 'c-bar' }, gainText = h('span', {}), h('button', { className: 'go', onclick: () => openPanel(false) }, 'Play!')), card); root = h('div', { className: 'climb flagging' }, cv, big, mapBox, pad, act, askBtn, upBtn, panel, h('div', { className: 'c-top' }, chips, clockBox, energy), sheet, msg);
-    put(app, root); paint(); openPanel(power() < 40); put(big, h('small', {}, 'You are in the'), h('b', { style: `color:${T(v.team)[1]};-webkit-text-stroke-color:#fff` }, T(v.team)[0] + ' group')); if (panel.hidden) big.classList.add('on'); addEventListener('keydown', key); addEventListener('keyup', key); addEventListener('blur', calm); question(); raf = requestAnimationFrame(frame);
+    put(app, root); paint(); openPanel(power() < 40 || (v.phase === 'wrong' && v.wait > 0)); put(big, h('small', {}, 'You are in the'), h('b', { style: `color:${T(v.team)[1]};-webkit-text-stroke-color:#fff` }, T(v.team)[0] + ' group')); if (panel.hidden) big.classList.add('on'); addEventListener('keydown', key); addEventListener('keyup', key); addEventListener('blur', calm); question(); raf = requestAnimationFrame(frame);
   }
   return {
     show(app, view, tx) {
@@ -5116,7 +5126,7 @@ function render(v) {
   if (v.phase === 'wrong') {
     const btn = h('button', { className: 'go', disabled: true, onclick: () => act('next') }, 'Next question');
     show(h('h2', {}, 'Not this time'), h('div', { className: 'fix' }, h('p', {}, frac(v.q)), h('div', { className: 'no' }, frac('You chose: ' + v.picked)), h('div', { className: 'ans' }, frac('Answer: ' + v.right)), v.explain && h('p', {}, frac(v.explain))), btn);
-    setTimeout(() => { btn.disabled = false; }, v.wait + 150);
+    holdSolution(v, btn);
     return;
   }
   if (v.phase === 'target') return show(h('h2', {}, v.power === 'steal' ? 'Take 20% of someone’s gold' : 'Swap all your gold with someone'), h('div', { className: 'names' }, v.targets.map(t =>
