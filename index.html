@@ -2851,7 +2851,7 @@ function chestArt(open, tint) {
 const CLIMB = { W: 2300, G: 2100, RUN: 370, JUMP: 920, AIR: 800, BOUNCE: 1330, STAGE: 2400, JUMP_COST: 12, RUN_COST: 1 / 70, HALF: 20, START: 420 };
 const CAMPS = ['Hawker Market', 'Playground Park', 'Treetop Garden', 'Rooftop City', 'Kite Clouds', 'Storm Lab', 'Schoolbag Sky', 'Music Hall', 'Star Station', 'Crystal Comet', 'Moon Summit'];
 // How far apart things are, level by level, for each challenge: Easier, Standard, Extra hard.
-const GAPS = [[25, 48, 68, 128, 156, 165, 172, 179, 185, 190], [88, 114, 134, 164, 174, 180, 188, 195, 201, 206], [128, 150, 168, 182, 193, 202, 209, 215, 220, 225]];
+const GAPS = [[88, 114, 134, 164, 174, 180, 188, 195, 201, 206], [128, 150, 168, 182, 193, 202, 209, 215, 220, 225], [154, 176, 194, 208, 219, 228, 235, 241, 246, 250]];
 const CHALLENGE = ['Easier', 'Standard', 'Extra hard'];
 const levelOf = y => Math.min(CAMPS.length - 1, Math.floor((y + 1) / CLIMB.STAGE) + 1);
 const CLIMB_TOP = CLIMB.STAGE * (CAMPS.length - 1);
@@ -2868,37 +2868,51 @@ const THINGS = [
   { flat: [['asteroid', 146], ['satellite', 200], ['rocket', 190], ['asteroid', 146]], ramp: ['panel', 210] },
   { flat: [['crystal', 118], ['planet', 124], ['moonrock', 150], ['crystal', 118]], ramp: ['comet', 210] }
 ];
+// How deep each thing is. Landing places are solid: you cannot pass through them from below or from the side.
+const TALL = { steamer: 84, bowl: 70, cup: 86, cart: 150, chopsticks: 28, jelly: 56, tyres: 80, bucket: 94, roundabout: 38, climber: 100, slide: 28, log: 58, mushroom: 92, pot: 86, birdhouse: 94, leaf: 28, bricks: 62, tank: 112, aircon: 68, laundry: 44, puff: 62, balloon: 118, plane: 40, kite: 34, battery: 62, beaker: 104, magnet: 90, gear: 106, tube: 36, books: 76, eraser: 58, bag: 116, ruler: 36, pencil: 30, drum: 86, piano: 68, speaker: 116, xylophone: 50, guitar: 40, asteroid: 78, satellite: 62, rocket: 72, panel: 28, crystal: 104, planet: 112, moonrock: 68, comet: 36 };
+const BODY = 50, ROOM = 78, FLOOR = 74, HATCH = 125, LAST = 200;   // the climber's height, headroom always left above a landing place, floor depth, half the way through a floor, height of the last step
 function climbLevel(seed, tough = 1) {
   const T = [0, 1, 2].includes(tough) ? tough : 1;
   let a = Number(seed) >>> 0;
   const r = () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-  const camp = s => ({ x: CLIMB.W / 2, y: s * CLIMB.STAGE, w: CLIMB.W, kind: 'camp', stage: s, slope: 0, amp: 0 });
-  const out = [camp(0)];
+  const camp = (s, hatch) => ({ x: CLIMB.W / 2, y: s * CLIMB.STAGE, w: CLIMB.W, kind: 'camp', stage: s, slope: 0, amp: 0, deep: FLOOR, hatch });
+  const out = [camp(0, null)];
   let x = CLIMB.START, dir = 1, n = 0;
   for (let s = 0; s < CAMPS.length - 1; s++) {
     // k runs from 0 on level 1 to 1 on level 10. Everything below gets harder with it.
-    const k = s / (CAMPS.length - 2), rows = Math.round(CLIMB.STAGE / (103 + 26 * k)) - 1, step = CLIMB.STAGE / (rows + 1), base = s * CLIMB.STAGE, set = THINGS[s];
+    const k = s / (CAMPS.length - 2), step = 103 + 26 * k, base = s * CLIMB.STAGE, set = THINGS[s], row = [], spare = [];
     let last = null, was = '';
-    for (let i = 1; i <= rows; i++) {
-      const tilt = i > 1 && i < rows && was !== 'ramp' && r() < .28;
+    for (let i = 1; i < 40; i++) {
+      const tilt = i > 1 && was !== 'ramp' && r() < .28;
       let thing = tilt ? set.ramp : set.flat[Math.floor(r() * set.flat.length)];
       if (!tilt && thing[0] === was) thing = set.flat[(set.flat.indexOf(thing) + 1) % set.flat.length];
-      const w = (thing[1] + 150) / 2 * ([1.14, 1.0, .92][T] - [.44, .36, .34][T] * k), size = w / thing[1], y = base + step * i + (r() - .5) * 14;
+      const w = (thing[1] + 150) / 2 * ([1.0, .92, .84][T] - [.36, .34, .32][T] * k), size = w / thing[1], deep = TALL[thing[0]] * size;
       if (r() < .12) dir = -dir;
       const plain = i > 1 && !tilt && last.kind === 'step' && !last.amp;                     // never two tricky ones in a row
-      const moves = plain && s >= [1, 0, 0][T] && r() < [.08, .2, .3][T] + .4 * k, amp = moves ? [40, 48, 55][T] + 34 * k : 0, breaks = plain && !moves && s >= [3, 2, 1][T] && r() < [.1, .22, .34][T] + .5 * Math.max(0, k - .2);
+      const moves = plain && r() < [.2, .3, .4][T] + .4 * k, amp = moves ? [48, 55, 60][T] + 34 * k : 0, breaks = plain && !moves && s >= [2, 1, 0][T] && r() < [.22, .34, .44][T] + .5 * Math.max(0, k - .2);
       const away = last ? last.w / 2 + w / 2 + GAPS[T][s] + r() * 60 : 220 + r() * 60;
       if (x + dir * away < w / 2 + 130 || x + dir * away > CLIMB.W - w / 2 - 130) dir = -dir;
-      x += dir * away;
-      last = { x, y, w, size, stage: s, kind: breaks ? 'crumble' : 'step', art: thing[0], slope: tilt ? dir * (.14 + .16 * k + r() * .05) : 0, amp, sp: [.8, 1, 1.2][T] + .8 * k + r() * .4, ph: r() * 6.28, path: true, n: n++, dir };
-      was = tilt ? 'ramp' : thing[0];
-      out.push(last);
-      if (r() < [.5, .34, .22][T] - [.35, .24, .16][T] * k) {                          // spare things to explore, some of them bouncy; fewer higher up
-        const bouncy = r() < .4, b = bouncy ? ['jelly', 124] : set.flat[Math.floor(r() * set.flat.length)], side = x - dir * (w / 2 + b[1] / 2 + 330 + r() * 300);
-        if (side > 120 && side < CLIMB.W - 120) out.push({ x: side, y: y + (r() - .5) * 40, w: b[1], size: 1, stage: s, kind: bouncy ? 'spring' : 'step', art: b[0], slope: 0, amp: 0, sp: 0, ph: 0 });
-      }
+      const X = x + dir * away, slope = tilt ? dir * (.14 + .16 * k + r() * .05) : 0;
+      let y = (last ? last.y : base) + step + (r() - .5) * 14;
+      if (i === 1) y = Math.max(y, base + ROOM + deep);                                      // room to walk under the first one
+      const under = row[row.length - 2];                                                     // after a turn, leave room to jump out from beneath
+      if (under && Math.abs(X - under.x) < (w + under.w) / 2 + under.amp + amp + 90) y = Math.max(y, last.y + ROOM + deep + Math.abs(slope) * w / 2);
+      if (y > base + CLIMB.STAGE - LAST + 25) break;
+      x = X; last = { x, y, w, size, deep, stage: s, kind: breaks ? 'crumble' : 'step', art: thing[0], slope, amp, sp: [1, 1.2, 1.35][T] + .8 * k + r() * .4, ph: r() * 6.28, path: true, dir };
+      was = tilt ? 'ramp' : thing[0]; row.push(last);
+      if (r() < [.34, .22, .14][T] - [.24, .16, .1][T] * k) spare.push([last, r() < .4, set.flat[Math.floor(r() * set.flat.length)], r(), r(), dir]);
     }
-    out.push(camp(s + 1));
+    // Spread what is left over the whole level, so the last step up to the next floor is always the same.
+    const lift = base + CLIMB.STAGE - LAST - last.y; row.forEach((p, i) => { p.y += lift * (i + 1) / row.length; p.n = n++; });
+    last.amp = 0; last.slope = 0; last.kind = 'step'; if (last.art === set.ramp[0]) { last.art = set.flat[0][0]; last.size = last.w / set.flat[0][1]; last.deep = TALL[last.art] * last.size; }
+    out.push(...row);
+    for (const [p, bouncy, t, a1, a2, d] of spare) {   // spare things to explore, some of them bouncy, kept clear of the way up
+      const b = bouncy ? ['jelly', 124] : t, X = p.x - d * (p.w / 2 + b[1] / 2 + 330 + a1 * 300), Y = p.y + (a2 - .5) * 40;
+      if (X < 120 || X > CLIMB.W - 120 || Y - TALL[b[0]] < base + ROOM || Y > base + CLIMB.STAGE - FLOOR - 160) continue;
+      if (out.some(q => q.stage === s && q.kind !== 'camp' && Math.abs(q.y - Y) < 420 && Math.abs(q.x - X) < (q.w + b[1]) / 2 + q.amp + 150)) continue;
+      out.push({ x: X, y: Y, w: b[1], size: 1, deep: TALL[b[0]], stage: s, kind: bouncy ? 'spring' : 'step', art: b[0], slope: 0, amp: 0, sp: 0, ph: 0 });
+    }
+    out.push(camp(s + 1, last.x));
   }
   return out;
 }
@@ -2909,6 +2923,26 @@ const newClimber = (x = CLIMB.START, y = 0) => ({ x, y, vx: 0, vy: 0, t: 0, on: 
 const HOLD = .85, AWAY = 2.6;
 const crackAge = (c, p) => c.broke.has(p) ? c.t - c.broke.get(p) : -1;
 const isGone = (c, p) => { const a = crackAge(c, p); return a > HOLD && a < HOLD + AWAY; };
+// Solid things push back: walls stop you, and undersides bump your head. A floor has one soft cloud to jump up through.
+function climbWalls(c, level, was, dt) {
+  for (const p of level) {
+    if (p === c.on || p.kind === 'camp' || p.y - p.deep - 60 > c.y + BODY || p.y + 60 < c.y || (p.kind === 'crumble' && isGone(c, p))) continue;
+    const px = platX(p, c.t), half = p.w / 2 + 13, off = c.x - px; if (Math.abs(off) >= half) continue;
+    const top = topAt(p, c.x, c.t); if (c.y >= top || c.y + BODY - 4 <= top - p.deep) continue;
+    if (c.y >= top - 12) { if (c.vy <= 0) c.y = Math.max(top, topAt(p, was, c.t - dt)) + .02; continue; }                                        // feet just short of the edge: scramble up
+    const side = Math.sign(was - platX(p, c.t - dt)) || Math.sign(off) || 1; if (Math.abs(was - platX(p, c.t - dt)) < half - 9) continue;     // came from below or above, not from the side
+    c.x = px + side * half; if (c.vx * side < 0) c.vx = 0; c.wall = side;
+  }
+}
+function climbHead(c, level, from) {
+  for (const p of level) {
+    if (p.y - p.deep - 80 > c.y + BODY || p.y < c.y || (p.kind === 'crumble' && isGone(c, p)) || (p.kind === 'camp' && (!p.stage || Math.abs(c.x - p.hatch) < HATCH))) continue;
+    const px = platX(p, c.t), off = c.x - px, half = p.w / 2 + 9; if (Math.abs(off) >= half) continue;
+    const low = topAt(p, c.x, c.t) - p.deep; if (from + BODY > low + 12 || c.y + BODY <= low) continue;
+    if (p.kind !== 'camp' && half - Math.abs(off) < 13) { c.x = px + Math.sign(off) * (p.w / 2 + 14); continue; }                                // only clipped a corner: slip past
+    c.y = low - BODY; if (c.vy > 200) c.event = 'bump'; c.vy = Math.min(c.vy, -30);
+  }
+}
 // One small step of time. dir is -1, 0 or 1; jump is true on the moment of pressing.
 function climbStep(c, level, dir, jump, dt) {
   const K = CLIMB, spend = n => { n = Math.min(n, c.energy); c.energy -= n; c.used += n; };
@@ -2922,6 +2956,7 @@ function climbStep(c, level, dir, jump, dt) {
   if (dir) c.face = dir;
   const old = c.x;
   c.x = Math.max(K.HALF, Math.min(K.W - K.HALF, c.x + c.vx * dt));
+  climbWalls(c, level, old, dt);
   if (dir) spend(Math.abs(c.x - old) * K.RUN_COST);
   c.coyote = c.on ? .1 : c.coyote - dt;
   c.want = jump ? .13 : c.want - dt;
@@ -2934,7 +2969,7 @@ function climbStep(c, level, dir, jump, dt) {
     if (Math.abs(c.x - platX(c.on, c.t)) > c.on.w / 2 + 12) c.on = null; else { c.vy = 0; c.y = topAt(c.on, c.x, c.t); return; }
   }
   c.vy = Math.max(-1350, c.vy - K.G * dt);
-  const from = c.y; c.y += c.vy * dt;
+  const from = c.y; c.y += c.vy * dt; if (c.vy > 0) climbHead(c, level, from);
   let hit = null, at = 0;
   for (const p of level) {
     if (Math.abs(p.y - c.y) > 110 || Math.abs(c.x - platX(p, c.t)) > p.w / 2 + 12 || (p.kind === 'crumble' && isGone(c, p))) continue;
@@ -2956,7 +2991,7 @@ const WRONG_WAIT = 2500;   // ms a student must look at the explanation after a 
 const MAX_PLAYERS = 80;
 
 // ================= Fishing Bay: places, fish and prices =================
-const BUILD = 12;                                        // raise this whenever the rules between teacher and student change
+const BUILD = 13;                                        // raise this whenever the rules between teacher and student change
 const MODES = { climb: ['Cloud Climb', ' m'], chest: ['Treasure Hunt', ' gold'], fish: ['Fishing Bay', ' coins'] };
 const modeName = m => (MODES[m] || MODES.chest)[0], unitOf = m => (MODES[m] || MODES.chest)[1];
 const BAY = {
@@ -4096,14 +4131,14 @@ const Art = (() => {
 // ---- Cloud Climb: the moving picture, shared by the student's game and the teacher's live view ----
 const SKY = [['#5cc8f2', '#c9f1ff'], ['#4fc3f0', '#fff0c2'], ['#59c6dd', '#d2f5dc'], ['#4fb0ea', '#ffe6bd'], ['#78bdf5', '#f1f9ff'], ['#3d5578', '#93a9c0'], ['#ff9a62', '#ffe09a'], ['#b0508f', '#ffb3a0'], ['#1f2a62', '#7a5aa8'], ['#151a4a', '#4b3a92'], ['#080c26', '#20265c']];
 const HILL = [['#8fd6c2', '#69c0a6'], ['#a5d98a', '#7cc268'], ['#8ed29a', '#64b877'], ['#a7c3dd', '#86a9ca']];
-const SPAN = 1000;                                     // always the same width of world on screen, so the picture never zooms
+const SPAN = 833;                                      // always the same width of world on screen, so the picture never zooms
 // The chosen character, or a steady stand-in for anyone who has not chosen.
 const charOf = p => p.char >= 0 ? p.char : [...p.name].reduce((n, c) => (n * 31 + c.codePointAt(0)) >>> 0, 7) % Art.CHARS.length;
 const mix = (a, b, t) => { const p = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)), x = p(a), y = p(b); return `rgb(${x.map((n, i) => Math.round(n + (y[i] - n) * t))})`; };
 const TRAIL = ['#ff5f57', '#ffb52e', '#ffe25a', '#5fd36a', '#43b8f2', '#9a6cf0'];
 function climbLayout(code, tough) {
   const level = climbLevel(code, tough);
-  level.forEach((p, i) => { if (p.path) { const n = level.slice(i + 1).find(q => q.path); p.nextDir = n ? Math.sign(n.x - p.x) || 1 : p.dir; } if (p.kind === 'camp' && p.stage) { const b = level[i - 1], near = level.slice(0, i).reverse().find(q => q.path) || b; p.signX = Math.max(180, Math.min(CLIMB.W - 180, near.x)); } });
+  level.forEach((p, i) => { if (p.path) { const n = level.slice(i + 1).find(q => q.path); p.nextDir = n ? Math.sign(n.x - p.x) || 1 : p.dir; } if (p.kind === 'camp' && p.stage) { p.signX = p.hatch + (p.hatch > CLIMB.W / 2 ? -330 : 330); } });
   return level;
 }
 function climbPainter() {
@@ -4113,7 +4148,7 @@ function climbPainter() {
     if (!W || !H) return;
     if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
     const s = W / SPAN, high = H / s, want = Math.ceil(s * 2) / 2; if (want !== sc) sc = want;
-    const tx = Math.max(SPAN / 2, Math.min(CLIMB.W - SPAN / 2, me.x + me.face * 70)), ty = Math.max(high / 2 - 96, me.y + high * .08);
+    const tx = Math.max(SPAN / 2, Math.min(CLIMB.W - SPAN / 2, me.x + me.face * 105)), ty = Math.max(high / 2 - 96, me.y + high * .08);
     if (cam && Math.abs(cam.y - ty) > 1800) cam = null;
     if (!cam) cam = { x: tx, y: ty };
     cam.x += (tx - cam.x) * Math.min(1, dt * 5); cam.y += (ty - cam.y) * Math.min(1, dt * (me.vy < -700 ? 12 : 6));
@@ -4137,7 +4172,14 @@ function climbPainter() {
     for (const p of level) {
       const y = sy(p.y); if (y < -210 || y > high + 230) continue;
       if (p.kind === 'camp') {
-        const img = Art.ground(p.stage, sc); for (let x = Math.floor(L / 240) * 240; x < L + SPAN; x += 240) ctx.drawImage(img, x, y - 4, 240.6, 78);
+        const img = Art.ground(p.stage, sc), hole = HATCH + 16; ctx.save();
+        if (p.stage) { ctx.beginPath(); ctx.rect(L - 20, y - 30, SPAN + 40, 160); ctx.rect(p.hatch - hole, y - 30, hole * 2, 160); ctx.clip('evenodd'); }
+        for (let x = Math.floor(L / 240) * 240; x < L + SPAN; x += 240) ctx.drawImage(img, x, y - 4, 240.6, 78); ctx.restore();
+        if (p.stage && Math.abs(p.hatch - L - SPAN / 2) < SPAN) {            // the soft way up through a solid floor
+          ctx.fillStyle = Art.INK; for (const e of [-1, 1]) { ctx.beginPath(); ctx.roundRect(p.hatch + e * hole - 5, y - 5, 10, 78, 4); ctx.fill(); }
+          for (let q = 0; q < 3; q++) ctx.drawImage(Art.cloud(2), p.hatch - hole - 6 + q * 82, y - 16 + Math.sin(t * 1.6 + q * 2) * 3, 136, 80);
+          ctx.strokeStyle = '#ff8a2b'; ctx.lineWidth = 9; ctx.lineCap = ctx.lineJoin = 'round'; for (let q = 0; q < 2; q++) { const u = (t * .7 + q / 2) % 1, Y = y + 66 - u * 62; ctx.globalAlpha = Math.sin(u * 3.14); ctx.beginPath(); ctx.moveTo(p.hatch - 24, Y + 16); ctx.lineTo(p.hatch, Y - 4); ctx.lineTo(p.hatch + 24, Y + 16); ctx.stroke(); } ctx.globalAlpha = 1;
+        }
         const at = p.stage ? p.signX : 200; for (let i = 0; i < 4; i++) if (Math.abs(100 + i * 640 - at) > 210) Art.lantern(ctx, 100 + i * 640, y, t, ['#ff5b45', '#ffb52e', '#43b8f2', '#5fd36a'][(i + p.stage) % 4]);
         Art.sign(ctx, at, y, p.stage); continue;
       }
@@ -4164,7 +4206,7 @@ function climbPainter() {
     ctx.restore();
     if (o.guides) for (const up of [true, false]) {     // the three nearest classmates above and below
       const out = [...pals.values()].map(q => ({ q, y: sy(q.y) })).filter(p => up ? p.y < -8 : p.y > high + 48).sort((a, b) => Math.abs(a.q.y - me.y) - Math.abs(b.q.y - me.y)).slice(0, 3).sort((a, b) => a.q.x - b.q.x);
-      let edge = up ? 265 : 280; const right = SPAN - (up ? 280 : 240);
+      let edge = up ? 180 : 215; const right = SPAN - (up ? 210 : 245);
       out.forEach((p, i) => { const room = right - (out.length - 1 - i) * 135, x = Math.max(edge, Math.min(room, p.q.x - L)); edge = x + 135; Art.badge(ctx, x, up ? 104 : high - 62, p.q, up, Math.round(Math.abs(p.q.y - me.y) / 10), t); });
     }
   };
@@ -4195,6 +4237,7 @@ const Climb = (() => {
       if (e === 'jump' || e === 'double') { squash = 1.26; squashV = 0; spray(e === 'double' ? 12 : 6, me.x, me.y + 4, -me.vx * .2, -60, e === 'double' ? 7 : 6, e === 'double' ? TRAIL : ['#fff', '#ffe9b8'], e === 'double'); }
       if (e === 'land' && me.on.kind === 'crumble') spray(5, me.x, me.y, 0, -40, 5, ['#c9b79a', '#8b7a62']);
       if (e === 'spring') { squash = .62; jelly.set(me.hit, now / 1000); spray(14, me.x, me.y + 6, 0, 160, 7, ['#ff7fa8', '#fff', '#63cf8a'], true); }
+      if (e === 'bump') { squash = .74; squashV = 0; spray(7, me.x, me.y + BODY + 4, 0, -50, 6, ['#fff', '#ffe25a'], true); }
       if (e === 'empty') { flash('No energy! Tap Questions to get more.'); askBtn.classList.add('need'); }
       if (e === 'land') {
         squash = 1 - Math.min(.36, -down / 2600); squashV = 0; if (down < -500) spray(6, me.x, me.y + 2, 0, 20, 5.5, ['#fff', '#ffe9b8']);
@@ -4650,7 +4693,7 @@ function choose(v) {
   }
   choosing.on = v.char; choosing.cards.forEach((b, i) => b.classList.toggle('on', i === v.char));
   choosing.title.textContent = v.char < 0 ? `Hi ${v.name}! Choose your character` : `${Art.CHARS[v.char].name} is ready ${({ climb: 'to climb', fish: 'to fish' })[v.mode] || 'to hunt'}!`;
-  choosing.note.textContent = v.state === 'lobby' ? (v.char < 0 ? 'Tap the one you like. You can change until the game starts.' : v.mode === 'climb' ? 'Your teacher will start soon. Hold your iPad sideways, and tap Jump twice to go higher.' : v.mode === 'fish' ? 'Your teacher will start soon. Answer for bait. When a fish bites, stop the marker on green for better fish!' : 'Your teacher will start soon. Answer to open chests: safe, lucky or wild. Clear all six islands!') : 'The game has started. Tap one to join in.';
+  choosing.note.textContent = v.state === 'lobby' ? (v.char < 0 ? 'Tap the one you like. You can change until the game starts.' : v.mode === 'climb' ? 'Your teacher will start soon. Hold your iPad sideways, and tap Jump twice to go higher. Everything is solid: jump around it, not through it!' : v.mode === 'fish' ? 'Your teacher will start soon. Answer for bait. When a fish bites, stop the marker on green for better fish!' : 'Your teacher will start soon. Answer to open chests: safe, lucky or wild. Clear all six islands!') : 'The game has started. Tap one to join in.';
 }
 function drawHud(v) {
   hud.hidden = false;
@@ -4931,7 +4974,7 @@ function hostBox(s, classes) {
   let picked = 'climb';
   const mode = (id, name, text) => h('label', { className: 'mode' }, h('input', { type: 'radio', name: 'mode', checked: id === picked, onchange: () => { picked = id; stealRow.hidden = id !== 'chest'; gainRow.hidden = toughRow.hidden = id !== 'climb'; fishRows.hidden = id !== 'fish'; } }), h('span', {}, h('b', {}, name), h('small', {}, text)));
   const gain = h('select', { onchange: () => { try { localStorage.setItem('tt-gain', gain.value); } catch {} } }, [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000].map(n => h('option', { value: n }, n + ' energy'))); gain.value = load('tt-gain', 300); const gainRow = h('label', {}, 'Energy for each correct answer', gain);
-  const tough = h('select', { onchange: () => { try { localStorage.setItem('tt-tough', tough.value); } catch {} } }, CHALLENGE.map((c, i) => h('option', { value: i }, c))); tough.value = load('tt-tough', 1); const toughRow = h('label', {}, 'Challenge', tough);
+  const tough = h('select', { onchange: () => { try { localStorage.setItem('tt-challenge', tough.value); } catch {} } }, CHALLENGE.map((c, i) => h('option', { value: i }, c))); tough.value = load('tt-challenge', 1); const toughRow = h('label', {}, 'Challenge', tough);
   const bait = h('select', { onchange: () => { try { localStorage.setItem('tt-bait', bait.value); } catch {} } }, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => h('option', { value: n }, n + ' bait'))); bait.value = load('tt-bait', 3); const baitRow = h('label', {}, 'Bait for each correct answer', bait), speed = h('select', { onchange: () => { try { localStorage.setItem('tt-speed', speed.value); } catch {} } }, BAY.SPEEDS.map((n, i) => h('option', { value: i }, n))); speed.value = load('tt-speed', 1); const fishRows = h('div', { className: 'two', hidden: true }, h('label', {}, 'Difficulty: marker speed', speed), baitRow);
   const steal = h('input', { type: 'checkbox', checked: true }), err = h('div', { className: 'err', role: 'alert' }), stealRow = h('label', { className: 'check', hidden: true }, steal, 'Chests can take or swap other students’ gold');
   ask.onclose = null;
@@ -4940,7 +4983,7 @@ function hostBox(s, classes) {
     try { const g = await call('POST', 'games', { setId: s.id, classId: cls.value, minutes: Number(mins.value), stealing: steal.checked, mode: picked, gain: Number(gain.value), tough: Number(tough.value), bait: Number(bait.value), speed: Number(speed.value) }); ask.close(); location.hash = '#/game/' + g.code; }
     finally { open.disabled = false; open.textContent = 'Open game'; }
   }) },
-    h('div', {}, h('h1', {}, s.title), h('div', { className: 'modes' }, mode('climb', 'Cloud Climb', 'Answers give energy to run and jump through 10 levels, each harder than the last. iPads are held sideways.'), mode('chest', 'Treasure Hunt', 'Answers open safe, lucky or wild chests on six islands. iPads are held sideways.'), mode('fish', 'Fishing Bay', 'Answers give bait. Catch 30 kinds of fish, sell them for better gear and sail to six places. iPads are held sideways.'))), h('label', {}, 'Class', cls), !classes.length && h('small', { className: 'dim' }, 'Add a class under Classes to track each student across games.'), h('label', {}, 'Time', mins), h('div', { className: 'two' }, gainRow, toughRow), fishRows, stealRow, err,
+    h('div', {}, h('h1', {}, s.title), h('div', { className: 'modes' }, mode('climb', 'Cloud Climb', 'Answers give energy to run and jump through 10 levels, each harder than the last. Landing places are solid, so jump around them. iPads are held sideways.'), mode('chest', 'Treasure Hunt', 'Answers open safe, lucky or wild chests on six islands. iPads are held sideways.'), mode('fish', 'Fishing Bay', 'Answers give bait. Catch 30 kinds of fish, sell them for better gear and sail to six places. iPads are held sideways.'))), h('label', {}, 'Class', cls), !classes.length && h('small', { className: 'dim' }, 'Add a class under Classes to track each student across games.'), h('label', {}, 'Time', mins), h('div', { className: 'two' }, gainRow, toughRow), fishRows, stealRow, err,
     h('div', { className: 'row' }, open, h('button', { type: 'button', onclick: () => ask.close() }, 'Cancel'))));
   ask.showModal();
 }
