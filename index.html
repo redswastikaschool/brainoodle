@@ -62,7 +62,7 @@ html,body{overscroll-behavior:none;touch-action:pan-x pan-y;-webkit-text-size-ad
 @media(orientation:portrait){body.climbing #turn{position:fixed;inset:0;z-index:20;background:var(--deep);color:#fff;display:grid;place-items:center;text-align:center;padding:30px}#turn b{display:block;font-size:clamp(28px,6vw,46px);line-height:1.15;margin:30px 0 14px}#turn span{display:block;font-size:19px;line-height:1.45;max-width:26em;margin:auto}#turn i{display:block;width:104px;height:144px;margin:auto;border:9px solid #fff;border-radius:18px;background:var(--sea);animation:turn 2.4s infinite}}
 @keyframes turn{0%,20%{transform:none}60%,100%{transform:rotate(-90deg)}}
 body.climbing{position:fixed;inset:0;overflow:hidden;touch-action:none}body.climbing main{max-width:none;padding:0;min-height:0}body.climbing #hud{display:none}
-.climb{position:relative;flex:1;width:100%;overflow:hidden;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.climb canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.climb{position:relative;flex:1;width:100%;overflow:hidden;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.climb>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .c-top{position:absolute;top:14px;left:16px;right:16px;display:grid;grid-template-columns:1fr auto 1fr;align-items:start;font-weight:800;font-size:24px;font-variant-numeric:tabular-nums;pointer-events:none;z-index:3}.c-top>div{background:#fff;color:var(--ink);border:3.5px solid #14202e;border-radius:15px;padding:6px 16px;justify-self:start}.c-top small{font-size:16px;font-weight:700}.c-top .c-time{grid-column:2;background:#14202e;color:#fff}.c-top .c-energy{grid-column:3;justify-self:end;background:var(--gold)}.c-top .c-energy.low{background:#ff9d8c}
 .climb .go,.c-ask{border:3.5px solid #14202e;box-shadow:0 5px 0 #14202e}.climb .go:active,.c-ask:active{transform:translateY(4px);box-shadow:0 1px 0 #14202e}
 .c-ask{position:absolute;top:76px;right:16px;background:#ff6b4a;color:#14202e;font-weight:800;font-size:23px;padding:12px 22px;border-radius:17px}.c-ask.need{animation:need .7s infinite alternate}@keyframes need{to{scale:1.1}}
@@ -73,6 +73,18 @@ body.climbing{position:fixed;inset:0;overflow:hidden;touch-action:none}body.clim
 .c-card{margin:auto;width:100%;max-width:980px;display:flex;flex-direction:column;align-items:center;gap:14px}.climb .question,.climb .answers button,.climb .fix{border:4px solid #14202e}.climb .question{padding:clamp(14px,3vh,34px)}.climb .answers button{background:#fff;min-height:84px;box-shadow:0 6px 0 #14202e}.climb .answers button:active,.climb .answers .sent{background:var(--gold);box-shadow:none}.climb .answers button:nth-child(1) b{background:#d9443a}.climb .answers button:nth-child(2) b{background:#1c74ad}.climb .answers button:nth-child(3) b{background:#2f8a3e}.climb .answers button:nth-child(4) b{background:#6a41c2}
 @media(max-height:560px){.climb .answers{grid-template-columns:1fr 1fr}.climb .answers button{min-height:52px;font-size:17px;padding:7px 12px}.climb .answers b{width:32px;height:32px;font-size:16px}.climb .question{font-size:20px;padding:10px}.c-bar{margin-top:40px;font-size:15px;gap:14px}.c-bar .go{font-size:17px;padding:6px 18px}.c-top{font-size:17px;top:8px}.c-ask{top:56px;font-size:17px;padding:7px 14px}.c-pad span{width:78px;height:78px}.c-jump{width:98px;height:98px;font-size:21px}.c-pad,.c-jump{bottom:14px}.climb .fix{padding:12px;gap:6px}.climb .fix p,.climb .fix .no{font-size:16px}.climb .fix .ans{font-size:19px}.climb h2{font-size:22px}.c-card{gap:8px}}
 @media(prefers-reduced-motion:reduce){.c-msg.on{opacity:1}#turn i{transform:rotate(-90deg)}}
+.scenery{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+.logo{font-size:clamp(50px,9.500vw,104px);font-weight:900;color:#ffe25a;-webkit-text-stroke:12px #14202e;paint-order:stroke fill;letter-spacing:-.03em;line-height:1}.logo.small{font-size:clamp(30px,5vw,52px);-webkit-text-stroke-width:9px;color:#fff}.tagline{font-weight:800;font-size:clamp(18px,2.400vw,25px);color:#14202e;margin-top:-8px}
+main:has(.scenery){justify-content:flex-start;padding-top:max(20px,8vh)}main:has(.scenery) .panel{border:4px solid #14202e;box-shadow:0 8px 0 #14202e;border-radius:26px}main:has(.scenery) .go{border:4px solid #14202e;box-shadow:0 5px 0 #14202e;background:#ff6b4a;color:#14202e}main:has(.scenery) .go:active{box-shadow:0 1px 0 #14202e}main:has(.scenery) .names button{border:3.500px solid #14202e;box-shadow:0 4px 0 #14202e}main:has(.scenery) .names~.err{color:#8f1d12!important;background:#fff;border-radius:12px;padding:2px 12px}main:has(.scenery) .names~.err:empty{display:none}.teacher{background:rgba(255,255,255,.85);color:#14202e;border-radius:99px;padding:9px 20px;text-decoration:none;font-weight:800}
+@media(max-height:560px){main:has(.scenery){padding-top:8px;gap:8px}main:has(.scenery) .tagline{display:none}main:has(.scenery) .panel{padding:12px 20px;gap:6px}main:has(.scenery) .logo{font-size:44px}main:has(.scenery) input{padding:6px}main:has(.scenery) .go{padding:9px 24px}}
+.hunt .c-top>div{grid-row:1}.hunt .c-energy{grid-column:1;justify-self:start}.h-map{display:grid;gap:3px;font-size:17px;grid-column:3;justify-self:end!important;text-align:right}.h-dots{display:flex;gap:6px;justify-content:flex-end}.h-dots i{width:24px;height:12px;border-radius:7px;border:2.500px solid #14202e;background:#e3ecf2}.h-dots .on{background:#ffc83d}
+.h-side{position:absolute;top:92px;right:16px;display:grid;gap:8px;justify-items:end;z-index:3;pointer-events:none}.h-relics{display:flex;gap:3px;background:rgba(255,255,255,.88);border:3px solid #14202e;border-radius:14px;padding:4px 7px}.h-relics canvas{width:31px;height:31px;filter:grayscale(1);opacity:.28}.h-relics .on{filter:none;opacity:1}.h-streak{background:#ff6b4a;color:#14202e;border:3px solid #14202e;border-radius:13px;padding:4px 13px;font-weight:800;font-size:17px}
+.h-board{position:absolute;top:80px;left:16px;width:216px;background:rgba(255,255,255,.92);border:3.500px solid #14202e;border-radius:17px;padding:8px 10px;color:#14202e;font-size:16px;z-index:1}.h-board small{display:block;font-weight:800;font-size:14.500px;padding:0 6px 4px}.h-board div{display:flex;gap:8px;padding:3px 7px;border-radius:9px;font-weight:700;font-variant-numeric:tabular-nums}.h-board span{flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.h-board .me{background:#ffe07a}
+.h-panel{background:rgba(14,40,66,.42);padding-top:84px}.h-panel .c-card{margin:auto}
+.h-chests h2,.h-target h2{-webkit-text-stroke:8px #14202e;paint-order:stroke fill;font-weight:900}.h-chests h2{position:absolute;top:17%;left:245px;right:265px;text-align:center;font-size:clamp(30px,4.600vw,56px);color:#ffe25a}.h-chests button{position:absolute;bottom:0;transform:translateX(-50%);width:19%;height:52%;background:none;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;border-radius:20px}.h-chests button span{display:block;background:#fff;border:3.500px solid #14202e;border-radius:15px;padding:6px 14px;box-shadow:0 4px 0 #14202e;margin-top:auto;margin-bottom:max(29vh,190px);line-height:1.2}.h-chests button b{display:block;font-size:23px;font-weight:900}.h-chests small{font-size:15px;font-weight:700}.h-chests .safe b{color:#7a4419}.h-chests .lucky b{color:#1c5ca8}.h-chests .wild b{color:#6a2bc2}.h-chests button:active span{background:#ffe07a;transform:translateY(3px);box-shadow:none}
+.h-result{position:absolute;top:15%;left:240px;right:240px;display:flex;flex-direction:column;align-items:center;gap:9px;text-align:center;z-index:2;animation:pop .35s cubic-bezier(.2,1.6,.4,1)}.h-result>b{font-size:clamp(58px,9vw,112px);line-height:.95;font-weight:900;color:#ffe25a;-webkit-text-stroke:12px #14202e;paint-order:stroke fill}.h-result>b.minus{color:#ff9d8c}.h-result>span{font-size:clamp(21px,2.800vw,32px);font-weight:900;color:#fff;-webkit-text-stroke:7px #14202e;paint-order:stroke fill}.h-result em{font-style:normal;font-weight:800;background:#ff6b4a;border:3px solid #14202e;border-radius:12px;padding:3px 13px;color:#14202e}.h-relic{display:flex;gap:12px;align-items:center;background:#fff;border:4px solid #14202e;border-radius:20px;padding:6px 20px 6px 10px;color:#14202e;text-align:left}.h-relic canvas{width:74px;height:74px}.h-relic b{display:block;font-size:21px}.h-relic span{font-weight:700}.h-result .go{margin-top:4px}
+.h-target{position:absolute;inset:0;z-index:4;background:rgba(14,40,66,.78);overflow:auto;touch-action:pan-y;padding:84px 24px 20px;display:flex;flex-direction:column;gap:16px;align-items:center}.h-target .names{max-width:980px}.h-target .names button{border:3.500px solid #14202e;box-shadow:0 4px 0 #14202e}
+@media(max-height:560px){.h-side{top:52px}.h-relics canvas{width:21px;height:21px}.h-board{top:52px;width:158px;font-size:13px;padding:4px 6px}.h-board small{font-size:12.500px}.h-map{font-size:13px}.h-dots i{width:16px;height:8px}.h-streak{font-size:13px;padding:2px 9px}.h-panel{padding-top:50px}.h-chests button span{margin-bottom:132px;padding:3px 9px}.h-chests button b{font-size:17px}.h-chests small{font-size:12.500px}.h-result{left:170px;right:170px;gap:3px;top:11%}.h-result .go{padding:7px 20px;font-size:17px}.h-relic canvas{width:42px;height:42px}.h-relic b{font-size:16px}.h-chests h2{top:15%;left:175px;right:200px;font-size:26px}.h-side{top:62px}.h-chests button{width:23%}}
 </style>
 <style data-view="teacher">
 .gain{display:flex;align-items:center;gap:12px;margin-bottom:14px}.gain select{width:auto}
@@ -140,6 +152,7 @@ body.present nav,body.present header,body.present .private,body.present .tabs{di
 @media(max-width:1000px){.week{display:none}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.wide .card{columns:1}main{padding:12px 14px 24px}.grid3,.grid2{grid-template-columns:1fr}.tiles,.stats{grid-template-columns:1fr 1fr}.topbtn span,.brand strong{display:none}header{padding:8px 14px}.tabs a{padding:6px 10px}.seg button{padding:8px 10px;font-size:14px}.toolbar .soft span{display:none}}
 @media print{nav,header,.toolbar,.seg,.filter,button{display:none!important}body{background:#fff;padding:0}.card,.tile{box-shadow:none;break-inside:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.scenery{position:fixed;inset:0;width:100%;height:100%;z-index:-1}.login{border:4px solid #14202e;box-shadow:0 9px 0 #14202e;max-width:400px;margin:9vh auto;text-align:center;gap:10px;padding:22px 28px 26px}.login h1{font-size:33px;font-weight:900;margin:0}.login .sub{margin:0 auto}.login label{text-align:left}.login input{font-size:27px;text-align:center;letter-spacing:.25em;border:3px solid #14202e;border-radius:14px;padding:11px}.login .row{display:grid;gap:9px}.login .main{font-size:20px;padding:13px}.login .btn{border-color:transparent;text-decoration:underline}.crew{display:flex;justify-content:center;margin-top:-70px}.crew .face{border:4px solid #14202e;margin:0 -7px;width:84px;height:84px}.crew .face:nth-child(2){transform:translateY(-12px);z-index:1}.plain{border-color:transparent;color:#5b21b6}
 </style>
 <style data-view="screen">
 :root{font-family:ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",system-ui,sans-serif;--ink:#0d2f3a;--gold:#ffc83d}
@@ -2979,7 +2992,8 @@ class Game {
     if (this.players.size >= MAX_PLAYERS) return { error: 'This game is full.' };
     const p = {
       id: rid(6), token: rid(18), name, gold: 0, streak: 0, bestStreak: 0,
-      char: -1, earned: 0, used: 0, px: CLIMB.START - 10 + this.players.size % 8 * 40, py: 0, top: 0, bonus: 0, posAt: Date.now(),   // Cloud Climb; gold holds the height in metres
+      char: -1, isle: 0, digs: 0, shield: 0, relics: 0,   // Treasure Hunt
+      earned: 0, used: 0, px: CLIMB.START - 10 + this.players.size % 8 * 40, py: 0, top: 0, bonus: 0, posAt: Date.now(),   // Cloud Climb; gold holds the height in metres
       phase: 'wait', key: 0, queue: [], last: -1, answers: [], lastAt: Date.now(), send: null, note: ''
     };
     this.players.set(p.id, p);
@@ -3046,7 +3060,7 @@ class Game {
   }
 
   act(p, m) {
-    if (m.t === 'char' && this.mode === 'climb') { if (this.state !== 'ended' && Number.isInteger(m.c) && m.c >= 0 && m.c < Art.CHARS.length) { p.char = m.c; this.touch(); this.sendTo(p); } return; }
+    if (m.t === 'char') { if (this.state !== 'ended' && Number.isInteger(m.c) && m.c >= 0 && m.c < Art.CHARS.length) { p.char = m.c; this.touch(); this.sendTo(p); } return; }
     if (this.state !== 'playing') return;
     if (m.t === 'pos') return this.climbed(p, m);
     // Every screen has a key. A late or repeated tap from an older screen is ignored.
@@ -3074,7 +3088,7 @@ class Game {
         if (p.top >= CLIMB_TOP) { p.bonus += 10; this.height(p); }     // at the summit, answers keep adding height
         return this.nextQuestion(p);
       }
-      p.chests = [this.roll(), this.roll(), this.roll()];
+      p.chests = shuffle(['safe', 'lucky', 'wild']);
       this.setPhase(p, 'chest');
     } else {
       p.streak = 0;
@@ -3098,15 +3112,25 @@ class Game {
     this.touch();
   }
 
-  roll() {
-    const n = rand(100);
-    if (n < 52) return { kind: 'gold', amount: 10 + 5 * rand(11) };
-    if (n < 62) return { kind: 'gold', amount: 100 };
-    if (n < 71) return { kind: 'double' };
-    if (n < 78) return { kind: 'leak' };
-    if (n < 83) return { kind: 'empty' };
-    if (!this.stealing) return { kind: 'gold', amount: 40 };
-    return n < 95 ? { kind: 'steal' } : { kind: 'swap' };
+  // What is inside. Safe always pays; lucky pays more but can leak; wild can win big, rob someone or bite back.
+  roll(p, type) {
+    const boost = p.streak >= 5 ? 2 : p.streak >= 3 ? 1.5 : 1, m = HUNT.MULT[p.isle] * boost, n = rand(100), gold = (a, b) => ({ kind: 'gold', delta: Math.round((a + rand(b - a + 1)) * m / 5) * 5, boost });
+    if (type === 'safe') return gold(20, 50);
+    if (type === 'lucky') return n < 72 ? gold(45, 105) : n < 88 ? (p.shield ? gold(70, 110) : { kind: 'shield', delta: 0 }) : p.gold < 20 ? { kind: 'empty', delta: 0 } : { kind: 'leak', delta: -Math.floor(p.gold / 10) };
+    const jack = this.stealing ? 34 : 46, twice = jack + (this.stealing ? 16 : 26);
+    if (n < jack) return gold(140, 260);
+    if (n < twice) return p.gold < 40 ? gold(60, 120) : { kind: 'double', delta: Math.min(p.gold, Math.round(200 * HUNT.MULT[p.isle])) };
+    if (this.stealing && n < 74) return this.rivals(p).length ? { kind: n < 66 ? 'steal' : 'swap' } : gold(60, 120);
+    return p.gold < 20 ? { kind: 'empty', delta: 0 } : { kind: 'trap', delta: -Math.floor(p.gold / 4) };
+  }
+  // Every fourth chest clears an island: its treasure, a prize, and richer chests on the next one.
+  dug(p, res) {
+    res.at = p.isle; res.type = p.chests[p.opened]; p.gold = Math.max(0, p.gold + (res.moved ? 0 : res.delta)); p.digs++;
+    if (p.digs >= HUNT.DIGS) {
+      if (p.relics === p.isle) { p.relics++; res.relic = p.isle; res.prize = Math.round(100 * HUNT.MULT[p.isle]); p.gold += res.prize; this.say(p.isle === 5 ? `${p.name} found all six treasures!` : `${p.name} cleared ${Art.ISLES[p.isle]}`); }
+      p.digs = 0; if (p.isle < 5) { p.isle++; res.sail = p.isle; }
+    }
+    p.result = res; this.setPhase(p, 'result');
   }
 
   rivals(p) {
@@ -3116,39 +3140,19 @@ class Game {
 
   openChest(p, i) {
     if (![0, 1, 2].includes(i)) return;
-    let c = p.chests[i];
-    if ((c.kind === 'steal' || c.kind === 'swap') && !this.rivals(p).length) c = { kind: 'gold', amount: 40 };
-    if (c.kind === 'double' && p.gold < 10) c = { kind: 'gold', amount: 20 };
-    if (c.kind === 'leak' && p.gold < 10) c = { kind: 'empty' };
-    p.opened = i;
-    if (c.kind === 'steal' || c.kind === 'swap') { p.power = c.kind; return this.setPhase(p, 'target'); }
-    let delta = 0;
-    if (c.kind === 'gold') delta = c.amount;
-    if (c.kind === 'double') delta = Math.min(p.gold, 250);
-    if (c.kind === 'leak') delta = -Math.floor(p.gold / 4);
-    p.gold += delta;
-    p.result = { kind: c.kind, delta };
-    if (delta >= 100) this.say(`${p.name} found ${delta} gold`);
-    this.setPhase(p, 'result');
+    p.opened = i; const res = this.roll(p, p.chests[i]);
+    if (res.kind === 'steal' || res.kind === 'swap') { p.power = res.kind; return this.setPhase(p, 'target'); }
+    if (res.kind === 'shield') p.shield = 1;
+    if (res.delta >= 200) this.say(`${p.name} found ${res.delta} gold`);
+    this.dug(p, res);
   }
-
   useTarget(p, id) {
-    const t = this.players.get(id);
-    if (!t || t === p) return;
+    const t = this.players.get(id); if (!t || t === p) return;
+    if (t.shield) { t.shield = 0; t.note = `Your shield stopped ${p.name}!`; this.say(`${t.name}’s shield stopped ${p.name}`); this.dug(p, { kind: 'blocked', delta: Math.round(30 * HUNT.MULT[p.isle]), who: t.name }); return this.sendTo(t); }
     const before = p.gold;
-    if (p.power === 'steal') {
-      const n = Math.ceil(t.gold * 0.2);
-      t.gold -= n; p.gold += n;
-      t.note = `${p.name} took ${n} of your gold!`;
-      this.say(`${p.name} took ${n} gold from ${t.name}`);
-    } else {
-      [p.gold, t.gold] = [t.gold, p.gold];
-      t.note = `${p.name} swapped gold with you!`;
-      this.say(`${p.name} swapped gold with ${t.name}`);
-    }
-    p.result = { kind: p.power, delta: p.gold - before, who: t.name };
-    this.setPhase(p, 'result');
-    this.sendTo(t);
+    if (p.power === 'steal') { const n = Math.ceil(t.gold * .2); t.gold -= n; p.gold += n; t.note = `${p.name} took ${n} of your gold!`; this.say(`${p.name} took ${n} gold from ${t.name}`); }
+    else { [p.gold, t.gold] = [t.gold, p.gold]; t.note = `${p.name} swapped gold with you!`; this.say(`${p.name} swapped gold with ${t.name}`); }
+    this.dug(p, { kind: p.power, delta: p.gold - before, moved: true, who: t.name }); this.sendTo(t);
   }
 
   say(text) { this.feed.unshift({ text, at: Date.now() }); this.feed.length = Math.min(this.feed.length, 8); }
@@ -3156,6 +3160,10 @@ class Game {
   // ---- views ----
   ranked() { return [...this.players.values()].sort((a, b) => b.gold - a.gold || a.name.localeCompare(b.name)); }
 
+  standing(p) {                                          // the top three, and yourself if you are further down
+    const all = this.ranked(), me = all.indexOf(p), row = (x, i) => ({ rank: i + 1, name: x.name, gold: x.gold, me: x === p }), board = all.slice(0, 3).map(row); if (me > 2) board.push(row(p, me));
+    return { board, rank: me + 1, players: all.length };
+  }
   viewFor(p) {
     const v = {
       t: 'state', state: this.state, title: this.title, name: p.name, gold: p.gold, streak: p.streak,
@@ -3175,6 +3183,7 @@ class Game {
       return v;
     }
     if (this.state === 'lobby') return v;
+    if (this.mode === 'chest') Object.assign(v, { isle: p.isle, digs: p.digs, shield: p.shield, relics: p.relics, ...this.standing(p) }, p.phase === 'question' || p.phase === 'wrong' ? {} : { chests: p.chests, opened: p.opened });
     if (this.mode === 'climb') Object.assign(v, { code: this.code, earned: p.earned, used: p.used, px: p.px, py: p.py, top: p.top });
     const q = this.questions[p.qi];
     if (p.phase === 'question') { v.q = q.q; v.topic = q.topic; v.options = p.order.map(i => q.options[i]); }
@@ -3183,7 +3192,7 @@ class Game {
       v.wait = Math.max(0, p.waitUntil - Date.now());
     }
     if (p.phase === 'target') { v.power = p.power; v.targets = this.rivals(p); }
-    if (p.phase === 'result') { v.result = p.result; v.opened = p.opened; }
+    if (p.phase === 'result') v.result = p.result;
     return v;
   }
 
@@ -3199,6 +3208,7 @@ class Game {
           answered: p.answers.length, correct: p.answers.filter(a => a.ok).length,
           mastered: [...latest.values()].filter(Boolean).length,
           ...(this.mode === 'climb' && { px: p.px, py: p.py, top: p.top, earned: p.earned, used: p.used, ask: p.ask, phase: p.phase, q: this.state === 'playing' && this.questions[p.qi] ? this.questions[p.qi].q : '' }),
+          ...(this.mode === 'chest' && { isle: p.isle, relics: p.relics }),
           recent: p.answers.slice(-8).map(a => a.ok ? 1 : 0), idle: Math.round((now - p.lastAt) / 1000)
         };
       }),
@@ -3448,6 +3458,11 @@ const Host = (() => {
     if (at.length < 2) return;
     all.forEach((p, i) => { if (!p.send) return; if (p.whoKey !== key) { p.whoKey = key; p.send({ t: 'who', list: who }); } p.send({ t: 'pals', list: at.filter(x => x[0] !== i) }); });
   }, 800);
+  const lastRank = new Map();
+  setInterval(() => {                       // keep every treasure hunter's leaderboard fresh
+    if (!game || game.mode !== 'chest' || game.state !== 'playing') return;
+    for (const p of game.players.values()) { if (!p.send) continue; const st = game.standing(p), key = JSON.stringify(st) + p.key; if (lastRank.get(p.id) !== key) { lastRank.set(p.id, key); p.send({ t: 'ranks', ...st }); } }
+  }, 2500);
   addEventListener('pagehide', snapshot);
 
   // Holds this game's place in Firebase, and takes it back if the connection drops.
@@ -3778,7 +3793,92 @@ const Art = (() => {
   }
   function lantern(ctx, x, y, t, c) { g = ctx; g.save(); g.translate(x, y); box(-6, -170, 12, 170, 4, '#8c5a34'); box(-6, -172, 62, 11, 4, '#8c5a34'); g.translate(46, -161); g.rotate(Math.sin(t * 1.6 + x) * .07); seg([[0, 0], [0, 14]], 3); oval(0, 38, 23, 24, c); for (const k of [-9, 9]) { g.beginPath(); g.ellipse(0, 38, Math.abs(k), 24, 0, 0, 7); line(2, 'rgba(20,32,46,.45)'); g.stroke(); } box(-10, 11, 20, 7, 2, '#ffc83d', 3); box(-10, 58, 20, 7, 2, '#ffc83d', 3); seg([[0, 66], [0, 80]], 3, '#ffc83d'); g.restore(); }
   function star(ctx, x, y, r, c, a) { g = ctx; g.save(); g.translate(x, y); g.rotate(a); g.beginPath(); for (let i = 0; i < 10; i++) { const k = i % 2 ? r * .5 : r; g.lineTo(Math.cos(i * .628) * k, Math.sin(i * .628) * k); } g.closePath(); fill(c, 2.4); g.restore(); }
-  return { get, cracks, ground, hero, badge, CHARS, cloud, arrow, sign, lantern, star, PAD, INK, names: Object.keys(DRAW) };
+  // ---- Treasure Hunt: six islands, three kinds of chest, and the relics ----
+  const grad = (y0, y1, ...c) => { const q = g.createLinearGradient(0, y0, 0, y1); c.forEach((x, i) => q.addColorStop(i / (c.length - 1), x)); return q; };
+  const flat = (c, x, y, w, hh) => { g.fillStyle = c; g.fillRect(x, y, w, hh); };
+  const at = (x, y, k, f) => { g.save(); g.translate(x, y); g.scale(k, Math.abs(k)); f(); g.restore(); };
+  const wave = (y, amp, len, t, c, H, W) => { g.fillStyle = c; g.beginPath(); g.moveTo(0, H); for (let x = 0; x <= W; x += 20) g.lineTo(x, y + Math.sin(x / len + t) * amp); g.lineTo(W, H); g.fill(); };
+  const palm = t => { const s = Math.sin(t) * 4; curve(`M-9 0Q2 -90 ${22 + s} -176L${36 + s} -172Q18 -84 12 0Z`, '#b9793f'); for (let i = 1; i < 6; i++) seg([[-6 + i * 5, -i * 28], [9 + i * 4.500, -i * 28 - 4]], 3, '#7d4d25'); at(29 + s, -176, 1, () => { for (const a of [-2.700, -2.150, -.95, -.4, .1, -3.200]) { g.save(); g.rotate(a); curve('M0 0Q46 -30 104 6Q54 10 0 8Z', a < -1.500 ? '#3fae5a' : '#54c46c', 4); g.restore(); } oval(-8, 8, 10, 10, '#8a5228', 3.500); oval(10, 11, 10, 10, '#a0632f', 3.500); }); };
+  const pillar = (hh, broken) => { box(-34, -hh, 68, hh, 3, '#a9ad92'); for (let y = 26; y < hh; y += 38) seg([[-32, -y], [32, -y]], 3, '#74795f'); shade(12, -hh + 4, 20, hh - 6, 2); if (!broken) box(-46, -hh - 20, 92, 24, 4, '#c2c6aa'); else poly([[-34, -hh], [-20, -hh - 18], [-4, -hh - 4], [14, -hh - 24], [34, -hh]], '#a9ad92'); curve(`M-34 ${-hh + 6}q12 26 2 56t8 52`, null, 9); g.beginPath(); g.strokeStyle = '#4faa52'; g.lineWidth = 4.500; g.stroke(new Path2D(`M-34 ${-hh + 6}q12 26 2 56t8 52`)); };
+  const shard = (hh, w, c, c2) => { poly([[-w, 0], [-w * .8, -hh * .7], [0, -hh], [w * .8, -hh * .62], [w, 0]], c); poly([[0, 0], [0, -hh], [w * .8, -hh * .62], [w, 0]], c2, 0); seg([[0, -hh], [0, 0]], 3); poly([[-w * .5, -hh * .16], [-w * .45, -hh * .62], [-w * .18, -hh * .74], [-w * .2, -hh * .16]], 'rgba(255,255,255,.4)', 0); };
+  const weed = (t, c, hh) => { g.beginPath(); g.moveTo(0, 0); for (let i = 1; i < 8; i++) g.lineTo(Math.sin(t * 1.500 + i * .8) * 10, -hh * i / 7); line(17); g.stroke(); line(9, c); g.stroke(); };
+  const fish = (c, t) => { poly([[-22, 0], [-42, -14], [-42, 14]], c, 3.500); oval(0, 0, 26, 16, c, 3.500); oval(11, -4, 5, 5, '#fff', 2); oval(12, -4, 2.200, 2.200, INK, 0); curve('M-4 -4q-9 6 0 11', null, 2.500); };
+  const heap = (w, hh) => { curve(`M${-w} 0Q${-w * .5} ${-hh * .9} 0 ${-hh}Q${w * .55} ${-hh * .85} ${w} 0Z`, '#ffc531'); for (let i = 0; i < w / 5; i++) { const q = i * 2.399, k = Math.sqrt((i + .5) / (w / 5)), x = Math.cos(q) * k * w * .72, y = -hh * .36 + Math.sin(q) * k * hh * .32; oval(x, y, 9, 6, i % 3 ? '#ffe07a' : '#f0a51e', 2); } };
+  const torch = t => { box(-6, -62, 12, 62, 4, '#7a4a2b'); const f = Math.sin(t * 11) * 4; curve(`M-15 -62Q-22 -86 ${f} -112Q22 -86 15 -62Z`, '#ff8a2b', 4); curve(`M-7 -64Q-10 -80 ${f * .6} -92Q10 -80 7 -64Z`, '#ffe25a', 0); };
+  const ISLES = ['Sandy Cove', 'Jungle Ruins', 'Crystal Cave', 'Sunken Ship', 'Volcano Isle', 'Dragon Vault'];
+  function isle(ctx, W, H, n, t) {                      // the whole scene; the ground line is 128 above the bottom
+    cloud(2); g = ctx; const G = H - 128;
+    if (n === 0) {
+      flat(grad(0, H, '#4cc3f5', '#c8f3ff', '#fff0c4'), 0, 0, W, H); oval(W * .8, H * .2, 50, 50, '#fff3b0', 0); g.globalAlpha = .25; oval(W * .8, H * .2, 82, 82, '#fff3b0', 0); g.globalAlpha = 1;
+      for (let i = 0; i < 4; i++) g.drawImage(cloud(2), (i * 390 + t * 7) % (W + 300) - 280, 24 + i % 3 * 54, 230, 106);
+      curve(`M${W * .06} ${G - 78}q90 -92 190 0z`, '#7cc6a4', 0); curve(`M${W * .5} ${G - 78}q60 -56 140 0z`, '#93d3b5', 0); wave(G - 84, 4, 60, t, '#28a9d6', H, W); wave(G - 56, 5, 74, -t * 1.300, '#45c4e4', H, W); wave(G - 30, 4, 52, t * 1.500, '#8be4ee', H, W);
+      flat('#f6d792', 0, G - 12, W, 200); seg([[0, G - 12], [W, G - 12]], 5); g.globalAlpha = .5; for (let i = 0; i < 26; i++) oval((i * 197) % W, G + 14 + i * 37 % 100, 10, 3, '#dcb262', 0); g.globalAlpha = 1;
+      at(74, G + 8, 1.250, () => palm(t)); at(W - 70, G + 4, -1.100, () => palm(t + 1)); at(W - 190, G + 60, 1, () => { curve('M-26 0Q-28 -34 0 -38Q28 -34 26 0Z', '#ff9bb0'); for (const x of [-12, 0, 12]) seg([[x * .4, -34], [x * 1.500, -2]], 3); });
+    } else if (n === 1) {
+      flat(grad(0, H, '#8fdc9f', '#dff7b6'), 0, 0, W, H); for (let k = 0; k < 3; k++) { g.fillStyle = ['#79c98a', '#55b071', '#38915a'][k]; g.beginPath(); g.moveTo(0, H); for (let x = 0; x <= W + 60; x += 60) g.quadraticCurveTo(x - 30, G - 250 + k * 72 + (x * 7 + k * 91) % 60, x, G - 190 + k * 72); g.lineTo(W, H); g.fill(); }
+      poly([[W / 2 - 230, G], [W / 2 - 180, G - 90], [W / 2 - 140, G - 90], [W / 2 - 100, G - 170], [W / 2 + 100, G - 170], [W / 2 + 140, G - 90], [W / 2 + 180, G - 90], [W / 2 + 230, G]], '#bcc0a2'); box(W / 2 - 34, G - 120, 68, 120, 30, '#2f3b35'); for (const y of [G - 90, G - 45, G - 130]) seg([[W / 2 - 200 + (G - y) * .4, y], [W / 2 - 48, y]], 3, '#868b70'), seg([[W / 2 + 48, y], [W / 2 + 200 - (G - y) * .4, y]], 3, '#868b70');
+      at(130, G + 6, 1.150, () => pillar(210)); at(W - 130, G + 6, 1.150, () => pillar(150, true));
+      flat('#7a5433', 0, G - 6, W, 200); g.beginPath(); g.moveTo(0, G - 10); for (let x = 0; x <= W; x += 24) g.quadraticCurveTo(x + 12, G + 22, x + 24, G - 8); g.lineTo(W, G - 22); g.lineTo(0, G - 22); g.closePath(); fill('#57b85c', 0); seg([[0, G - 20], [W, G - 20]], 5);
+      for (let i = 0; i < 6; i++) at(40 + i * (W - 80) / 5, H + 16, 1, () => { for (const a of [-1, -.5, 0, .5, 1]) { g.save(); g.rotate(a * .75 + Math.sin(t + i) * .03); curve('M0 0Q-18 -40 0 -82Q18 -40 0 0Z', '#3da356', 4); g.restore(); } });
+    } else if (n === 2) {
+      flat(grad(0, H, '#241a52', '#4b2f8c', '#7a48b8'), 0, 0, W, H); g.fillStyle = '#1a123f'; for (let i = 0; i < 15; i++) { const x = i * 92, d = 60 + i * 53 % 120; g.beginPath(); g.moveTo(x - 50, 0); g.lineTo(x, d); g.lineTo(x + 50, 0); g.fill(); }
+      for (let i = 0; i < 9; i++) { g.globalAlpha = .45; at(60 + i * 145, G - 10, .8, () => shard(120 + i * 67 % 90, 26, '#6d57cf', '#5842b3')); } g.globalAlpha = 1;
+      for (let i = 0; i < 28; i++) { g.globalAlpha = .4 + .5 * Math.sin(t * 2 + i); star(ctx, (i * 271) % W, 60 + (i * 149) % (G - 90), 5, '#d8f7ff', i); } g.globalAlpha = 1;
+      flat('#3a2873', 0, G - 8, W, 200); seg([[0, G - 8], [W, G - 8]], 5); for (let i = 0; i < 18; i++) oval((i * 173) % W, G + 20 + i * 41 % 90, 20, 6, '#4b358d', 0);
+      [[80, 210, 40, 0], [146, 130, 28, 1], [W - 84, 230, 42, 2], [W - 160, 140, 28, 0], [30, 120, 26, 2]].forEach(([x, hh, w, c]) => at(x, G + 14, 1, () => shard(hh, w, ['#4fd6ee', '#ff7fc8', '#8f7bff'][c], ['#2ba6cc', '#d94f9f', '#6a55e0'][c])));
+    } else if (n === 3) {
+      flat(grad(0, H, '#28b9d2', '#12759f', '#0c4a78'), 0, 0, W, H); g.fillStyle = 'rgba(255,255,255,.1)'; for (let i = 0; i < 5; i++) { const x = 120 + i * 240 + Math.sin(t * .4 + i) * 30; g.beginPath(); g.moveTo(x, 0); g.lineTo(x + 70, 0); g.lineTo(x + 190, H); g.lineTo(x - 30, H); g.fill(); }
+      at(W * .5, G + 6, 1.150, () => { g.rotate(-.1); curve('M-250 -120Q-220 -10 -140 0H150Q230 -30 262 -150L200 -128H-190Z', '#8a5a37'); for (const y of [-34, -66, -98]) seg([[-214 + y * -.2, y], [222, y]], 3, '#5d3a20'); for (const x of [-120, -50, 20, 90]) { oval(x, -62, 17, 17, '#16344e'); } seg([[-60, -126], [-50, -300]], 19); seg([[-60, -126], [-50, -300]], 10, '#8a5a37'); poly([[-46, -290], [60, -250], [30, -206], [44, -170], [-52, -176]], '#e9e2cf'); });
+      for (let i = 0; i < 5; i++) { const d = i % 2 ? 1 : -1, x = ((i * 330 + t * (30 + i * 9)) % (W + 160)) - 80; at(d > 0 ? x : W - x, 80 + i * 71 % (G - 210) + Math.sin(t * 2 + i) * 8, d * .95, () => fish(['#ffb52e', '#ff7f66', '#ffe25a', '#8ee07d', '#ff8fc0'][i], t)); }
+      for (let i = 0; i < 22; i++) { g.globalAlpha = .6; oval((i * 233) % W + Math.sin(t + i) * 8, H - ((t * (26 + i % 5 * 9) + i * 97) % (H + 40)), 3 + i % 4 * 2, 3 + i % 4 * 2, null, 0); g.strokeStyle = '#dffaff'; g.lineWidth = 2; g.stroke(); } g.globalAlpha = 1;
+      flat('#d9c48c', 0, G - 6, W, 200); seg([[0, G - 6], [W, G - 6]], 5); for (const [x, c, hh] of [[46, '#3fb86b', 210], [92, '#2f9a62', 150], [W - 50, '#e8618c', 190], [W - 98, '#3fb86b', 140], [W - 20, '#2f9a62', 120]]) at(x, G + 18, 1, () => weed(t + x, c, hh));
+    } else if (n === 4) {
+      flat(grad(0, H, '#5b1f3f', '#c7432f', '#ffab4a'), 0, 0, W, H); poly([[W / 2 - 430, G], [W / 2 - 110, G - 330], [W / 2 + 110, G - 330], [W / 2 + 430, G]], '#5a3340'); curve(`M${W / 2 - 110} ${G - 330}Q${W / 2} ${G - 300} ${W / 2 + 110} ${G - 330}L${W / 2 + 70} ${G - 240}q-20 60 -36 0q-20 130 -44 10q-22 70 -38 -4z`, '#ffcf3f'); curve(`M${W / 2 - 70} ${G - 322}Q${W / 2} ${G - 304} ${W / 2 + 70} ${G - 322}L${W / 2 + 40} ${G - 264}q-14 80 -40 14q-18 40 -34 -10z`, '#ff7a2b', 0);
+      for (let i = 0; i < 6; i++) { const k = (t * .22 + i / 6) % 1; g.globalAlpha = (1 - k) * .5; oval(W / 2 + Math.sin(i * 2 + t) * 30 + k * 60, G - 340 - k * 190, 30 + k * 60, 24 + k * 44, '#3d2333', 0); } for (let i = 0; i < 34; i++) { const k = (t * (.16 + i % 5 * .04) + i * .137) % 1; g.globalAlpha = 1 - k; oval((i * 211) % W + Math.sin(t * 2 + i) * 16, G - k * (G - 20), 3 + i % 3, 3 + i % 3, i % 2 ? '#ffe25a' : '#ff8a2b', 0); } g.globalAlpha = 1;
+      flat('#3c2832', 0, G - 8, W, 200); seg([[0, G - 8], [W, G - 8]], 5); for (let i = 0; i < 9; i++) { const x = i * 150 + 20; seg([[x, G + 30], [x + 40, G + 46], [x + 62, G + 34], [x + 108, G + 58]], 9, '#ff8a2b'); seg([[x, G + 30], [x + 40, G + 46], [x + 62, G + 34], [x + 108, G + 58]], 3.500, '#ffe25a'); }
+      for (const [x, k] of [[70, 1.300], [170, .8], [W - 80, 1.350], [W - 186, .8]]) at(x, G + 12, k, () => { poly([[-52, 0], [-38, -70], [-8, -104], [30, -78], [54, 0]], '#6d4854'); poly([[4, 0], [-8, -104], [30, -78], [54, 0]], 'rgba(12,20,40,.2)', 0); });
+    } else {
+      flat(grad(0, H, '#1b1838', '#3b2a5c', '#6b3f63'), 0, 0, W, H); for (let i = 0; i < 6; i++) { const x = 60 + i * (W - 120) / 5; box(x - 36, -10, 72, G + 10, 4, '#54477a'); shade(x + 10, -10, 24, G + 10, 0); box(x - 48, G - 40, 96, 40, 4, '#6b5b96'); box(x - 48, 30, 96, 26, 4, '#6b5b96'); if (i % 2) { poly([[x - 26, 62], [x + 26, 62], [x + 26, 190], [x, 168], [x - 26, 190]], '#c8323f'); star(ctx, x, 112, 18, '#ffd23e', .3); } }
+      at(W * .5, G + 2, 1, () => { curve('M-260 0Q-270 -120 -150 -150Q-60 -230 70 -190Q210 -196 262 -92Q290 -30 250 0Z', '#3f9f7a'); for (let i = 0; i < 7; i++) poly([[-130 + i * 52, -160 - Math.sin(i * .6) * 34], [-108 + i * 52, -204 - Math.sin(i * .6) * 34], [-86 + i * 52, -158 - Math.sin(i * .6) * 32]], '#ffb52e', 4); curve('M-262 0Q-330 -10 -326 -58Q-318 -106 -246 -104Q-190 -100 -186 -52Q-186 -8 -262 0Z', '#4fb98f'); curve('M-300 -62q14 12 28 0', null, 4.500); oval(-312, -34, 4, 3, INK, 0); const z = Math.sin(t * 1.300) * 4; word('z', -330, -112 + z, 24, '#fff'); word('Z', -352, -146 + z, 32, '#fff'); });
+      flat('#443260', 0, G - 8, W, 200); seg([[0, G - 8], [W, G - 8]], 5); for (const [x, w, hh] of [[60, 130, 92], [W - 70, 150, 110], [W * .32, 90, 40], [W * .68, 100, 44]]) at(x, G + 8, 1, () => heap(w, hh)); at(200, G + 6, 1.100, () => torch(t)); at(W - 224, G + 6, 1.100, () => torch(t + 1));
+      for (let i = 0; i < 16; i++) { g.globalAlpha = Math.max(0, Math.sin(t * 2.500 + i * 1.700)); star(ctx, (i * 157) % W, G - 10 - i * 31 % 70, 7, '#fff7c4', 0); } g.globalAlpha = 1;
+    }
+  }
+  const TRUNK = { safe: ['#b9753c', '#8f5427', '#c9d2da'], lucky: ['#3f8fe0', '#2a68b4', '#ffd24a'], wild: ['#8a4be0', '#5f2bb0', '#ff8ad0'] };
+  function trunk(ctx, x, y, kind, open, t, k = 1) {      // open runs from 0 (shut) to 1 (wide open)
+    g = ctx; const [a, b, trim] = TRUNK[kind]; g.save(); g.translate(x, y); g.scale(k, k);
+    g.globalAlpha = .28; oval(0, 4, 92, 13, '#0b1626', 0); g.globalAlpha = 1;
+    if (kind === 'wild' && !open) for (let i = 0; i < 6; i++) { const q = t * 1.300 + i * 1.047; star(ctx, Math.cos(q) * 98, -58 + Math.sin(q) * 46, 8, ['#ffe25a', '#ff8ad0', '#7fe3ff'][i % 3], q); }
+    if (open > 0) { g.save(); g.globalAlpha = open * .75; const ray = g.createRadialGradient(0, -70, 20, 0, -70, 270); ray.addColorStop(0, '#fff3a8'); ray.addColorStop(1, 'rgba(255,243,168,0)'); for (let i = 0; i < 9; i++) { const q = -Math.PI + (i + .5) * Math.PI / 9 + Math.sin(t) * .04; g.fillStyle = ray; g.beginPath(); g.moveTo(0, -70); g.lineTo(Math.cos(q - .1) * 260, -70 + Math.sin(q - .1) * 260); g.lineTo(Math.cos(q + .1) * 260, -70 + Math.sin(q + .1) * 260); g.fill(); } g.restore(); }
+    const lift = open * 46, squash = 1 - open * .45; g.save(); g.translate(0, -72 - lift * .6); g.scale(1, squash); curve('M-80 0V-22Q-80 -62 -38 -62H38Q80 -62 80 -22V0Z', open > .5 ? b : a, 5); for (const X of [-52, 40]) box(X, -60, 13, 60, 0, trim, 3.500); if (open < .5) shine(-30, -52, 60, 7, 4, .4); g.restore();
+    if (open > .3) curve('M-70 -66Q-46 -98 -22 -80Q0 -106 26 -82Q50 -98 70 -66Z', '#ffcf3f', 4.500);
+    box(-80, -72, 160, 72, 7, a, 5); shade(-76, -26, 152, 23, 5); for (const X of [-52, 40]) box(X, -72, 13, 72, 0, trim, 3.500); seg([[-78, -40], [-54, -40]], 3, b); seg([[56, -44], [78, -44]], 3, b);
+    box(-19, -84 + open * 16, 38, 42, 9, kind === 'safe' ? '#ffcf3f' : trim, 4.500); if (kind === 'lucky') star(ctx, 0, -63 + open * 16, 13, '#fff', .3); else if (kind === 'wild') word('?', 0, -53 + open * 16, 29, '#fff', 4); else { oval(0, -66 + open * 16, 5, 5, INK, 0); box(-2.500, -66 + open * 16, 5, 13, 1, INK, 0); }
+    g.restore();
+  }
+  function coin(ctx, x, y, r, q) { g = ctx; g.save(); g.translate(x, y); g.scale(Math.max(.15, Math.abs(Math.cos(q))), 1); oval(0, 0, r, r, '#ffcf3f', 3); oval(0, 0, r * .6, r * .6, '#ffe58a', 1.500); g.restore(); }
+  function relic(ctx, x, y, n, k = 1) {                 // shell, mask, crystal, anchor, flame, dragon egg
+    g = ctx; g.save(); g.translate(x, y); g.scale(k, k);
+    if (n === 0) { curve('M-22 18Q-30 -20 0 -24Q30 -20 22 18Z', '#ff9bb0'); for (const X of [-10, 0, 10]) seg([[X * .3, -20], [X * 1.400, 16]], 3); }
+    else if (n === 1) { curve('M-22 -22H22L18 12Q0 32 -18 12Z', '#ffcf3f'); for (const X of [-9, 9]) oval(X, -5, 5, 4, INK, 0); box(-9, 8, 18, 5, 2, INK, 0); }
+    else if (n === 2) at(0, 24, 1, () => shard(50, 19, '#4fd6ee', '#2ba6cc'));
+    else if (n === 3) { seg([[0, -18], [0, 22]], 12); seg([[0, -18], [0, 22]], 6, '#c9d2da'); g.beginPath(); g.arc(0, 0, 21, .25, 2.900); line(12); g.stroke(); line(6, '#c9d2da'); g.stroke(); oval(0, -21, 6, 6, '#c9d2da', 3.500); seg([[-12, -8], [12, -8]], 5); }
+    else if (n === 4) { curve('M-20 14Q-28 -10 -4 -28Q-2 -12 8 -16Q26 4 18 18Q0 32 -20 14Z', '#ff8a2b'); curve('M-9 16Q-12 0 2 -8Q12 6 8 17Q0 24 -9 16Z', '#ffe25a', 0); }
+    else { curve('M0 -27Q22 -20 22 4Q22 26 0 26Q-22 26 -22 4Q-22 -20 0 -27Z', '#4fb98f'); for (const [X, Y] of [[-8, -6], [8, -10], [0, 8], [12, 8], [-13, 10]]) oval(X, Y, 4, 5, '#ffe25a', 2); }
+    g.restore();
+  }
+  function shieldArt(ctx, x, y, k = 1) { g = ctx; g.save(); g.translate(x, y); g.scale(k, k); curve('M0 -28Q16 -18 26 -18Q28 14 0 30Q-28 14 -26 -18Q-16 -18 0 -28Z', '#43b8f2'); curve('M0 -28Q16 -18 26 -18Q28 14 0 30Z', 'rgba(12,20,40,.16)', 0); star(ctx, 0, -1, 11, '#ffe25a', .3); g.restore(); }
+  // The friendly street behind the sign-in pages: everyone out for a run.
+  function street(ctx, W, H, t) {
+    cloud(2); ground(0, 2); g = ctx; const G = H - 118; flat(grad(0, H, '#43c0f3', '#bdefff', '#fff3cf'), 0, 0, W, H); oval(W * .84, H * .17, 46, 46, '#fff3b0', 0); g.globalAlpha = .25; oval(W * .84, H * .17, 76, 76, '#fff3b0', 0); g.globalAlpha = 1;
+    for (let i = 0; i < 6; i++) g.drawImage(cloud(2), (i * 310 + t * (6 + i % 3 * 4)) % (W + 320) - 280, 14 + i * 83 % Math.max(120, H * .42), 170 + i % 3 * 60, 78 + i % 3 * 28);
+    g.fillStyle = '#9fdcc9'; g.beginPath(); g.moveTo(0, H); for (let x = 0; x <= W; x += 24) g.lineTo(x, G - 96 + Math.sin(x * .007) * 30); g.lineTo(W, H); g.fill(); for (let i = 0; i < W / 88; i++) { const hh = 90 + i * 47 % 96, x = i * 92 + 12; flat('#7cc8b3', x, G - hh - 24, 60, hh + 30); g.fillStyle = 'rgba(255,255,255,.45)'; for (let a = 0; a < 3; a++) for (let b = 0; b < hh / 24 - 1; b++) g.fillRect(x + 8 + a * 17, G - hh - 12 + b * 21, 10, 11); }
+    const put2 = (n, x, k) => { const s = get(n, 2); ctx.drawImage(s.c, x - PAD * k, G + 2 - (s.h - PAD * 2 + PAD) * k, s.w * k, s.h * k); g = ctx; };
+    put2('cart', W * .03, 1.050); put2('steamer', W * .86, .95); put2('cup', W * .76, .8); lantern(ctx, W * .29, G + 2, t, '#ff5b45'); lantern(ctx, W * .7, G + 2, t + 2, '#ffb52e');
+    const img = ground(0, 2); for (let x = 0; x < W; x += 240) ctx.drawImage(img, x, G - 4, 240.600, 78); flat('#8f5a38', 0, G + 68, W, 80);
+    CHARS.forEach((c, i) => { const x = (i * 128 + t * 74) % (CHARS.length * 128 > W + 160 ? CHARS.length * 128 : W + 160) - 80, hop = Math.max(0, Math.sin(t * 2.100 + i * 1.900)) ** 6 * 58; hero(ctx, { x, y: G - hop, look: i, t: t + i, seed: i * .7, sq: hop > 3 ? 1.080 : 1, lift: hop / 60, vx: 220, run: hop < 3, air: hop >= 3, face: 1, name: '' }); });
+  }
+  return { isle, ISLES, trunk, coin, relic, shieldArt, street, get, cracks, ground, hero, badge, CHARS, cloud, arrow, sign, lantern, star, PAD, INK, names: Object.keys(DRAW) };
 })();
 // ---- Cloud Climb: the moving picture, touch buttons and question card ----
 // ---- Cloud Climb: the moving picture, shared by the student's game and the teacher's live view ----
@@ -4016,6 +4116,82 @@ function climbBoard(code, send, tough) {
   const pct2 = (a, b) => Math.round(100 * a / b) + '%';
   return { el, watch, update(g) { state = g.state; list = g.players.slice().sort((a, b) => a.name.localeCompare(b.name)); draw(); }, stop() { cancelAnimationFrame(raf); send({ t: 'watch', id: null }); } };
 }
+// ================= Treasure Hunt on screen =================
+const HUNT = { DIGS: 4, MULT: [1, 1.3, 1.6, 2, 2.5, 3], KINDS: { safe: ['Safe', 'Small but sure'], lucky: ['Lucky', 'More gold, small risk'], wild: ['Wild', 'Huge prize or trouble'] } };
+const place = n => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
+// Moving scenery behind the sign-in pages.
+function backdrop() {
+  const cv = h('canvas', { className: 'scenery', 'aria-hidden': 'true' }), t0 = performance.now(), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  (function paint(now) {
+    if (cv.isConnected || now - t0 < 200) { if (!still || now - t0 < 400) requestAnimationFrame(paint); } else return;
+    const W = innerWidth, H = innerHeight, d = Math.min(2, devicePixelRatio || 1), wide = W > H ? Math.max(1100, W) : 760, s = W / wide; if (cv.width !== Math.round(W * d) || cv.height !== Math.round(H * d)) { cv.width = Math.round(W * d); cv.height = Math.round(H * d); }
+    const g = cv.getContext('2d'); g.setTransform(d * s, 0, 0, d * s, 0, 0); Art.street(g, wide, H / s, (now - t0) / 1000);
+  })(t0);
+  return cv;
+}
+const Hunt = (() => {
+  const SPOT = [.33, .53, .73], SPAN = 1240;
+  let root, cv, v, send, raf, last, shownQ, bits = [], x = 170, dest = 170, step = 0, chosen = -1, opened = 0, since = 0, shake = 0, goldNow = 0, panel, card, chestRow, result, target, top, board, msg, big, relicBar, isle = -1, arrive;
+  const say = text => { msg.textContent = text; msg.classList.remove('on'); void msg.offsetWidth; msg.classList.add('on'); };
+  const act = (t, extra) => send({ t, key: v.key, ...extra });
+  function burst(n, X, Y) { for (let i = 0; i < n; i++) bits.push({ x: X + (Math.random() - .5) * 60, y: Y, vx: (Math.random() - .5) * 620, vy: 420 + Math.random() * 560, r: 9 + Math.random() * 7, q: Math.random() * 6, a: 1.7 }); }
+  function frame(now) {
+    raf = requestAnimationFrame(frame); const dt = Math.min(.05, (now - last) / 1000 || 0), t = now / 1000; last = now;
+    const b = root.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1), W = Math.round(b.width * d), H = Math.round(b.height * d); if (!W || !H) return; if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+    const s = W / SPAN, high = H / s, foot = high - 58, g = cv.getContext('2d'); g.setTransform(s, 0, 0, s, 0, 0); Art.isle(g, SPAN, high, isle, t);
+    const go = dest - x, moving = Math.abs(go) > 6; if (moving) x += Math.sign(go) * Math.min(Math.abs(go), dt * 820);
+    const r = v.phase === 'result' && v.result, digging = v.phase !== 'question' && v.phase !== 'wrong', kinds = v.chests || [];
+    if (r && step === 0 && !moving) { step = 1; since = now; }
+    if (step === 1) { shake = Math.sin(now * .06) * 5; if (now - since > 620) { step = 2; since = now; shake = 0; if (r.delta > 0) burst(Math.min(46, 12 + r.delta / 8), SPAN * SPOT[chosen], 130); reveal(r); } }
+    if (step === 2) opened = Math.min(1, opened + dt * 5);
+    if (digging) kinds.forEach((k, i) => { const mine = i === chosen, away = chosen >= 0 && !mine && step === 2; g.globalAlpha = away ? .45 : 1; Art.trunk(g, SPAN * SPOT[i] + (mine ? shake : 0), foot, k, mine ? opened : 0, t, chosen < 0 ? 1 + Math.sin(t * 3 + i * 2) * .025 : 1); g.globalAlpha = 1; });
+    const joy = step === 2 && r && r.delta > 0 ? Math.abs(Math.sin(t * 7)) : 0;
+    Art.hero(g, { x, y: foot + 14 - joy * 34, look: charOf(v), t, seed: 1, run: moving, air: joy > .25, sq: 1 + joy * .08, lift: joy, vx: moving ? Math.sign(go) * 330 : 0, face: moving ? Math.sign(go) : 1, name: v.name }); if (v.shield) Art.shieldArt(g, x + 38, foot - 34, .62);
+    for (const p of bits) { p.a -= dt; p.vy -= 1500 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.q += dt * 9; if (p.y < 0 && p.vy < 0) { p.y = 0; p.vy *= -.45; p.vx *= .7; } g.globalAlpha = Math.max(0, Math.min(1, p.a * 2)); Art.coin(g, p.x, foot - p.y, p.r, p.q); } g.globalAlpha = 1; bits = bits.filter(p => p.a > 0);
+    const want = v.phase === 'result' && step < 2 ? goldNow : v.gold; if (goldNow !== want) { const k = want - goldNow; goldNow = Math.abs(k) < 2 ? want : goldNow + Math.trunc(k * Math.min(1, dt * 7)) + Math.sign(k); top.gold.textContent = goldNow; }
+    const c = document.querySelector('#hud .time'); if (c && top.time.textContent !== c.textContent) { top.time.textContent = c.textContent; top.time.hidden = !c.textContent; }
+  }
+  function reveal(r) {
+    const name = r.who, text = { gold: r.type === 'wild' ? 'JACKPOT!' : 'Gold!', double: 'Gold doubled!', leak: 'A small hole! Some gold fell out.', trap: 'It was a trap!', empty: 'Only sand. Better luck next time.', shield: 'A shield! It blocks the next thief.', steal: 'You took gold from ' + name, swap: 'You swapped gold with ' + name, blocked: name + ' had a shield! You keep a small prize.' }[r.kind];
+    const badge = h('canvas', { width: 180, height: 180 }); if (r.relic != null) { const g = badge.getContext('2d'); Art.relic(g, 90, 90, r.relic, 2.5); }
+    put(result, r.delta !== 0 && h('b', { className: r.delta < 0 ? 'minus' : '' }, (r.delta > 0 ? '+' : '−') + Math.abs(r.delta)), h('span', {}, text), r.boost > 1 && r.delta > 0 && r.kind === 'gold' && h('em', {}, `Streak bonus ×${r.boost}`),
+      r.relic != null && h('div', { className: 'h-relic' }, badge, h('div', {}, h('b', {}, `${Art.ISLES[r.relic]} cleared!`), h('span', {}, `You found its treasure: +${r.prize} gold`))),
+      h('button', { className: 'go', onclick: e => { if (act('next')) e.currentTarget.disabled = true; } }, r.sail != null ? `Sail to ${Art.ISLES[r.sail]}` : 'Next question'));
+    result.hidden = false; paintTop(true);
+  }
+  function paintTop(done) {
+    const n = v.phase === 'result' && !done && v.result ? v.digs - (v.result.relic != null ? 0 : 1) : v.digs, at = isle;
+    const cleared = v.phase === 'result' && v.result && v.result.relic != null, dots = cleared ? (done ? HUNT.DIGS : HUNT.DIGS - 1) : Math.max(0, n);
+    put(top.map, h('b', {}, `Island ${at + 1} of 6: ${Art.ISLES[at]}`), h('span', { className: 'h-dots', 'aria-label': `${dots} of ${HUNT.DIGS} chests` }, [...Array(HUNT.DIGS)].map((_, i) => h('i', { className: i < dots ? 'on' : '' }))));
+    const found = v.phase === 'result' && !done && cleared ? v.relics - 1 : v.relics; [...relicBar.children].forEach((c, i) => c.classList.toggle('on', i < found));
+    put(top.streak, v.streak >= 2 && [h('b', {}, `${v.streak} in a row`), v.streak >= 3 && h('span', {}, `: gold ×${v.streak >= 5 ? 2 : 1.5}`)]); top.streak.hidden = v.streak < 2;
+  }
+  function paintBoard() { put(board, h('small', {}, `You are ${place(v.rank)} of ${v.players}`), v.board.map((p, i) => h('div', { className: p.me ? 'me' : '' }, h('b', {}, p.rank), h('span', {}, p.name), p.gold))); }
+  function question() {
+    if (shownQ === v.key) return; shownQ = v.key; const key = v.key;
+    panel.hidden = v.phase !== 'question' && v.phase !== 'wrong'; chestRow.hidden = v.phase !== 'chest'; target.hidden = v.phase !== 'target'; result.hidden = true; board.hidden = !panel.hidden;
+    const now = v.phase === 'result' && v.result ? v.result.at : v.isle; if (now !== isle) { const first = isle < 0; isle = now; put(big, h('small', {}, `Island ${isle + 1} of 6`), h('b', {}, Art.ISLES[isle])); big.classList.remove('on'); void big.offsetWidth; big.classList.add('on'); x = first ? 170 : -60; if (v.phase === 'question') { panel.hidden = true; board.hidden = false; clearTimeout(arrive); arrive = setTimeout(() => { if (v.phase === 'question' && root) { panel.hidden = false; board.hidden = true; big.classList.remove('on'); } }, first ? 1300 : 1700); } }
+    if (v.phase === 'question') { dest = 170; chosen = -1; step = opened = shake = 0; put(card, h('div', { className: 'question' }, v.q), h('div', { className: 'answers' }, v.options.map((o, i) => h('button', { onclick(e) { if (act('answer', { choice: i })) { e.currentTarget.classList.add('sent'); card.querySelectorAll('button').forEach(b => { b.disabled = true; }); } } }, h('b', {}, 'ABCD'[i]), h('span', {}, o))))); }
+    else if (v.phase === 'wrong') { dest = 170; const next = h('button', { className: 'go', disabled: true, onclick: () => { if (act('next')) next.disabled = true; } }, 'Next question'); put(card, h('h2', {}, 'Not this time'), h('div', { className: 'fix' }, h('p', {}, v.q), h('div', { className: 'no' }, 'You chose: ' + v.picked), h('div', { className: 'ans' }, 'Answer: ' + v.right), v.explain && h('p', {}, v.explain)), next); setTimeout(() => { if (v.key === key) next.disabled = false; }, v.wait + 150); }
+    else if (v.phase === 'chest') { chosen = -1; step = opened = 0; if (x < 0) dest = 170; put(chestRow, h('h2', {}, v.streak >= 3 ? `Correct! ${v.streak} in a row` : 'Correct! Choose a chest'), v.chests.map((k, i) => h('button', { className: k, style: `left:${SPOT[i] * 100}%`, 'aria-label': `${HUNT.KINDS[k][0]} chest: ${HUNT.KINDS[k][1]}`, onclick: () => { if (chosen >= 0 || !act('chest', { choice: i })) return; chosen = i; dest = SPAN * SPOT[i] - 118; chestRow.hidden = true; } }, h('span', {}, h('b', {}, HUNT.KINDS[k][0]), h('small', {}, HUNT.KINDS[k][1]))))); }
+    else if (v.phase === 'target') { chosen = v.opened; dest = SPAN * SPOT[chosen] - 118; put(target, h('h2', {}, v.power === 'steal' ? 'A pirate’s hook! Take 20% of someone’s gold' : 'A magic mirror! Swap all your gold with someone'), h('div', { className: 'names' }, v.targets.map(p => h('button', { onclick: () => { if (act('target', { id: p.id })) target.querySelectorAll('button').forEach(b => { b.disabled = true; }); } }, p.name, h('small', {}, p.gold + ' gold'))))); }
+    else if (v.phase === 'result') { chosen = v.opened; dest = SPAN * SPOT[chosen] - 118; step = opened = 0; }
+    paintTop(false); panel.scrollTop = 0;
+  }
+  function mount(app, view, tx) {
+    send = tx; v = view; shownQ = null; isle = -1; bits = []; x = 170; goldNow = v.gold; last = performance.now();
+    const gold = h('b', {}, v.gold), time = h('div', { className: 'c-time' }), map = h('div', { className: 'h-map' }), streak = h('div', { className: 'h-streak' }); top = { gold, time, map, streak }; cv = h('canvas', { 'aria-label': 'Treasure island' });
+    relicBar = h('div', { className: 'h-relics', 'aria-label': 'Island treasures' }, Art.ISLES.map((n, i) => { const c = h('canvas', { width: 72, height: 72, title: n }), g = c.getContext('2d'); Art.relic(g, 36, 36, i, 1); return c; }));
+    panel = h('div', { className: 'c-panel h-panel' }, card = h('div', { className: 'c-card' })); chestRow = h('div', { className: 'h-chests' }); target = h('div', { className: 'h-target' }); result = h('div', { className: 'h-result', role: 'status' }); board = h('div', { className: 'h-board' }); msg = h('div', { className: 'c-msg', role: 'status' }); big = h('div', { className: 'c-big' });
+    root = h('div', { className: 'climb hunt' }, cv, big, board, chestRow, result, target, panel, h('div', { className: 'c-top' }, h('div', { className: 'c-energy' }, h('small', {}, 'Gold '), gold), time, map), h('div', { className: 'h-side' }, relicBar, streak), msg);
+    put(app, root); question(); paintBoard(); raf = requestAnimationFrame(frame);
+  }
+  return {
+    show(app, view, tx) { if (!root || !root.isConnected) return mount(app, view, tx); v = view; if (v.note) say(v.note); question(); paintBoard(); if (v.phase !== 'result') paintTop(); },
+    ranks(m) { if (!root || !v) return; Object.assign(v, { board: m.board, rank: m.rank, players: m.players }); paintBoard(); },
+    hide() { if (!root) return; cancelAnimationFrame(raf); root = null; }, peek: () => ({ v, isle, step })
+  };
+})();
 // ================= Student view =================
 function studentView() {
 // No pinch, double-tap or scroll zoom for students. Safari ignores the page setting alone, so each gesture is stopped too.
@@ -4034,13 +4210,13 @@ const linkCode = (new URLSearchParams(location.search).get('code') || '').replac
 let seat = store.get(), code = linkCode, shown = null, endAt = null, toastTimer, view = null, tick;
 if (seat && linkCode && seat.code !== linkCode) seat = null;
 
-const show = (...kids) => { clearInterval(tick); Climb.hide(); document.body.classList.remove('climbing'); put(app, kids); scrollTo(0, 0); };
+const show = (...kids) => { clearInterval(tick); Climb.hide(); Hunt.hide(); document.body.classList.remove('climbing'); put(app, kids); scrollTo(0, 0); };
 const say = text => { toast.textContent = text; toast.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('on'), 3500); };
 
 const link = classLink({
   open() { link.send(seat ? { t: 'back', code: seat.code, token: seat.token } : { t: 'find', code }); },
   status(ok, why, tries) {
-    if (!ok) Climb.hide();
+    if (!ok) { Climb.hide(); Hunt.hide(); }
     if (ok) { net.hidden = true; shown = null; return; }
     if (seat) {                                   // mid-game: keep trying, and let the student give up
       net.hidden = false;
@@ -4059,11 +4235,12 @@ const link = classLink({
     else if (m.t === 'moved') { link.stop(); leave(); askCode('You are now playing on another iPad.'); }
     else if (m.t === 'who') Climb.who(m.list);
     else if (m.t === 'pals') Climb.pals(m.list);
+    else if (m.t === 'ranks') Hunt.ranks(m);
     else if (m.t === 'watch') Climb.fast(m.on);
     else if (m.t === 'state') { render(m); if (m.state === 'ended') { link.stop(); store.set(null); } }
   }
 });
-const find = c => { code = c; show(h('h2', {}, 'Finding your game…')); link.dial(c); };
+const find = c => { code = c; show(backdrop(), h('h2', { className: 'logo small' }, 'Finding your game…')); link.dial(c); };
 function leave() { seat = null; store.set(null); hud.hidden = true; net.hidden = true; shown = null; endAt = null; view = 'code'; }
 function error(text) {
   const e = app.querySelector('.err');
@@ -4074,7 +4251,7 @@ function error(text) {
 function askCode(msg) {
   view = 'code';
   const input = h('input', { className: 'code', id: 'code', inputMode: 'numeric', autocomplete: 'off', maxLength: 7, placeholder: '000000', value: code });
-  show(h('h1', {}, 'Brainoodle'),
+  show(backdrop(), h('h1', { className: 'logo' }, 'Brainoodle'), h('p', { className: 'tagline' }, 'Answer. Climb. Hunt for treasure!'),
     h('form', { className: 'panel', onsubmit(e) { e.preventDefault(); const c = input.value.replace(/\D/g, ''); if (c.length !== 6) return error('The code has 6 numbers.'); find(c); } },
       h('label', { htmlFor: 'code' }, 'Game code'), input,
       h('div', { className: 'err', role: 'alert' }, msg || ''),
@@ -4084,11 +4261,11 @@ function askCode(msg) {
 function askName(m) {
   view = 'name';
   const join = name => link.send({ t: 'join', code, name });
-  if (m.roster) return show(h('h2', {}, 'Tap your name'), h('div', { className: 'names' }, m.roster.map(r =>
+  if (m.roster) return show(backdrop(), h('h2', { className: 'logo small' }, 'Tap your name'), h('div', { className: 'names' }, m.roster.map(r =>
     h('button', { disabled: r.taken, onclick: () => join(r.name) }, r.name, r.taken && h('small', {}, 'Already in')))),
     h('div', { className: 'err', role: 'alert', style: 'color:#fff' }), h('button', { className: 'go', onclick: () => link.send({ t: 'find', code }) }, 'Refresh names'));
   const input = h('input', { id: 'name', maxLength: 16, autocomplete: 'off', autocapitalize: 'words', spellcheck: false });
-  show(h('h2', {}, m.title), h('form', { className: 'panel', onsubmit(e) { e.preventDefault(); join(input.value); } },
+  show(backdrop(), h('h2', { className: 'logo small' }, m.title), h('form', { className: 'panel', onsubmit(e) { e.preventDefault(); join(input.value); } },
     h('label', { htmlFor: 'name' }, 'Your name'), input, h('div', { className: 'err', role: 'alert' }), h('button', { className: 'go' }, 'Go')));
   input.focus();
 }
@@ -4109,8 +4286,8 @@ function choose(v) {
     })(t0);
   }
   choosing.on = v.char; choosing.cards.forEach((b, i) => b.classList.toggle('on', i === v.char));
-  choosing.title.textContent = v.char < 0 ? `Hi ${v.name}! Choose your character` : `${Art.CHARS[v.char].name} is ready to climb!`;
-  choosing.note.textContent = v.state === 'lobby' ? (v.char < 0 ? 'Tap the one you like. You can change until the game starts.' : 'Your teacher will start soon. Hold your iPad sideways, and tap Jump twice to go higher.') : 'The game has started. Tap one to join in.';
+  choosing.title.textContent = v.char < 0 ? `Hi ${v.name}! Choose your character` : `${Art.CHARS[v.char].name} is ready ${v.mode === 'climb' ? 'to climb' : 'to hunt'}!`;
+  choosing.note.textContent = v.state === 'lobby' ? (v.char < 0 ? 'Tap the one you like. You can change until the game starts.' : v.mode === 'climb' ? 'Your teacher will start soon. Hold your iPad sideways, and tap Jump twice to go higher.' : 'Your teacher will start soon. Answer to open chests: safe, lucky or wild. Clear all six islands!') : 'The game has started. Tap one to join in.';
 }
 function drawHud(v) {
   hud.hidden = false;
@@ -4122,14 +4299,15 @@ function render(v) {
   view = 'game';
   endAt = v.state === 'playing' && v.left != null ? Date.now() + v.left : null;
   drawHud(v);
-  if (v.note) say(v.note);
+  if (v.note && !(v.mode !== 'climb' && v.state === 'playing')) say(v.note);
   const id = v.state + ':' + v.phase + ':' + v.key;
-  if (v.mode === 'climb' && (v.state === 'lobby' || (v.state === 'playing' && v.char < 0))) { shown = 'choose'; return choose(v); }
+  if ((v.state === 'lobby' || (v.state === 'playing' && v.char < 0))) { shown = 'choose'; return choose(v); }
+  if (v.mode !== 'climb' && v.state === 'playing') { shown = id; document.body.classList.add('climbing'); return Hunt.show(app, v, link.send); }
   if (v.mode === 'climb' && v.state === 'playing') { shown = id; document.body.classList.add('climbing'); return Climb.show(app, v, link.send); }
   if (id === shown) return;              // only the gold changed, so leave the screen alone
   shown = id;
   const act = (t, extra) => { if (!link.send({ t, key: v.key, ...extra })) return false; app.querySelectorAll('button').forEach(b => { b.disabled = true; }); return true; };
-  if (v.state === 'lobby') return show(h('h1', {}, 'You’re in, ' + v.name + '!'), h('p', {}, (v.mode === 'climb' ? 'Game mode: Cloud Climb. Answer questions for energy, then run and jump up the mountain. Tap Jump twice to go higher. Hold your iPad sideways.' : 'Game mode: Treasure Tide. Answer questions to open treasure chests.') + ' Your teacher will start the game soon.'));
+  if (v.state === 'lobby') return show(h('h1', {}, 'You’re in, ' + v.name + '!'), h('p', {}, (v.mode === 'climb' ? 'Game mode: Cloud Climb. Answer questions for energy, then run and jump up the mountain. Tap Jump twice to go higher. Hold your iPad sideways.' : 'Game mode: Treasure Hunt. Answer questions to open treasure chests.') + ' Your teacher will start the game soon.'));
   if (v.state === 'paused') return show(h('h1', {}, 'Paused'), h('p', {}, 'Eyes on your teacher.'));
   if (v.state === 'ended') return ended(v);
   if (v.phase === 'question') return show(h('div', { className: 'question' }, v.q), h('div', { className: 'answers' }, v.options.map((o, i) =>
@@ -4195,9 +4373,9 @@ async function route() {
   const old = page === 'progress';
   document.body.classList.toggle('present', page === 'reports' && document.body.classList.contains('present'));
   if (old) { keep('tt-class', id || ''); location.replace('#/reports/topics'); return; }
-  const under = { game: '#/live', live: '#/live', set: '#/questions', questions: '#/questions', class: '#/classes', classes: '#/classes', reports: '#/reports', report: '#/reports', student: '#/reports', backup: '' }[page];
+  const under = { game: '#/live', live: '#/live', set: '#/', class: '#/classes', classes: '#/classes', reports: '#/reports', report: '#/reports', student: '#/reports', backup: '' }[page];
   try {
-    const draw = await ({ reports, report, student, classes, class: classEdit, set: setEdit, questions: bank, live: liveNow, game, backup }[page] || home)(id);
+    const draw = await ({ reports, report, student, classes, class: classEdit, set: setEdit, live: liveNow, game, backup }[page] || home)(id);
     if (current !== at) return;
     topBar.hidden = navBar.hidden = false; drawNav(under == null ? '#/' : under); drawTop(); scrollTo(0, 0); if (draw) draw();
   } catch (e) { topBar.hidden = navBar.hidden = false; drawNav(under); drawTop(); show(h('h1', {}, 'That did not load'), h('p', {}, e.message), h('a', { className: 'btn', href: '#/' }, 'Back to Play')); }
@@ -4234,7 +4412,7 @@ async function drawTop() {
 }
 function drawNav(on) {
   const live = Host.running();
-  put(document.getElementById('nav'), [['#/', 'play', 'Play'], ['#/live', 'live', 'Live'], ['#/questions', 'bank', 'Questions'], ['#/classes', 'class', 'Classes'], ['#/reports', 'report', 'Reports']].map(([href, i, text]) => h('a', { href, className: href === on ? 'on' : '', 'aria-current': href === on ? 'page' : null }, icon(i), h('span', {}, text), text === 'Live' && live && h('em', { 'aria-label': 'game open' }))));
+  put(document.getElementById('nav'), [['#/', 'play', 'Play'], ['#/live', 'live', 'Live'], ['#/classes', 'class', 'Classes'], ['#/reports', 'report', 'Reports']].map(([href, i, text]) => h('a', { href, className: href === on ? 'on' : '', 'aria-current': href === on ? 'page' : null }, icon(i), h('span', {}, text), text === 'Live' && live && h('em', { 'aria-label': 'game open' }))));
 }
 
 // ---- Play and Questions ----
@@ -4247,13 +4425,10 @@ function setGrid(d, make) {
   draw(); return [tools, box];
 }
 async function home() {
-  const d = await call('GET', 'home');
+  const d = await call('GET', 'home'), n = d.sets.reduce((a, s) => a + s.count, 0);
   return () => show(d.games.map(g => h('a', { className: 'openlive', href: '#/game/' + g.code }, h('b', {}, `${g.title} is open`), h('span', {}, `Code ${g.code}, ${g.players} joined`), h('em', {}, 'Go to live game'))),
-    banner('Play', 'Choose a question set to host'), setGrid(d, s => setCard(s, h('button', { className: 'main', onclick: () => hostBox(s, d.classes) }, 'Host game'))));
-}
-async function bank() {
-  const d = await call('GET', 'home');
-  return () => show(banner('Questions', `${d.sets.length} sets, ${d.sets.reduce((a, s) => a + s.count, 0)} questions`, null, h('a', { className: 'btn main', href: '#/set/new' }, 'New set')), setGrid(d, s => setCard(s, h('a', { className: 'btn', href: '#/set/' + s.id }, 'Edit'), h('button', { className: 'main', onclick: () => hostBox(s, d.classes) }, 'Host game'))));
+    banner('Play', 'Pick a question set and host a game', `${d.sets.length} sets, ${n} questions`, h('a', { className: 'btn', href: '#/set/new' }, '+ New question set')),
+    setGrid(d, s => setCard(s, h('button', { className: 'main', onclick: () => hostBox(s, d.classes) }, 'Host game'), h('a', { className: 'btn plain', href: '#/set/' + s.id, 'aria-label': 'Edit ' + s.title }, 'Edit questions'))));
 }
 async function liveNow() {
   const d = await call('GET', 'home');
@@ -4357,7 +4532,7 @@ function questionTable(g, again) {
 }
 function gameList(g, none) {
   if (!g.games.length) return none;
-  return table(['Game', 'Class', ['Students', 'n'], 'Right and wrong', 'When'], g.games.slice().sort((a, b) => b.startedAt - a.startedAt).map(r => { const a = r.players.flatMap(p => p.answers), ok = a.filter(x => x.ok).length; return h('tr', { className: 'tap', onclick: () => { location.hash = '#/report/' + r.id; } }, h('td', { className: 'wrap' }, h('a', { href: '#/report/' + r.id }, h('b', {}, r.title)), h('small', {}, r.mode === 'climb' ? 'Cloud Climb' : 'Treasure Tide')), h('td', {}, r.className || '–'), h('td', { className: 'n big' }, r.players.length), h('td', {}, split(ok, a.length - ok)), h('td', {}, day(r.startedAt))); }));
+  return table(['Game', 'Class', ['Students', 'n'], 'Right and wrong', 'When'], g.games.slice().sort((a, b) => b.startedAt - a.startedAt).map(r => { const a = r.players.flatMap(p => p.answers), ok = a.filter(x => x.ok).length; return h('tr', { className: 'tap', onclick: () => { location.hash = '#/report/' + r.id; } }, h('td', { className: 'wrap' }, h('a', { href: '#/report/' + r.id }, h('b', {}, r.title)), h('small', {}, r.mode === 'climb' ? 'Cloud Climb' : 'Treasure Hunt')), h('td', {}, r.className || '–'), h('td', { className: 'n big' }, r.players.length), h('td', {}, split(ok, a.length - ok)), h('td', {}, day(r.startedAt))); }));
 }
 function exportPage(g, clsName, dates) {
   const csv = rows => '\ufeff' + rows.map(r => r.map(csvCell).join(',')).join('\r\n'), name = (clsName + '-' + view.period).replace(/[^\p{L}\p{N}]+/gu, '-').toLowerCase();
@@ -4398,7 +4573,7 @@ function hostBox(s, classes) {
     try { const g = await call('POST', 'games', { setId: s.id, classId: cls.value, minutes: Number(mins.value), stealing: steal.checked, mode: picked, gain: Number(gain.value), tough: Number(tough.value) }); ask.close(); location.hash = '#/game/' + g.code; }
     finally { open.disabled = false; open.textContent = 'Open game'; }
   }) },
-    h('div', {}, h('h1', {}, s.title), h('div', { className: 'modes' }, mode('climb', 'Cloud Climb', 'Answers give energy to run and jump through 10 levels, each harder than the last. iPads are held sideways.'), mode('chest', 'Treasure Tide', 'Answers open chests that win or lose gold.'))), h('label', {}, 'Class', cls), !classes.length && h('small', { className: 'dim' }, 'Add a class under Classes to track each student across games.'), h('label', {}, 'Time', mins), h('div', { className: 'two' }, gainRow, toughRow), stealRow, err,
+    h('div', {}, h('h1', {}, s.title), h('div', { className: 'modes' }, mode('climb', 'Cloud Climb', 'Answers give energy to run and jump through 10 levels, each harder than the last. iPads are held sideways.'), mode('chest', 'Treasure Hunt', 'Answers open safe, lucky or wild chests on six islands. iPads are held sideways.'))), h('label', {}, 'Class', cls), !classes.length && h('small', { className: 'dim' }, 'Add a class under Classes to track each student across games.'), h('label', {}, 'Time', mins), h('div', { className: 'two' }, gainRow, toughRow), stealRow, err,
     h('div', { className: 'row' }, open, h('button', { type: 'button', onclick: () => ask.close() }, 'Cancel'))));
   ask.showModal();
 }
@@ -4427,7 +4602,7 @@ async function game(code) {
       const lobby = g.state === 'lobby';
       if (head.dataset.k !== g.state + (n > 0)) {
         head.dataset.k = g.state + (n > 0);
-        put(head, h('div', {}, h('h1', {}, g.title), h('p', {}, (g.mode === 'climb' ? 'Cloud Climb' : 'Treasure Tide') + (g.className ? ', ' + g.className : '')),
+        put(head, h('div', {}, h('h1', {}, g.title), h('p', {}, (g.mode === 'climb' ? 'Cloud Climb' : 'Treasure Hunt') + (g.className ? ', ' + g.className : '')),
           g.mode === 'climb' && g.state !== 'ended' && h('label', { className: 'gain' }, 'Energy for each correct answer', h('select', { onchange: e => link.send({ t: 'gain', n: Number(e.target.value) }) }, [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000].map(n => h('option', { value: n, selected: n === g.gain }, n)))),
           g.state !== 'ended' && [h('div', { className: 'code' }, g.code), h('p', {}, 'Students go to ' + SITE.replace(/^https?:\/\//, '')), /iPhone|iPad|Android/.test(navigator.userAgent) && h('p', { className: 'err' }, 'Hosting on a phone or tablet: keep this page on screen. The game stops if you switch apps or tabs. A laptop is better.'), location.protocol === 'file:' && h('p', { className: 'err' }, 'iPads cannot open a file on this computer. Upload index.html to your website, then open it from there.')],
           h('div', { className: 'row' },
@@ -4447,7 +4622,7 @@ async function game(code) {
         h('div', { className: 'stats' }, h('div', {}, h('b', {}, n), 'students'), !lobby && [h('div', {}, h('b', {}, ans), 'answers'), h('div', {}, h('b', {}, ans ? pct(ok, ans) + '%' : '–'), 'correct'), h('div', {}, h('b', {}, g.players.filter(p => status(p, g.state)[0] === 'Needs help').length), 'need help')]),
         n ? h('div', { className: 'scroll' }, h('table', {}, h('thead', {}, h('tr', {}, h('th', { className: 'first' }, 'Student'), h('th', {}, 'Status'), !lobby && [h('th', {}, 'Last answers'), h('th', { className: 'n' }, 'Correct'), h('th', { className: 'c' }, 'Accuracy'), h('th', { className: 'n' }, 'Questions mastered'), h('th', { className: 'n' }, g.mode === 'climb' ? 'Height' : 'Gold')], h('th', {}, ''))),
           h('tbody', {}, g.players.map(p => { const s = status(p, g.state); return h('tr', {}, h('td', { className: 'first' }, board && g.state !== 'ended' ? h('button', { 'aria-label': 'Watch ' + p.name, onclick: () => { board.watch(p.id); mid.scrollIntoView({ behavior: 'smooth' }); } }, p.name) : h('b', {}, p.name)), h('td', {}, h('span', { className: 'tag ' + s[1] }, s[0])),
-            !lobby && [h('td', {}, h('div', { className: 'dots' }, p.recent.map(x => h('i', { className: x ? 'good' : 'bad' }, x ? '✓' : '✗')))), h('td', { className: 'n' }, `${p.correct} of ${p.answered}`), h('td', { className: 'c' }, score(p.correct, p.answered)), h('td', { className: 'n' }, `${p.mastered} of ${g.total}`), h('td', { className: 'n' }, g.mode === 'climb' ? `${p.gold} m (level ${Math.min(CAMPS.length - 1, levelOf(p.top))})` : p.gold)], h('td', { className: 'n' }, g.state !== 'ended' && kick(p))); })))) : h('p', {}, 'Waiting for students. Open the class screen on your projector so they can scan the code.'),
+            !lobby && [h('td', {}, h('div', { className: 'dots' }, p.recent.map(x => h('i', { className: x ? 'good' : 'bad' }, x ? '✓' : '✗')))), h('td', { className: 'n' }, `${p.correct} of ${p.answered}`), h('td', { className: 'c' }, score(p.correct, p.answered)), h('td', { className: 'n' }, `${p.mastered} of ${g.total}`), h('td', { className: 'n' }, g.mode === 'climb' ? `${p.gold} m (level ${Math.min(CAMPS.length - 1, levelOf(p.top))})` : `${p.gold} (island ${p.isle + 1})`)], h('td', { className: 'n' }, g.state !== 'ended' && kick(p))); })))) : h('p', {}, 'Waiting for students. Open the class screen on your projector so they can scan the code.'),
         missing.length > 0 && h('p', { style: 'margin-top:16px' }, 'Not joined yet: ' + missing.join(', ')) || '',
         !lobby && ans > 0 ? h('div', {}, h('h2', {}, 'Hardest questions so far'), h('div', { className: 'scroll' }, h('table', {}, h('tbody', {}, g.questions.filter(q => q.n).sort((a, b) => a.ok / a.n - b.ok / b.n).slice(0, 5).map(q => h('tr', {}, h('td', { className: 'wrap' }, q.q), h('td', { className: 'n' }, `${q.ok} of ${q.n}`), h('td', { className: 'c' }, score(q.ok, q.n)))))))) : '');
       if (focused) { const f = [...body.querySelectorAll('[aria-label]')].find(x => x.getAttribute('aria-label') === focused); if (f) f.focus({ preventScroll: true }); }
@@ -4536,11 +4711,11 @@ async function setEdit(id) {
       if (n) { dirty = true; paste.value = ''; const f = box.firstElementChild; if (f && !f.read().q && !f.read().options.some(Boolean)) { f.remove(); number(); } }
       pasted.textContent = (n ? `Added ${n} ${n === 1 ? 'question' : 'questions'}. Save the set to keep them. ` : '') + (bad.length ? `Could not read row ${bad.join(', ')}. Check the columns and the correct letter.` : n ? '' : 'Nothing to add yet.');
     };
-    show(h('form', { oninput(e) { if (e.target !== paste) dirty = true; }, onsubmit: attempt(err, async () => { await call(id === 'new' ? 'POST' : 'PUT', 'sets' + (id === 'new' ? '' : '/' + id), { title: title.value, level: level.value, subject: subject.value, questions: [...box.children].map(c => c.read()) }); dirty = false; location.hash = '#/questions'; }) },
+    show(h('form', { oninput(e) { if (e.target !== paste) dirty = true; }, onsubmit: attempt(err, async () => { await call(id === 'new' ? 'POST' : 'PUT', 'sets' + (id === 'new' ? '' : '/' + id), { title: title.value, level: level.value, subject: subject.value, questions: [...box.children].map(c => c.read()) }); dirty = false; location.hash = '#/'; }) },
       h('h1', {}, id === 'new' ? 'New question set' : 'Edit question set'), h('div', { className: 'cols' }, h('label', {}, 'Title', title), h('label', {}, 'Level', level), h('label', {}, 'Subject', subject)),
       h('details', {}, h('summary', {}, 'Paste questions from Excel or Google Sheets'), h('p', {}, 'Copy rows with these columns: Question, A, B, C, D, Correct letter, Explanation, Topic. The last two can be blank.'), paste, pasted, h('button', { type: 'button', onclick: imp }, 'Add these rows')),
       box, h('div', {}, h('button', { type: 'button', onclick() { add(blank()); dirty = true; box.lastElementChild.querySelector('textarea').focus(); } }, 'Add a question')), err,
-      h('div', { className: 'row' }, h('button', { className: 'main' }, 'Save set'), h('a', { className: 'btn', href: '#/questions' }, 'Cancel'), id !== 'new' && h('button', { type: 'button', className: 'danger', onclick: async () => { if (await confirmBox('Delete this set?', 'Past results are kept. The questions cannot be brought back.', 'Delete')) attempt(err, async () => { await call('DELETE', 'sets/' + id); dirty = false; location.hash = '#/questions'; })(); } }, 'Delete set'))));
+      h('div', { className: 'row' }, h('button', { className: 'main' }, 'Save set'), h('a', { className: 'btn', href: '#/' }, 'Cancel'), id !== 'new' && h('button', { type: 'button', className: 'danger', onclick: async () => { if (await confirmBox('Delete this set?', 'Past results are kept. The questions cannot be brought back.', 'Delete')) attempt(err, async () => { await call('DELETE', 'sets/' + id); dirty = false; location.hash = '#/'; })(); } }, 'Delete set'))));
   };
 }
 // ---- Backup ----
@@ -4590,14 +4765,15 @@ function begin() {
   let ok = false; try { ok = sessionStorage.getItem('tt-open') === gate().hash; } catch {}
   if (ok) return enter();                                // a reload in the middle of a game carries straight on
   const pw = h('input', { type: 'password', inputMode: gate().letters ? 'text' : 'numeric', autocomplete: 'current-password', required: true }), err = h('div', { className: 'err', role: 'alert' }), go = h('button', { className: 'main' }, 'Enter');
-  show(h('form', { className: 'login', onsubmit: attempt(err, async () => {
+  const crew = h('div', { className: 'crew' }, [1, 0, 4].map(c => face({ char: c, name: '' }, 'xl')));
+  show(backdrop(), h('form', { className: 'login', onsubmit: attempt(err, async () => {
     const f = load('tt-tries', { n: 0, at: 0 }), left = f.n >= 5 ? Math.ceil((f.at + 30000 - Date.now()) / 1000) : 0;
     if (left > 0) throw new Bad(`Too many tries. Wait ${left} seconds.`);
     go.disabled = true; let good; try { good = await matches(pw.value.trim()); } finally { go.disabled = false; }
     if (!good) { keep('tt-tries', { n: f.n >= 5 ? 1 : f.n + 1, at: Date.now() }); pw.value = ''; pw.focus(); throw new Bad('That PIN is not right.'); }
     try { localStorage.removeItem('tt-tries'); } catch {} stayIn();
     enter();
-  }) }, h('h1', {}, 'Teacher sign-in'), h('label', {}, 'Admin PIN', pw), err, h('div', { className: 'row' }, go, h('a', { className: 'btn', href: SITE }, 'I’m a student'))));
+  }) }, crew, h('h1', {}, 'Welcome back!'), h('p', { className: 'sub' }, 'Teacher sign-in'), h('label', {}, 'Admin PIN', pw), err, h('div', { className: 'row' }, go, h('a', { className: 'btn', href: SITE }, 'I’m a student'))));
   pw.focus();
 }
 async function lockUp() {
