@@ -85,6 +85,15 @@ main:has(.scenery){justify-content:flex-start;padding-top:max(20px,8vh)}main:has
 .h-result{position:absolute;top:15%;left:240px;right:240px;display:flex;flex-direction:column;align-items:center;gap:9px;text-align:center;z-index:2;animation:pop .35s cubic-bezier(.2,1.6,.4,1)}.h-result>b{font-size:clamp(58px,9vw,112px);line-height:.95;font-weight:900;color:#ffe25a;-webkit-text-stroke:12px #14202e;paint-order:stroke fill}.h-result>b.minus{color:#ff9d8c}.h-result>span{font-size:clamp(21px,2.800vw,32px);font-weight:900;color:#fff;-webkit-text-stroke:7px #14202e;paint-order:stroke fill}.h-result em{font-style:normal;font-weight:800;background:#ff6b4a;border:3px solid #14202e;border-radius:12px;padding:3px 13px;color:#14202e}.h-relic{display:flex;gap:12px;align-items:center;background:#fff;border:4px solid #14202e;border-radius:20px;padding:6px 20px 6px 10px;color:#14202e;text-align:left}.h-relic canvas{width:74px;height:74px}.h-relic b{display:block;font-size:21px}.h-relic span{font-weight:700}.h-result .go{margin-top:4px}
 .h-target{position:absolute;inset:0;z-index:4;background:rgba(14,40,66,.78);overflow:auto;touch-action:pan-y;padding:84px 24px 20px;display:flex;flex-direction:column;gap:16px;align-items:center}.h-target .names{max-width:980px}.h-target .names button{border:3.500px solid #14202e;box-shadow:0 4px 0 #14202e}
 @media(max-height:560px){.h-side{top:52px}.h-relics canvas{width:21px;height:21px}.h-board{top:52px;width:158px;font-size:13px;padding:4px 6px}.h-board small{font-size:12.500px}.h-map{font-size:13px}.h-dots i{width:16px;height:8px}.h-streak{font-size:13px;padding:2px 9px}.h-panel{padding-top:50px}.h-chests button span{margin-bottom:132px;padding:3px 9px}.h-chests button b{font-size:17px}.h-chests small{font-size:12.500px}.h-result{left:170px;right:170px;gap:3px;top:11%}.h-result .go{padding:7px 20px;font-size:17px}.h-relic canvas{width:42px;height:42px}.h-relic b{font-size:16px}.h-chests h2{top:15%;left:175px;right:200px;font-size:26px}.h-side{top:62px}.h-chests button{width:23%}}
+.f-coins{background:var(--gold)!important}.c-top .f-bag{background:#fff}.f-bag b{margin-right:4px}
+.f-stick{position:absolute;left:24px;bottom:24px;width:176px;height:176px;border-radius:50%;background:rgba(20,32,46,.42);border:4px solid rgba(255,255,255,.85);touch-action:none;display:grid;place-items:center}.f-stick i{width:76px;height:76px;border-radius:50%;background:#fff;border:4px solid #14202e;pointer-events:none}
+.f-act{background:#ff6b4a;border-color:#14202e;color:#14202e;font-size:29px;font-weight:900;user-select:none}.f-act.idle{opacity:.3}.f-act.bite{background:#ffe25a;animation:need .16s infinite alternate}
+.f-bookbtn{position:absolute;top:142px;right:16px;background:#fff;color:#14202e;border:3.500px solid #14202e;box-shadow:0 4px 0 #14202e;border-radius:15px;padding:8px 15px;font-weight:800;font-size:17px}
+.f-catch{position:absolute;top:76px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:#fff;border:4px solid #14202e;border-radius:22px;padding:6px 22px 8px 12px;color:#14202e;z-index:3;animation:land .4s cubic-bezier(.2,1.6,.4,1);pointer-events:none}.f-catch[hidden]{display:none}@keyframes land{from{transform:translateX(-50%) scale(.5)}}.f-catch canvas{width:150px;height:105px}.f-catch b{display:block;font-size:25px;font-weight:900;line-height:1.15}.f-catch span{font-weight:700}.f-catch em{display:block;font-style:normal;font-weight:800;color:#1f7a33}.f-catch small{display:inline-block;font-weight:800;font-size:14px;border-radius:8px;padding:1px 9px;background:#dfe8ee}.f-catch .r2{background:#bdebc2}.f-catch .r3{background:#c9d8ff}.f-catch .r4{background:#ffd76a}
+.f-sheet{position:absolute;inset:0;background:rgba(14,40,66,.6);z-index:4;overflow:auto;touch-action:pan-y;padding:16px;display:flex}.f-sheet[hidden]{display:none}.f-box{margin:auto;width:100%;max-width:980px;background:#eaf6fb;border:4px solid #14202e;border-radius:26px;padding:16px 20px 22px;color:#14202e;text-align:left}.f-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:14px}.f-head h2{color:#14202e;font-size:32px;font-weight:900;margin:0;text-align:left}.f-head p{color:#14202e;margin:0;font-size:17px;font-weight:600;text-align:left}.f-head .go{padding:9px 24px;font-size:20px}
+.f-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.f-cards>div{background:#fff;border:3.500px solid #14202e;border-radius:20px;padding:12px;display:grid;justify-items:center;gap:4px;text-align:center;align-content:start}.f-cards canvas{width:120px;height:78px;object-fit:contain}.f-cards b{font-size:21px;font-weight:900}.f-cards span{font-weight:700}.f-cards small{font-size:15px;font-weight:600;color:#3d5564}.f-cards .go{margin-top:6px;padding:9px 14px;font-size:18px;width:100%}.f-cards .go:disabled{background:#dfe8ee;opacity:1;color:#4b626f;box-shadow:none}.f-cards i{font-style:normal;font-weight:800;padding:11px 0;color:#1f7a33}.f-cards .far{background:#dbe8ef}
+.f-box h3{margin:14px 0 6px;font-size:18px;font-weight:900}.f-book{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}.f-book div{background:#d9e6ed;border-radius:14px;padding:6px 4px;display:grid;justify-items:center;text-align:center}.f-book .got{background:#fff;box-shadow:inset 0 0 0 3px #14202e}.f-book canvas{width:86px;height:60px}.f-book b{font-size:14px;font-weight:800;line-height:1.15}.f-book small{font-size:13px;font-weight:600;color:#3d5564}
+@media(max-height:560px){.f-stick{width:124px;height:124px;left:14px;bottom:12px}.f-stick i{width:54px;height:54px}.f-bookbtn{top:102px;font-size:14px;padding:5px 11px}.f-act{font-size:21px}.f-catch{top:50px;padding:2px 14px 4px 8px}.f-catch canvas{width:100px;height:70px}.f-catch b{font-size:18px}.f-catch span,.f-catch em{font-size:14px}.f-head h2{font-size:22px}.f-head p{font-size:14px}.f-head{margin-bottom:8px}.f-box{padding:10px 14px}.f-cards{gap:8px}.f-cards>div{padding:6px}.f-cards canvas{width:78px;height:50px}.f-cards b{font-size:16px}.f-cards small,.f-cards span{font-size:13px}.f-cards .go{font-size:15px;padding:6px}}
 </style>
 <style data-view="teacher">
 .gain{display:flex;align-items:center;gap:12px;margin-bottom:14px}.gain select{width:auto}
@@ -95,7 +104,7 @@ main:has(.scenery){justify-content:flex-start;padding-top:max(20px,8vh)}main:has
 .watch{min-width:0}.watch .w-pick{flex-wrap:nowrap;margin-bottom:12px}.w-pick button{font-size:22px;line-height:1;padding:7px 16px 10px}.w-view{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#0b6b75;border:3px solid #14202e}.w-view canvas{width:100%;height:100%;display:block}.w-hint{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#fff;gap:4px;padding:20px}.w-hint b{font-size:22px}
 .w-info{padding-top:12px}.w-info p{margin:10px 0 0;color:var(--ink)}.w-name{font-size:21px}.w-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:10px 0}.w-stats div{font-size:13px;color:var(--soft)}.w-stats b{display:block;font-size:21px;color:var(--ink);line-height:1.2;font-variant-numeric:tabular-nums}
 @media(max-width:860px){.climbboard{grid-template-columns:1fr}.bands{height:440px}.watch{order:-1}}@media(max-width:520px){.w-stats{grid-template-columns:1fr 1fr}}
-.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.mode{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer}.mode:has(:checked){border-color:var(--sea);background:var(--wash)}.mode b{display:block}.mode small{font-weight:400;color:var(--soft)}
+.bands.sea{background:linear-gradient(to top,#8fd9ee 16.67%,#a5dcc0 0 33.33%,#a6f0ec 0 50%,#a9bcec 0 66.67%,#e2f3fc 0 83.33%,#d6b8f5 0)}.modes{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}.mode{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer}.mode:has(:checked){border-color:var(--sea);background:var(--wash)}.mode b{display:block}.mode small{font-weight:400;color:var(--soft)}
 :root{--ink:#0d2f3a;--soft:#4b6670;--line:#d3e0e2;--sea:#0b6b75;--gold:#ffc83d;--wash:#eef5f5;--good:#17764a;--goodbg:#d5efdf;--bad:#a83224;--badbg:#fbdfda;--mid:#7a5300;--midbg:#ffeebf;
 font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);line-height:1.45}
 *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#fff;font-size:16px}
@@ -2936,12 +2945,66 @@ const shuffle = a => {
 const WRONG_WAIT = 2500;   // ms a student must look at the explanation after a wrong answer
 const MAX_PLAYERS = 80;
 
+// ================= Fishing Bay: places, fish and prices =================
+const MODES = { climb: ['Cloud Climb', ' m'], chest: ['Treasure Hunt', ' gold'], fish: ['Fishing Bay', ' coins'] };
+const modeName = m => (MODES[m] || MODES.chest)[0], unitOf = m => (MODES[m] || MODES.chest)[1];
+const BAY = {
+  W: 1800, H: 1300, REACH: 210, NEAR: 135,
+  // Five fish in each place, from common to legendary.
+  FISH: ['Anchovy', 'Tilapia', 'Catfish', 'Snakehead', 'Golden Arowana', 'Mudskipper', 'Archerfish', 'Tiger Prawn', 'Mud Crab', 'Giant Grouper', 'Damselfish', 'Clownfish', 'Butterflyfish', 'Pufferfish', 'Rainbow Parrotfish',
+    'Squid', 'Lanternfish', 'Moon Jellyfish', 'Moray Eel', 'Swordfish', 'Herring', 'Cod', 'Snow Crab', 'Arctic Char', 'King Salmon', 'Lava Carp', 'Crystal Koi', 'Ghost Ray', 'Star Puffer', 'Noodle Dragon'],
+  RARE: ['Common', 'Common', 'Uncommon', 'Rare', 'Legendary'], WORTH: [5, 8, 14, 30, 90], RICH: [1, 2.2, 4.5, 9, 17, 32], FARE: [0, 80, 280, 750, 1700, 3800],
+  // How often each kind bites. Better rods, quick hands and golden water move you down the table.
+  ODDS: [[48, 28, 16, 7, 1], [38, 30, 20, 10, 2], [28, 29, 25, 14, 4], [18, 26, 29, 20, 7], [10, 22, 32, 26, 10], [6, 16, 32, 32, 14]],
+  KIT: [
+    { name: 'Fishing rod', note: 'Rare fish bite more often', cost: [80, 500, 2500], levels: ['Bamboo rod', 'Steel rod', 'Pro rod', 'Star rod'] },
+    { name: 'Fish bag', note: 'Carry more fish before selling', cost: [40, 250, 1200], levels: ['Holds 6', 'Holds 10', 'Holds 16', 'Holds 25'], size: [6, 10, 16, 25] },
+    { name: 'Shoes', note: 'Run faster', cost: [60, 600], levels: ['Slippers', 'Sneakers', 'Rocket shoes'], speed: [235, 300, 370] }],
+  worth(f) { const n = f % 100; return Math.round(this.WORTH[n % 5] * this.RICH[Math.floor(n / 5)]) * (f >= 100 ? 3 : 1); },
+  pick(place, luck, roll) {                              // roll is 0 to 1
+    const a = Math.min(4, Math.floor(luck)), f = Math.min(1, luck - a), w = this.ODDS[a].map((x, i) => x + (this.ODDS[a + 1][i] - x) * f); let n = roll * 100, i = 0;
+    while (i < 4 && n >= w[i]) n -= w[i++]; return place * 5 + i;
+  },
+  turn: () => Math.floor(Date.now() / 30000),
+  hot: (turn, place) => (turn * 2 + place) % 5,          // which spot has golden water; it moves every 30 seconds
+  PLACES: [
+    { name: 'Kampong Jetty', land: [['e', 800, 640, 520, 330], ['e', 1150, 480, 330, 230]], piers: [[760, 860, 90, 310], [1360, 470, 320, 84]], spots: [[640, 1110], [970, 1100], [1590, 670], [1570, 340], [165, 640]], market: [700, 540], shop: [1010, 440], boat: [1760, 512], start: [820, 700] },
+    { name: 'Mangrove Creek', land: [['e', 480, 450, 330, 250], ['e', 1250, 800, 400, 300]], piers: [[700, 500, 370, 84], [980, 500, 84, 190]], spots: [[700, 850], [440, 800], [980, 340], [1590, 480], [1250, 1195]], market: [440, 430], shop: [1230, 720], boat: [1735, 830], start: [1300, 900] },
+    { name: 'Coral Lagoon', land: [['r', 300, 200, 1200, 220], ['r', 300, 880, 1200, 220], ['r', 300, 200, 230, 900], ['r', 1270, 200, 230, 900]], piers: [[860, 390, 84, 270]], spots: [[710, 640], [1095, 640], [900, 795], [170, 620], [1630, 420]], market: [620, 320], shop: [1180, 320], boat: [1590, 940], start: [900, 340] },
+    { name: 'Night Harbour', land: [['r', 250, 250, 900, 500], ['r', 900, 620, 650, 330]], piers: [[380, 700, 90, 360], [620, 700, 90, 360], [1200, 900, 90, 280]], spots: [[250, 1000], [545, 985], [825, 1000], [1075, 1120], [1425, 1090]], market: [520, 440], shop: [900, 430], boat: [1645, 790], start: [710, 560] },
+    { name: 'Frosty Fjord', land: [['e', 420, 800, 300, 260], ['e', 900, 480, 340, 240], ['e', 1380, 820, 310, 260]], piers: [[600, 540, 84, 270], [1120, 540, 84, 290]], spots: [[900, 850], [420, 1165], [1380, 1185], [470, 390], [1345, 390]], market: [880, 420], shop: [400, 760], boat: [1755, 820], start: [950, 540] },
+    { name: 'Star Volcano', land: [['e', 900, 650, 620, 430]], holes: [['e', 900, 680, 220, 150]], piers: [], spots: [[900, 690], [175, 650], [900, 1185], [1480, 1010], [1440, 270]], market: [600, 480], shop: [1210, 480], boat: [1610, 650], start: [900, 940] }]
+};
+BAY.PLACES.forEach((p, n) => {                           // scatter each place's trees and trimmings the same way every time
+  let seed = 77 + n * 131; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, keep = [p.market, p.shop, p.start]; p.props = [];
+  for (let i = 0; i < 900 && p.props.length < 17; i++) {
+    const x = 80 + rnd() * 1640, y = 80 + rnd() * 1140; if (!bayDry(p, x, y, 58)) continue;
+    if (p.piers.some(q => x > q[0] - 70 && x < q[0] + q[2] + 70 && y > q[1] - 60 && y < q[1] + q[3] + 90) || keep.some(q => Math.hypot(x - q[0], (y - q[1]) * 1.2) < 175) || p.props.some(q => Math.hypot(x - q[1], y - q[2]) < 105)) continue;
+    p.props.push([p.props.length % 3, x, y]);
+  }
+  p.solid = [[...p.market, 84, 34], [...p.shop, 84, 34], ...p.props.filter(q => !q[0]).map(q => [q[1], q[2], 26, 15])];
+});
+function bayDry(p, x, y, edge) {                         // on land, at least this far from the water
+  const inside = ([k, a, b, c, d], e) => k === 'e' ? ((x - a) / (c - e)) ** 2 + ((y - b) / (d - e)) ** 2 < 1 : x > a + e && x < a + c - e && y > b + e && y < b + d - e;
+  return p.land.some(s => inside(s, edge)) && !(p.holes || []).some(s => inside(s, -edge));
+}
+function bayFree(p, x, y) {
+  if (!bayDry(p, x, y, 16) && !p.piers.some(q => x > q[0] + 10 && x < q[0] + q[2] - 10 && y > q[1] + 6 && y < q[1] + q[3] - 8)) return false;
+  return !p.solid.some(q => ((x - q[0]) / q[2]) ** 2 + ((y - q[1]) / q[3]) ** 2 < 1);
+}
+function bayWalk(p, me, dx, dy, far) {                   // walk, sliding along anything in the way
+  for (const a of [0, .5, -.5, 1, -1, 1.4, -1.4]) { const c = Math.cos(a), s = Math.sin(a), x = me.x + (dx * c - dy * s) * far * c, y = me.y + (dx * s + dy * c) * far * c; if (bayFree(p, x, y)) { me.x = x; me.y = y; return true; } }
+  return false;
+}
+
 class Game {
+  static baits(n) { return Math.max(1, Math.min(10, Math.round(Number(n)))) || 3; }     // bait for each correct answer in Fishing Bay
   static energy(n) { return Math.max(100, Math.min(1000, Math.round(Number(n) / 100) * 100)) || 100; }     // 100, 200 ... 1000
-  constructor({ code, set, minutes, stealing, cls, onChange, mode, gain, tough }) {
+  constructor({ code, set, minutes, stealing, cls, onChange, mode, gain, tough, bait }) {
     this.tough = [0, 1, 2].includes(tough) ? tough : 1;
     this.gain = Game.energy(gain);
-    this.mode = mode === 'climb' ? 'climb' : 'chest';
+    this.mode = MODES[mode] ? mode : 'chest';
+    this.bait = Game.baits(bait);
     this.id = Date.now().toString(36) + '-' + rid(4);
     this.code = code;
     this.title = set.title;
@@ -2993,9 +3056,11 @@ class Game {
     const p = {
       id: rid(6), token: rid(18), name, gold: 0, streak: 0, bestStreak: 0,
       char: -1, isle: 0, digs: 0, shield: 0, relics: 0,   // Treasure Hunt
+      bait: 0, coins: 0, sold: 0, bag: [], kit: [0, 0, 0], place: 0, boats: 0, book: [], casts: 0, caught: null, castAt: 0, spot: -1,   // Fishing Bay; gold holds the coins earned
       earned: 0, used: 0, px: CLIMB.START - 10 + this.players.size % 8 * 40, py: 0, top: 0, bonus: 0, posAt: Date.now(),   // Cloud Climb; gold holds the height in metres
       phase: 'wait', key: 0, queue: [], last: -1, answers: [], lastAt: Date.now(), send: null, note: ''
     };
+    if (this.mode === 'fish') { p.px = BAY.PLACES[0].start[0] - 60 + this.players.size % 5 * 30; p.py = BAY.PLACES[0].start[1] - 20 + this.players.size % 3 * 24; }
     this.players.set(p.id, p);
     if (this.state !== 'lobby') this.nextQuestion(p);
     this.touch();
@@ -3062,7 +3127,8 @@ class Game {
   act(p, m) {
     if (m.t === 'char') { if (this.state !== 'ended' && Number.isInteger(m.c) && m.c >= 0 && m.c < Art.CHARS.length) { p.char = m.c; this.touch(); this.sendTo(p); } return; }
     if (this.state !== 'playing') return;
-    if (m.t === 'pos') return this.climbed(p, m);
+    if (m.t === 'pos') return this.mode === 'fish' ? this.walked(p, m) : this.climbed(p, m);
+    if (this.mode === 'fish' && ['cast', 'sell', 'buy', 'sail'].includes(m.t)) { p.lastAt = Date.now(); this[m.t](p, m); this.touch(); return this.sendTo(p); }
     // Every screen has a key. A late or repeated tap from an older screen is ignored.
     if (m.key !== p.key) return this.sendTo(p);
     p.lastAt = Date.now();
@@ -3088,6 +3154,7 @@ class Game {
         if (p.top >= CLIMB_TOP) { p.bonus += 10; this.height(p); }     // at the summit, answers keep adding height
         return this.nextQuestion(p);
       }
+      if (this.mode === 'fish') { p.bait += this.bait + (p.streak >= 5 ? 2 : p.streak >= 3 ? 1 : 0); return this.nextQuestion(p); }     // a streak brings extra bait
       p.chests = shuffle(['safe', 'lucky', 'wild']);
       this.setPhase(p, 'chest');
     } else {
@@ -3110,6 +3177,27 @@ class Game {
     const stage = Math.floor((p.top + 1) / CLIMB.STAGE);
     if (stage > before) this.say(stage >= CAMPS.length - 1 ? `${p.name} reached the ${CAMPS[stage]}!` : `${p.name} reached level ${stage + 1}: ${CAMPS[stage]}`);
     this.touch();
+  }
+
+  // ---- Fishing Bay ----
+  walked(p, m) {
+    if (![m.x, m.y].every(Number.isFinite) || m.z !== p.place) return;
+    p.px = Math.max(0, Math.min(BAY.W, m.x)); p.py = Math.max(0, Math.min(BAY.H, m.y)); p.ask = m.ask ? 1 : 0; p.spot = [0, 1, 2, 3, 4].includes(m.s) ? m.s : -1; p.lastAt = Date.now(); this.touch();
+  }
+  earn(p, n) { p.coins += n; p.gold += n; }
+  cast(p, m) {                                           // one bait, one fish; m.n stops a repeated tap from counting twice
+    const now = Date.now(); if (m.n !== p.casts || p.bait < 1 || p.bag.length >= BAY.KIT[1].size[p.kit[1]] || now - p.castAt < 700 || ![0, 1, 2, 3, 4].includes(m.s)) return;
+    const luck = p.kit[0] + (m.quick ? .5 : 0) + (m.s === BAY.hot(BAY.turn(), p.place) ? 1 : 0), n = BAY.pick(p.place, luck, rand(1e6) / 1e6), f = n + (rand(20) ? 0 : 100);
+    p.bait--; p.casts++; p.castAt = now; p.bag.push(f); p.caught = { f, first: 0 }; p.spot = -1;
+    if (!p.book.includes(n)) { p.book.push(n); p.caught.first = BAY.worth(n); this.earn(p, p.caught.first); if (p.book.length === 30) this.say(`${p.name} filled the whole fish book!`); }
+    if (n % 5 === 4 || (f >= 100 && n % 5 > 1)) this.say(`${p.name} caught a ${f >= 100 ? 'golden ' : ''}${BAY.FISH[n]}!`);
+  }
+  sell(p) { const n = p.bag.reduce((a, f) => a + BAY.worth(f), 0); p.bag = []; p.sold += n; this.earn(p, n); }
+  buy(p, m) { const k = BAY.KIT[m.i], cost = k && k.cost[p.kit[m.i]]; if (!cost || m.l !== p.kit[m.i] + 1 || p.coins < cost) return; p.coins -= cost; p.kit[m.i]++; }
+  sail(p, m) {
+    if (!Number.isInteger(m.to) || m.to < 0 || m.to > 5 || m.to === p.place || m.to > p.boats + 1) return;
+    if (m.to > p.boats) { if (p.coins < BAY.FARE[m.to]) return; p.coins -= BAY.FARE[m.to]; p.boats = m.to; this.say(`${p.name} sailed to ${BAY.PLACES[m.to].name}`); }
+    p.place = m.to; [p.px, p.py] = BAY.PLACES[p.place].start; p.spot = -1;
   }
 
   // What is inside. Safe always pays; lucky pays more but can leak; wild can win big, rob someone or bite back.
@@ -3184,6 +3272,7 @@ class Game {
     }
     if (this.state === 'lobby') return v;
     if (this.mode === 'chest') Object.assign(v, { isle: p.isle, digs: p.digs, shield: p.shield, relics: p.relics, ...this.standing(p) }, p.phase === 'question' || p.phase === 'wrong' ? {} : { chests: p.chests, opened: p.opened });
+    if (this.mode === 'fish') Object.assign(v, { code: this.code, gainBait: this.bait, bait: p.bait, coins: p.coins, sold: p.sold, bag: p.bag, kit: p.kit, place: p.place, boats: p.boats, book: p.book, casts: p.casts, caught: p.caught, px: p.px, py: p.py, hot: BAY.turn(), ...this.standing(p) });
     if (this.mode === 'climb') Object.assign(v, { code: this.code, earned: p.earned, used: p.used, px: p.px, py: p.py, top: p.top });
     const q = this.questions[p.qi];
     if (p.phase === 'question') { v.q = q.q; v.topic = q.topic; v.options = p.order.map(i => q.options[i]); }
@@ -3199,7 +3288,7 @@ class Game {
   hostView() {
     const now = Date.now();
     return {
-      t: 'host', mode: this.mode, gain: this.gain, tough: this.tough, id: this.id, code: this.code, state: this.state, title: this.title, className: this.className,
+      t: 'host', mode: this.mode, gain: this.gain, bait: this.bait, tough: this.tough, id: this.id, code: this.code, state: this.state, title: this.title, className: this.className,
       left: this.timeLeft(), total: this.questions.length, feed: this.feed.map(f => f.text), roster: this.roster,
       players: this.ranked().map(p => {
         const latest = new Map(p.answers.map(a => [a.q, a.ok]));
@@ -3208,6 +3297,7 @@ class Game {
           answered: p.answers.length, correct: p.answers.filter(a => a.ok).length,
           mastered: [...latest.values()].filter(Boolean).length,
           ...(this.mode === 'climb' && { px: p.px, py: p.py, top: p.top, earned: p.earned, used: p.used, ask: p.ask, phase: p.phase, q: this.state === 'playing' && this.questions[p.qi] ? this.questions[p.qi].q : '' }),
+          ...(this.mode === 'fish' && { place: p.place, boats: p.boats, bait: p.bait, bagged: p.bag.length, book: p.book.length, spot: p.spot, ask: p.ask, phase: p.phase, q: this.state === 'playing' && this.questions[p.qi] ? this.questions[p.qi].q : '' }),
           ...(this.mode === 'chest' && { isle: p.isle, relics: p.relics }),
           recent: p.answers.slice(-8).map(a => a.ok ? 1 : 0), idle: Math.round((now - p.lastAt) / 1000)
         };
@@ -3383,7 +3473,7 @@ function classLink({ open, message, status }) {
       const onNet = s => { if (s.val() === false) lost(); };
       const me = seat = {
         ready: false,
-        send(o) { quiet(outbox.child('q').push(JSON.stringify(o))); },
+        send(o) { quiet(outbox.child('q').push().set(JSON.stringify(o))); },
         leave() { inbox.off(); hi.off(); net.off('value', onNet); quiet(outbox.onDisconnect().cancel()); quiet(outbox.remove()); quiet(inbox.remove()); }
       };
       net.on('value', onNet);
@@ -3458,9 +3548,14 @@ const Host = (() => {
     if (at.length < 2) return;
     all.forEach((p, i) => { if (!p.send) return; if (p.whoKey !== key) { p.whoKey = key; p.send({ t: 'who', list: who }); } p.send({ t: 'pals', list: at.filter(x => x[0] !== i) }); });
   }, 800);
+  setInterval(() => {                       // Fishing Bay: classmates in the same place, and where the golden water is
+    if (!game || game.mode !== 'fish' || game.state !== 'playing') return;
+    const all = [...game.players.values()], who = all.map(p => [p.id, p.name, charOf(p)]), key = JSON.stringify(who), at = all.map((p, i) => p.send && [i, Math.round(p.px), Math.round(p.py), p.ask ? 1 : 0, p.place, p.spot]).filter(Boolean), hot = BAY.turn();
+    all.forEach((p, i) => { if (!p.send) return; if (p.whoKey !== key) { p.whoKey = key; p.palKey = ''; p.send({ t: 'who', list: who }); } const list = at.filter(x => x[0] !== i && x[4] === p.place), k = hot + JSON.stringify(list); if (p.palKey !== k) { p.palKey = k; p.send({ t: 'pals', list, hot }); } });
+  }, 800);
   const lastRank = new Map();
   setInterval(() => {                       // keep every treasure hunter's leaderboard fresh
-    if (!game || game.mode !== 'chest' || game.state !== 'playing') return;
+    if (!game || !['chest', 'fish'].includes(game.mode) || game.state !== 'playing') return;
     for (const p of game.players.values()) { if (!p.send) continue; const st = game.standing(p), key = JSON.stringify(st) + p.key; if (lastRank.get(p.id) !== key) { lastRank.set(p.id, key); p.send({ t: 'ranks', ...st }); } }
   }, 2500);
   addEventListener('pagehide', snapshot);
@@ -3566,7 +3661,7 @@ const Host = (() => {
     if (!game) return;
     if (['start', 'pause', 'resume', 'end'].includes(m.t)) game[m.t]();
     if (m.t === 'remove') { const p = game.players.get(m.id); if (!p) return; game.players.delete(p.id); if (p.send) { p.send({ t: 'removed' }); p.close(); } game.touch(); }
-    if (m.t === 'gain') { game.gain = Game.energy(m.n); game.touch(); game.sendAll(); }
+    if (m.t === 'gain') { if (game.mode === 'fish') game.bait = Game.baits(m.n); else game.gain = Game.energy(m.n); game.touch(); game.sendAll(); }
     if (m.t === 'watch') {                  // the watched student reports more often, so the teacher sees smooth movement
       const old = game.players.get(watching); watching = m.id; const p = game.players.get(m.id);
       if (old && old.send) old.send({ t: 'watch', on: false }); if (p && p.send) p.send({ t: 'watch', on: true });
@@ -3593,7 +3688,7 @@ const Host = (() => {
       const set = get(sets(), body.setId, 'Question set'), cls = body.classId ? get(classes(), body.classId, 'Class') : null;
       for (let i = 0; i < 4; i++) {
         if (link) { link.close(); link = null; }
-        const g = game = new Game({ code: String(100000 + rand(900000)), set, cls, minutes: body.minutes, stealing: body.stealing, mode: body.mode, gain: body.gain, tough: body.tough, onChange: changed });
+        const g = game = new Game({ code: String(100000 + rand(900000)), set, cls, minutes: body.minutes, stealing: body.stealing, mode: body.mode, gain: body.gain, tough: body.tough, bait: body.bait, onChange: changed });
         try { await listen(g, true); dirty = true; return { code: g.code }; }
         catch (e) { game = null; link = null; if (e.message !== 'refused') throw e; }
       }
@@ -3878,7 +3973,103 @@ const Art = (() => {
     const img = ground(0, 2); for (let x = 0; x < W; x += 240) ctx.drawImage(img, x, G - 4, 240.600, 78); flat('#8f5a38', 0, G + 68, W, 80);
     CHARS.forEach((c, i) => { const x = (i * 128 + t * 74) % (CHARS.length * 128 > W + 160 ? CHARS.length * 128 : W + 160) - 80, hop = Math.max(0, Math.sin(t * 2.100 + i * 1.900)) ** 6 * 58; hero(ctx, { x, y: G - hop, look: i, t: t + i, seed: i * .7, sq: hop > 3 ? 1.080 : 1, lift: hop / 60, vx: 220, run: hop < 3, air: hop >= 3, face: 1, name: '' }); });
   }
-  return { isle, ISLES, trunk, coin, relic, shieldArt, street, get, cracks, ground, hero, badge, CHARS, cloud, arrow, sign, lantern, star, PAD, INK, names: Object.keys(DRAW) };
+  // ---- Fishing Bay: thirty fish, six waters, the market, shop and boat ----
+  const body = (rx, ry, c, o = {}) => {                  // a fish facing right, around 0,0
+    const wag = Math.sin(o.t * 6) * 5, tl = o.tail || c; poly([[-rx + 6, 0], [-rx - rx * .5, -ry * .95 + wag], [-rx - rx * .32, wag * .6], [-rx - rx * .5, ry * .95 + wag]], tl, 3.5);
+    if (!o.flat) { curve(`M${-rx * .5} ${-ry * .7}Q${-rx * .1} ${-ry * (o.fin || 1.65)} ${rx * .42} ${-ry * .8}Z`, tl, 3.5); curve(`M${-rx * .1} ${ry * .7}Q${-rx * .2} ${ry * 1.5} ${-rx * .5} ${ry * 1.25}L${-rx * .42} ${ry * .7}Z`, tl, 3.5); }
+    const P = `M${rx} 0Q${rx * .62} ${-ry * 1.08} 0 ${-ry}Q${-rx * .72} ${-ry * .82} ${-rx} 0Q${-rx * .72} ${ry * .82} 0 ${ry}Q${rx * .62} ${ry * 1.08} ${rx} 0Z`;
+    curve(P, c, 0); g.save(); g.clip(new Path2D(P)); if (o.belly) oval(rx * .1, ry * .95, rx * 1.05, ry * .8, o.belly, 0); if (o.art) o.art(); shine(-rx * .4, -ry * .74, rx * .8, ry * .2, 3, .4); g.restore(); curve(P, null, 3.8);
+    const ex = o.ex || rx * .58; if (!o.noeye) { oval(ex, -ry * .2, 5.4, 5.4, '#fff', 2.4); oval(ex + 1.4, -ry * .2, 2.6, 2.6, INK, 0); } seg([[rx - 3, ry * .22], [rx * .74, ry * .36]], 2.6); oval(rx * .08, ry * .2, rx * .17, ry * .2, tl, 2.6, .5);
+  };
+  const bars = (c, xs, w, h = 60) => { for (const x of xs) box(x - w / 2, -h / 2, w, h, 0, c, 0); }, dots = (c, n, r, rx, ry) => { for (let i = 0; i < n; i++) oval(Math.sin(i * 2.4) * rx * .7, Math.cos(i * 3.7) * ry * .7, r, r, c, 0); };
+  const crab = (c, d, t) => { for (const s of [-1, 1]) { for (let i = 0; i < 3; i++) seg([[s * 20, 6 + i * 5], [s * (38 + i * 2), 2 + i * 9], [s * (42 - i * 3), 16 + i * 6]], 7), seg([[s * 20, 6 + i * 5], [s * (38 + i * 2), 2 + i * 9], [s * (42 - i * 3), 16 + i * 6]], 3, d); const k = Math.sin(t * 4 + s) * 3; seg([[s * 22, -4], [s * 38, -18 + k]], 10); seg([[s * 22, -4], [s * 38, -18 + k]], 5, c); curve(`M${s * 34} ${-16 + k}Q${s * 26} ${-38 + k} ${s * 42} ${-42 + k}L${s * 42} ${-30 + k}L${s * 52} ${-38 + k}Q${s * 56} ${-18 + k} ${s * 34} ${-16 + k}Z`, c, 3.5); } oval(0, 4, 30, 20, c, 4); shine(-16, -9, 26, 5, 3, .4); for (const s of [-8, 8]) { seg([[s, -14], [s, -22]], 4); oval(s, -25, 5.5, 5.5, '#fff', 2.4); oval(s + 1, -25, 2.5, 2.5, INK, 0); } g.beginPath(); g.arc(0, 6, 7, .3, 2.8); line(2.8); g.stroke(); };
+  const FISHES = [
+    t => body(33, 9, '#8fb3cb', { belly: '#f1f8fb', t, art: () => seg([[-30, -1], [30, -1]], 3, '#dfeef6') }),
+    t => body(33, 20, '#8f9f98', { belly: '#dfe6d4', t, art: () => bars('rgba(60,75,72,.45)', [-18, -5, 8], 5) }),
+    t => { body(38, 15, '#777a8c', { belly: '#d8d3de', t }); for (const [a, b] of [[-8, -16], [6, 12], [10, 22]]) { g.beginPath(); g.moveTo(34, 4); g.quadraticCurveTo(46, a, 56, b); line(2.8); g.stroke(); } },
+    t => body(44, 13, '#7a6442', { belly: '#dfcf9f', t, fin: 2.1, art: () => { for (let i = 0; i < 6; i++) oval(-30 + i * 12, -3 + i % 2 * 3, 6, 5, '#40341f', 0); } }),
+    t => { body(45, 17, '#ffc02e', { belly: '#ffe48a', tail: '#ff9a2b', t, art: () => { for (let y = -1; y < 3; y++) for (let i = 0; i < 7; i++) { g.beginPath(); g.arc(-34 + i * 10 + y % 2 * 5, y * 9 - 4, 5.5, -1.4, 1.4); line(2, '#cc7d12'); g.stroke(); } } }); for (const b of [18, 8]) { g.beginPath(); g.moveTo(43, 3); g.quadraticCurveTo(54, 4, 57, b); line(2.8); g.stroke(); } },
+    t => { curve('M-22 -8Q-10 -36 12 -10Z', '#5fc0dd', 3.5); body(35, 12, '#94794f', { belly: '#d9c79b', t, flat: 1, noeye: 1, art: () => dots('#6fd0ea', 9, 2.6, 34, 10) }); for (const x of [16, 28]) { oval(x, -13, 7.5, 7.5, '#94794f', 3); oval(x + 1, -14, 4.4, 4.4, '#fff', 0); oval(x + 2, -14, 2.4, 2.4, INK, 0); } },
+    t => body(34, 17, '#eef2f2', { belly: '#fff', tail: '#c9b13c', t, art: () => bars('#27303c', [-22, -8, 6], 8, 26) }),
+    t => { for (let i = 0; i < 4; i++) seg([[-12 + i * 9, 8], [-16 + i * 9, 22]], 3.4, '#8a3f2a'); poly([[-34, 14], [-54, 6 + Math.sin(t * 5) * 3], [-52, 22], [-44, 26]], '#ff9a6a', 3.5); curve('M36 -8Q10 -26 -14 -12Q-36 0 -38 20Q-24 20 -14 10Q8 12 36 -2Z', '#f08a5c', 4); for (const x of [-24, -10, 4]) seg([[x, -8 - Math.abs(x + 4) * -.2], [x + 5, 9]], 3.4, '#93452a'); oval(26, -9, 3.6, 3.6, INK, 0); for (const b of [-34, -22]) { g.beginPath(); g.moveTo(34, -8); g.quadraticCurveTo(48, b, 60, b + 16); line(2.4); g.stroke(); } },
+    t => crab('#4f9a76', '#3b7a5b', t),
+    t => { body(48, 27, '#6d7d5a', { belly: '#c9cfa2', t, fin: 1.4, art: () => dots('#3f4c36', 16, 4, 46, 26) }); g.beginPath(); g.ellipse(45, 7, 6, 8, 0, 0, 7); fill('#a98f76', 3.2); },
+    t => body(28, 18, '#2f86f0', { belly: '#7fc0ff', tail: '#ffd23e', t }),
+    t => body(34, 18, '#ff8328', { belly: '#ffb067', t, art: () => { for (const x of [-22, -1, 17]) { box(x - 5, -30, 11, 60, 0, INK, 0); box(x - 2.8, -30, 6.6, 60, 0, '#fff', 0); } } }),
+    t => { poly([[24, -5], [44, 1], [24, 7]], '#ffe680', 3.4); body(28, 27, '#ffd52e', { belly: '#fff3b0', t, fin: 1.4, art: () => { bars('#26303c', [16], 9); for (let i = 0; i < 4; i++) seg([[-24 + i * 9, -24], [-14 + i * 9, 24]], 2, '#e08a1a'); } }); },
+    t => { const k = 1 + Math.sin(t * 2.4) * .05; for (let i = 0; i < 14; i++) { const a = i * .449; poly([[Math.cos(a - .12) * 26 * k, Math.sin(a - .12) * 24 * k], [Math.cos(a) * 38 * k, Math.sin(a) * 35 * k], [Math.cos(a + .12) * 26 * k, Math.sin(a + .12) * 24 * k]], '#f0c14b', 2.8); } poly([[-24, 0], [-42, -10], [-42, 10]], '#e0a52f', 3.4); oval(0, 0, 28 * k, 26 * k, '#ffd668', 4); oval(2, 11, 21, 13, '#fff6dc', 0); for (const y of [-6]) { oval(14, y, 7, 7, '#fff', 2.8); oval(16, y, 3.4, 3.4, INK, 0); } oval(25, 6, 3.4, 3, '#c9704a', 2.4); },
+    t => body(43, 22, '#22c0ae', { belly: '#ffd23e', tail: '#8a5cf0', t, art: () => { for (let i = 0; i < 5; i++) for (let y = -1; y < 2; y++) oval(-28 + i * 13, y * 12, 5, 5, ['#ff7fa8', '#5aa8ff', '#ffb52e'][(i + y + 3) % 3], 0); } }),
+    t => { for (let i = -2; i < 3; i++) { const s = Math.sin(t * 5 + i) * 5, d = `M-10 ${i * 6}Q-30 ${i * 8 + s} -48 ${i * 7 - s}`; g.beginPath(); const p = new Path2D(d); line(9); g.stroke(p); line(4.5, '#ff9bc0'); g.stroke(p); } curve('M-14 -16Q20 -20 44 0Q20 20 -14 16Z', '#ff86b2', 4); poly([[20, -14], [32, -28], [40, -4]], '#ff6fa3', 3.4); poly([[20, 14], [32, 28], [40, 4]], '#ff6fa3', 3.4); oval(-3, -5, 6, 6, '#fff', 2.6); oval(-4, -5, 3, 3, INK, 0); },
+    t => { g.beginPath(); g.moveTo(22, -14); g.quadraticCurveTo(34, -40, 48, -24); line(3.4); g.stroke(); g.globalAlpha = .35 + .2 * Math.sin(t * 5); oval(48, -20, 17, 17, '#fff27a', 0); g.globalAlpha = 1; oval(48, -20, 7, 7, '#fff27a', 2.8); body(33, 21, '#4a4f86', { belly: '#6f75b8', t, art: () => dots('#8ff0ff', 7, 2.8, 32, 18) }); for (const x of [16, 22, 28]) poly([[x - 3, 7], [x + 3, 7], [x, 13]], '#fff', 1.6); },
+    t => { const k = Math.sin(t * 3) * 3; for (let i = -2; i < 3; i++) { const p = new Path2D(`M${i * 9} 4Q${i * 9 + 8} ${20 + k} ${i * 9} 28T${i * 10} 44`); line(6.5); g.stroke(p); line(3, '#c7b4ff'); g.stroke(p); } curve(`M-32 6Q-34 ${-34 - k} 0 ${-36 - k}Q34 ${-34 - k} 32 6Q16 14 0 6Q-16 14 -32 6Z`, 'rgba(214,200,255,.95)', 4); for (const x of [-9, 9]) oval(x, -10, 3.4, 4, INK, 0); g.beginPath(); g.arc(0, -4, 4.6, .3, 2.8); line(2.6); g.stroke(); shine(-16, -28, 16, 6, 3, .7); },
+    t => { const p = new Path2D(); p.moveTo(-52, 14); for (let i = 0; i < 6; i++) p.quadraticCurveTo(-43 + i * 16, (i % 2 ? 24 : -10) + Math.sin(t * 5 + i) * 4, -35 + i * 16, 7); line(23); g.stroke(p); line(15, '#5c8f3f'); g.stroke(p); for (let i = 0; i < 7; i++) oval(-42 + i * 12, 7 + Math.sin(i * 2) * 5, 2.8, 2.8, '#cfe07a', 0); oval(44, 2, 16, 13, '#5c8f3f', 3.8); oval(47, -4, 4.6, 4.6, '#fff', 2.2); oval(48.500, -4, 2.300, 2.300, INK, 0); seg([[58, 5], [44, 8]], 2.800); },
+    t => { poly([[38, -3], [78, -1], [38, 5]], '#8fa3b8', 3.4); body(44, 14, '#3f6f9f', { belly: '#dbe8f2', t, fin: 2.8 }); },
+    t => body(35, 12, '#7fa6c4', { belly: '#f3f8fa', tail: '#54779a', t }),
+    t => { body(42, 19, '#a8996a', { belly: '#efe8cf', t, art: () => dots('#7a6b3f', 14, 3, 40, 16) }); seg([[36, 10], [34, 20]], 3); },
+    t => crab('#ff8a6b', '#e0603f', t),
+    t => body(38, 15, '#e0663f', { belly: '#ffc48a', tail: '#b83f2e', t, art: () => dots('#ffe0b8', 12, 2.8, 36, 13) }),
+    t => { body(48, 19, '#f07f72', { belly: '#ffd9cc', tail: '#c9473f', t, art: () => dots('#a8332f', 9, 2.8, 40, 9) }); for (const [x, a] of [[4, -18], [13, -23], [22, -17]]) poly([[x - 5, -16], [x, a - 7], [x + 5, -15]], '#ffcf3f', 3); },
+    t => { g.globalAlpha = .4; oval(0, 0, 52, 32, '#ff9b2b', 0); g.globalAlpha = 1; body(38, 20, '#4a2a33', { tail: '#ff7a2b', belly: '#6b3440', t, art: () => { for (const x of [-22, -6, 10]) seg([[x, -18], [x + 8, -5], [x, 4], [x + 9, 17]], 4, '#ffb52e'); } }); },
+    t => { body(38, 19, '#c8f4ff', { belly: '#fff', tail: '#7fdcf5', t, art: () => { poly([[-20, -18], [-6, -4], [-18, 14], [-34, 0]], '#ff8fc4', 0); poly([[4, -20], [20, -8], [8, 6], [-4, -8]], '#8f9bff', 0); poly([[-2, 8], [14, 4], [12, 20], [0, 20]], '#7ff0c8', 0); } }); for (const [x, y] of [[-30, -26], [22, -28], [2, 30]]) star(g, x, y, 6 + Math.sin(t * 4 + x) * 2, '#fff', t); },
+    t => { g.globalAlpha = .88; const k = Math.sin(t * 3) * 7; seg([[-20, 4], [-56, 10 + k]], 7); seg([[-20, 4], [-56, 10 + k]], 3, '#e4ecff'); curve(`M34 0Q10 ${-14} -6 ${-34 - k}Q-16 -14 -28 0Q-16 14 -6 ${34 + k}Q10 14 34 0Z`, '#e9f0ff', 4); for (const y of [-7, 7]) oval(18, y, 4, 4.6, INK, 0); shine(-10, -14, 12, 5, 3, .8); g.globalAlpha = 1; },
+    t => { const k = 1 + Math.sin(t * 2.500) * .06; g.save(); g.scale(k, k); star(g, 0, 0, 42, '#ffe25a', -.314 + Math.sin(t) * .08); oval(0, 2, 20, 19, '#fff2a0', 0); for (const x of [-7, 8]) { oval(x, -3, 5.600, 6.400, '#fff', 2.400); oval(x + 1, -2, 2.900, 3.400, INK, 0); } oval(0, 10, 3.600, 3, '#c9704a', 2.200); g.restore(); },
+    t => { for (let k = 0; k < 3; k++) { const p = new Path2D(); p.moveTo(-60, 10 + k * 7); for (let i = 0; i < 6; i++) p.quadraticCurveTo(-51 + i * 16, (i % 2 ? 26 : -14) + k * 7 + Math.sin(t * 5 + i) * 5, -43 + i * 16, 5 + k * 7); line(11); g.stroke(p); line(6, ['#ffe08a', '#ffd05a', '#ffe9a8'][k]); g.stroke(p); } poly([[36, -20], [28, -42], [46, -24]], '#ff6b4a', 3.400); poly([[50, -20], [54, -42], [62, -18]], '#ff6b4a', 3.400); curve('M28 -4Q28 -28 50 -26Q72 -24 74 -4Q72 14 50 16Q30 16 28 -4Z', '#ff8a5c', 4); oval(50, -10, 6.500, 7.500, '#fff', 2.600); oval(52, -9, 3.200, 4, INK, 0); g.beginPath(); g.arc(62, 0, 6, .2, 2.600); line(2.800); g.stroke(); for (const s of [0, 1]) { g.beginPath(); g.moveTo(68, -8 + s * 10); g.quadraticCurveTo(84, -20 + s * 16, 92, -8 + s * 20); line(2.800); g.stroke(); } }
+  ];
+  function fishArt(ctx, x, y, n, k, t, o = {}) {            // o.shiny: golden glow; o.dark: just its shadow
+    g = ctx; g.save(); g.translate(x, y); g.scale(k * (o.flip ? -1 : 1), k); if (o.shiny) { g.globalAlpha = .5 + .2 * Math.sin(t * 5); oval(0, 0, 62, 44, '#ffe25a', 0); g.globalAlpha = 1; } FISHES[n](t); if (o.shiny) for (let i = 0; i < 5; i++) { const q = t * 1.5 + i * 1.257; star(ctx, Math.cos(q) * 56, Math.sin(q) * 40, 7, '#fff7b0', q); } g.restore();
+    if (o.dark) { g.save(); g.globalCompositeOperation = 'source-in'; g.fillStyle = o.dark; g.setTransform(1, 0, 0, 1, 0, 0); g.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height); g.restore(); }
+  }
+  // Each water's colours: sea, pale sea, cliff, shore, ground, pattern.
+  const WATER = [['#33b5dd', '#8fe3f2', '#c08a4a', '#ffe0a0', '#8fd46a', '#74bd55'], ['#4f9f8c', '#a5dcc0', '#6d4a30', '#c9a56a', '#6fae58', '#578f47'], ['#1fc4cf', '#a6f5ec', '#d99a62', '#fff0c8', '#ffe2a0', '#f2cb7f'], ['#26407f', '#5d86d6', '#3d4560', '#8790aa', '#aab2c8', '#939cb6'], ['#5aa9d8', '#d4f3ff', '#7fa6cc', '#d8ecf8', '#fafdff', '#dcecf7'], ['#5b2f9a', '#c48cff', '#33203a', '#6f4a5c', '#8a5f6c', '#734c5a']];
+  const seen = new Map(), outline = (p, inset) => { const q = new Path2D(); for (const [k, a, b, c, d] of p.land) if (k === 'e') { q.moveTo(a + c - inset, b); q.ellipse(a, b, c - inset, d - inset, 0, 0, 7); } else q.roundRect(a + inset, b + inset, c - inset * 2, d - inset * 2, 90 - inset); return q; };
+  const pine = () => { box(-8, -26, 16, 28, 3, '#7a5236'); for (const [y, w] of [[-18, 46], [-52, 38], [-84, 28]]) { poly([[-w, y], [0, y - 52], [w, y]], '#3f9a78', 4); poly([[-w * .42, y - 30], [0, y - 52], [w * .42, y - 30], [w * .14, y - 24], [-w * .1, y - 32]], '#fff', 2.500); } };
+  const mangrove = t => { for (const x of [-26, -12, 12, 26]) { const p = new Path2D(`M${x * .2} -46Q${x} -34 ${x} 2`); line(12); g.stroke(p); line(6, '#8a5f3d'); g.stroke(p); } box(-8, -92, 16, 50, 4, '#8a5f3d'); const s = Math.sin(t) * 3; for (const [x, y, r] of [[-30, -100, 30], [30, -102, 30], [0, -124, 36]]) oval(x + s, y, r * 1.150, r, '#3f8f4f'); for (const [x, y, r] of [[-30, -102, 24], [30, -104, 24], [0, -118, 34]]) oval(x + s, y, r * 1.100, r * .9, '#55aa5c', 0); };
+  const flower = c => { for (const [x, y] of [[-14, 0], [8, -8], [20, 6]]) { seg([[x, y + 8], [x, y - 4]], 3, '#3d8a45'); for (let i = 0; i < 5; i++) oval(x + Math.cos(i * 1.257) * 5, y - 8 + Math.sin(i * 1.257) * 5, 4.200, 4.200, c, 1.500); oval(x, y - 8, 3, 3, '#ffe25a', 0); } };
+  const crate = () => { box(-24, -42, 48, 44, 4, '#c98f4f'); seg([[-22, -26], [22, -26]], 3, '#8a5a2b'); seg([[-22, -12], [22, -12]], 3, '#8a5a2b'); box(8, -70, 34, 30, 4, '#dba761'); };
+  const TRIM = [
+    [t => palm(t), () => flower('#ff7f9f'), () => { oval(-12, -8, 18, 13, '#a9b3b8', 3.500); oval(12, -5, 13, 9, '#c6ced2', 3.500); }],
+    [t => mangrove(t), () => { for (const x of [-12, -4, 6, 14]) { seg([[x, 4], [x * 1.300, -34]], 5, '#3f8a3f'); oval(x * 1.300, -38, 4, 9, '#8a5a2b', 2); } }, () => { oval(0, -9, 14, 11, '#ef5f56', 3.500); box(-5, -4, 10, 10, 3, '#fff0d8', 3); }],
+    [t => palm(t), () => { g.save(); g.scale(.8, .8); relic(g, 0, -10, 0, .8); g.restore(); }, () => { seg([[0, 4], [0, -64]], 6); curve('M-46 -52Q-40 -96 0 -98Q40 -96 46 -52Z', '#ff6f8f'); curve('M-16 -52Q-16 -92 0 -98Q16 -92 16 -52Z', '#fff', 3); }],
+    [() => crate(), () => { oval(0, -4, 21, 8, '#5b6a86', 3.500); box(-20, -34, 40, 30, 5, '#d9544a'); oval(0, -34, 20, 8, '#f07f70', 3.500); }, () => { g.beginPath(); g.ellipse(0, -8, 20, 12, 0, 0, 7); line(11); g.stroke(); line(5, '#e0c48a'); g.stroke(); }],
+    [() => pine(), () => at(0, 4, .620, () => shard(76, 24, '#a8ecff', '#6fc4ea')), () => { oval(-10, -5, 24, 12, '#fff', 3.500); oval(14, -3, 15, 8, '#eaf6ff', 3.500); }],
+    [() => at(0, 4, .9, () => shard(116, 30, '#ff7fc8', '#d94f9f')), t => at(0, 2, .720, () => torch(t)), () => { poly([[-28, 4], [-18, -26], [6, -34], [26, -10], [30, 4]], '#574049', 3.800); seg([[-8, -8], [2, -18], [10, -8]], 4, '#ff9b2b'); }]
+  ];
+  const stall = (label, c, c2, wares) => { g.globalAlpha = .22; oval(0, 4, 98, 17, '#0b1626', 0); g.globalAlpha = 1; for (const x of [-78, 66]) box(x, -112, 12, 114, 3, '#8c5a34'); box(-82, -56, 164, 56, 7, c2); shade(-78, -18, 156, 15, 5); box(-90, -66, 180, 15, 5, '#f0c987'); wares(); box(-96, -140, 192, 32, 9, c); for (let i = 0; i < 6; i++) curve(`M${-96 + i * 32} -109h32q0 20-16 20t-16-20z`, i % 2 ? '#fff4de' : c, 3.500); word(label, 0, -117, 22, '#fff', 5); };
+  function hut(ctx, x, y, kind, t) {
+    g = ctx; g.save(); g.translate(x, y + 18);
+    if (kind === 'market') stall('SELL FISH', '#ff6b4a', '#1fa39a', () => { for (const [n, X] of [[11, -50], [10, 4], [6, 54]]) fishArt(g, X, -76, n, .46, 0, {}); });
+    else stall('SHOP', '#6a55e0', '#e8a23c', () => { seg([[-60, -66], [-34, -104]], 7); seg([[-60, -66], [-34, -104]], 3, '#e0b060'); box(-14, -92, 34, 26, 7, '#43a867', 3.500); curve('M-6 -92Q3 -104 12 -92', null, 3.500); curve('M40 -66V-84H54L74 -72V-66Z', '#ff7fa8', 3.500); });
+    g.restore();
+  }
+  function boat(ctx, x, y, t) { g = ctx; g.save(); g.translate(x, y + Math.sin(t * 1.800) * 4); g.rotate(Math.sin(t * 1.300) * .025); g.globalAlpha = .25; oval(0, 22, 84, 13, '#0b1626', 0); g.globalAlpha = 1; box(-22, -46, 62, 42, 7, '#fff'); for (const X of [-8, 14]) box(X, -38, 16, 15, 4, '#7fd4f2', 3); box(-28, -56, 74, 13, 5, '#ffc83d'); seg([[-42, -8], [-42, -88]], 6); const w = Math.sin(t * 4) * 4; curve(`M-40 -88Q-24 ${-92 + w} -8 ${-80 + w}Q-24 ${-74 + w} -40 -64Z`, '#ff6b4a', 3.500); curve('M-82 -14H82Q74 24 44 26H-46Q-74 22 -82 -14Z', '#e9443f'); curve('M-76 2H78', null, 3.500); shine(-66, -8, 100, 5, 3, .5); word('BOAT', 4, 19, 17, '#fff', 0); g.restore(); }
+  function bay(ctx, n, L, T, W, H, t, hot, act) {        // water, land, piers and fishing spots; everything upright is drawn after this
+    g = ctx; const p = BAY.PLACES[n], C = WATER[n]; g.fillStyle = C[0]; g.fillRect(L, T, W, H);
+    g.lineCap = 'round'; g.strokeStyle = C[1]; g.lineWidth = 5; g.globalAlpha = .5; for (let y = Math.floor(T / 74) * 74; y < T + H + 20; y += 74) for (let x = Math.floor(L / 150) * 150; x < L + W + 60; x += 150) { const r = Math.abs(Math.sin(x * 12.9 + y * 7.3)), X = x + r * 90 + Math.sin(t * .8 + r * 9) * 14, Y = y + r * 44; g.beginPath(); g.moveTo(X, Y); g.quadraticCurveTo(X + 11, Y - 9, X + 22, Y); g.quadraticCurveTo(X + 33, Y - 9, X + 44, Y); g.stroke(); } g.globalAlpha = 1;
+    let q = seen.get(n); if (!q) { q = [outline(p, 0), outline(p, 34)]; seen.set(n, q); } const [edge, inner] = q; g.lineJoin = 'round'; const swell = Math.sin(t * 1.500) * 7;
+    g.strokeStyle = C[1]; g.globalAlpha = .4; g.lineWidth = 92 + swell; g.stroke(edge); g.globalAlpha = .75; g.lineWidth = 50 - swell; g.stroke(edge); g.globalAlpha = 1;
+    g.save(); g.translate(0, 24); line(10); g.stroke(edge); g.fillStyle = C[2]; g.fill(edge); g.restore(); line(10); g.stroke(edge); g.fillStyle = C[3]; g.fill(edge); g.fillStyle = C[4]; g.fill(inner);
+    g.save(); g.clip(inner); g.strokeStyle = C[5]; g.fillStyle = C[5]; g.lineWidth = 4; for (let y = Math.floor(T / 62) * 62; y < T + H; y += 62) for (let x = Math.floor(L / 88) * 88; x < L + W; x += 88) { const r = Math.abs(Math.sin(x * 3.700 + y * 9.100)), X = x + r * 60, Y = y + (r * 7 % 1) * 40; if (n === 3) g.strokeRect(x, y, 88, 62); else if (n === 4 || n === 2) { g.beginPath(); g.ellipse(X, Y, 9 + r * 8, 3.500, 0, 0, 7); g.fill(); } else { g.beginPath(); g.moveTo(X - 7, Y - 8); g.lineTo(X - 2, Y); g.moveTo(X, Y - 12); g.lineTo(X, Y); g.moveTo(X + 7, Y - 8); g.lineTo(X + 2, Y); g.stroke(); } } g.restore();
+    for (const [, a, b, c, d] of p.holes || []) { oval(a, b, c + 30, d + 30, C[3], 0); oval(a, b, c, d, C[2], 5); g.save(); g.beginPath(); g.ellipse(a, b, c, d, 0, 0, 7); g.clip(); oval(a, b + 22, c, d, '#ff8a2b', 5); oval(a, b + 34, c * .86, d * .8, '#ffb52e', 0); g.restore(); }
+    for (const [x, y, w, h] of p.piers) { const up = h > w; box(x + 4, y + 16, w - 8, h, 6, 'rgba(12,30,60,.28)', 0); for (const [X, Y] of up ? [[x, y + h - 14], [x + w, y + h - 14], [x, y + h * .5], [x + w, y + h * .5]] : [[x + w - 14, y + h], [x + w * .5, y + h]]) box(X - 8, Y - 4, 16, 40, 5, '#7a4a2b'); box(x, y, w, h, 6, '#d39a58'); for (let i = 24; i < (up ? h : w) - 6; i += 24) seg(up ? [[x + 3, y + i], [x + w - 3, y + i]] : [[x + i, y + 3], [x + i, y + h - 3]], 3, '#9a6633'); }
+    p.spots.forEach(([x, y], i) => {                     // rings, circling shadows, and a golden shimmer on the lucky one
+      const gold = i === hot, k = (t * .5 + i * .2) % 1; g.globalAlpha = .3; oval(x, y, 64, 44, gold ? '#ffe25a' : '#0b2f55', 0); g.strokeStyle = gold ? '#fff3a8' : '#fff'; g.lineWidth = 4; g.globalAlpha = (1 - k) * .8; g.beginPath(); g.ellipse(x, y, 34 + k * 44, 23 + k * 30, 0, 0, 7); g.stroke(); g.globalAlpha = act === i ? .95 : .6; g.setLineDash([12, 11]); g.lineDashOffset = -t * 22; g.beginPath(); g.ellipse(x, y, 64, 44, 0, 0, 7); g.stroke(); g.setLineDash([]);
+      for (let j = 0; j < 3; j++) { const a = t * (.8 + j * .15) + j * 2.100 + i, X = x + Math.cos(a) * 36, Y = y + Math.sin(a) * 22; g.save(); g.translate(X, Y); g.rotate(Math.atan2(Math.cos(a) * 22, -Math.sin(a) * 36)); g.globalAlpha = .6; g.fillStyle = gold ? '#b97a08' : '#0b2a4a'; g.beginPath(); g.ellipse(0, 0, 14, 6.500, 0, 0, 7); g.moveTo(-11, 0); g.lineTo(-23, -7); g.lineTo(-23, 7); g.fill(); g.restore(); } g.globalAlpha = 1;
+      if (gold) for (let j = 0; j < 5; j++) { const a = j * 1.257 + t; g.globalAlpha = .5 + .5 * Math.sin(t * 5 + j); star(ctx, x + Math.cos(a) * 58, y + Math.sin(a) * 40 - 8, 9, '#fff3a8', t); } g.globalAlpha = 1; g = ctx;
+    });
+  }
+  const trim = (ctx, n, k, x, y, t) => { g = ctx; g.save(); g.translate(x, y); g.globalAlpha = .2; oval(2, 3, k ? 24 : 34, k ? 7 : 10, '#0b1626', 0); g.globalAlpha = 1; if (!k && (n === 0 || n === 2)) g.scale(.82, .82); TRIM[n][k](t + x); g.restore(); };
+  function rod(ctx, x, y, f, tx, ty, t, bite, level) {   // the rod in hand, its line and the float
+    g = ctx; const a = x + f * 15, b = y - 24, c = x + f * 50, d = y - 78 + (bite ? 12 : 0), dip = bite ? Math.sin(t * 26) * 5 + 6 : Math.sin(t * 3) * 2.500; seg([[a, b], [c, d]], 9); seg([[a, b], [c, d]], 4.500, ['#e0b060', '#c9d6e2', '#ff6b8f', '#ffe25a'][level || 0]);
+    g.beginPath(); g.moveTo(c, d); g.quadraticCurveTo((c + tx) / 2, (d + ty) / 2 + (bite ? -4 : 34), tx, ty - 9 + dip); line(2, '#fff'); g.stroke(); if (bite) { g.globalAlpha = .8; for (let i = 0; i < 6; i++) { const q = i * 1.047 + t * 3; oval(tx + Math.cos(q) * 24, ty + Math.sin(q) * 14 - Math.abs(Math.sin(t * 13 + i)) * 16, 4, 4, '#fff', 0); } g.globalAlpha = 1; } oval(tx, ty + dip, 8.500, 8.500, '#fff', 3); g.beginPath(); g.arc(tx, ty + dip, 8.500, Math.PI, 0); fill('#ff4f45', 3);
+    if (bite) { const s = 1 + Math.sin(t * 18) * .1; g.save(); g.translate(x, y - 96); g.scale(s, s); box(-17, -40, 34, 42, 10, '#ffe25a', 4); word('!', 0, -8, 33, '#d9322a', 0); g.restore(); }
+  }
+  function pointer(ctx, x, y, tx, ty, t) { const a = Math.atan2(ty - y, tx - x), r = 74 + Math.sin(t * 6) * 6; g = ctx; g.save(); g.translate(x + Math.cos(a) * r, y - 26 + Math.sin(a) * r); g.rotate(a); poly([[-14, -13], [16, 0], [-14, 13], [-6, 0]], '#ffd23e', 4); g.restore(); }
+
+  function gear(ctx, x, y, i, l) {                       // the fish bag and the shoes, as drawn in the shop
+    g = ctx; g.save(); g.translate(x, y); if (i === 1) { const k = .8 + l * .1; g.scale(k, k); curve('M-14 -16Q-14 -34 0 -34Q14 -34 14 -16', null, 5); curve('M-28 -14H28L22 28H-22Z', ['#43a867', '#3f8fe0', '#8a4be0', '#ffb52e'][l]); box(-31, -20, 62, 12, 5, '#fff4de', 3.500); fishArt(g, 0, 10, 10, .4, 0); }
+    else for (const s of [0, 1]) { g.save(); g.translate(s * 22 - 14, s * 9 - 4); curve('M-20 -14L-4 -14Q2 0 22 2Q28 12 20 14H-20Z', ['#ffb35c', '#43b8f2', '#ff5f57'][l]); box(-22, 10, 46, 7, 3, '#fff', 3); if (l === 2) curve('M-20 2Q-42 -2 -36 12Q-30 8 -20 12Z', '#ffe25a', 3); seg([[-2, -8], [4, -12]], 2.800, '#fff'); g.restore(); } g.restore();
+  }
+  return { bay, fish: fishArt, hut, boat, trim, rod, pointer, gear, isle, ISLES, trunk, coin, relic, shieldArt, street, get, cracks, ground, hero, badge, CHARS, cloud, arrow, sign, lantern, star, PAD, INK, names: Object.keys(DRAW) };
 })();
 // ---- Cloud Climb: the moving picture, touch buttons and question card ----
 // ---- Cloud Climb: the moving picture, shared by the student's game and the teacher's live view ----
@@ -4192,6 +4383,148 @@ const Hunt = (() => {
     hide() { if (!root) return; cancelAnimationFrame(raf); root = null; }, peek: () => ({ v, isle, step })
   };
 })();
+// ================= Fishing Bay on screen =================
+const BAY_SPAN = 1040;
+function bayPainter() {
+  let cam = null, at = -1;
+  return function draw(o, t, dt) {
+    const { cv, place: n, me } = o, ctx = cv.getContext('2d'), r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1), W = Math.round(r.width * d), H = Math.round(r.height * d); if (!W || !H) return; if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+    const s = W / BAY_SPAN, high = H / s, p = BAY.PLACES[n], tx = Math.max(BAY_SPAN / 2, Math.min(BAY.W - BAY_SPAN / 2, me.x)), ty = Math.max(high / 2 - 60, Math.min(BAY.H - high / 2 + 60, me.y - 20));
+    if (!cam || at !== n) { cam = { x: tx, y: ty }; at = n; } cam.x += (tx - cam.x) * Math.min(1, dt * 6); cam.y += (ty - cam.y) * Math.min(1, dt * 6);
+    const L = cam.x - BAY_SPAN / 2, T = cam.y - high / 2; ctx.setTransform(s, 0, 0, s, -L * s, -T * s); Art.bay(ctx, n, L, T, BAY_SPAN, high, t, o.hot, o.near);
+    const see = (x, y) => x > L - 130 && x < L + BAY_SPAN + 130 && y > T - 40 && y < T + high + 250, all = [];
+    for (const [k, x, y] of p.props) if (see(x, y)) all.push([y, () => Art.trim(ctx, n, k, x, y, t)]);
+    all.push([p.market[1], () => Art.hut(ctx, ...p.market, 'market', t)], [p.shop[1], () => Art.hut(ctx, ...p.shop, 'shop', t)], [p.boat[1] - 30, () => Art.boat(ctx, ...p.boat, t)]);
+    for (const q of o.pals.values()) {
+      const k = Math.min(1, dt * 5), ox = q.x, oy = q.y; q.x += (q.tx - q.x) * k; q.y += (q.ty - q.y) * k; if (q.place !== n || !see(q.x, q.y)) continue; const sp = Math.hypot(q.x - ox, q.y - oy) / Math.max(dt, .001), vx = (q.x - ox) / Math.max(dt, .001); if (Math.abs(vx) > 8) q.face = Math.sign(vx); const spot = p.spots[q.spot]; if (spot) q.face = spot[0] < q.x ? -1 : 1;
+      all.push([q.y, () => { if (spot) Art.rod(ctx, q.x, q.y, q.face, spot[0] + (q.name.length % 5 - 2) * 13, spot[1] + q.name.length % 3 * 7 - 7, t, false, 0); Art.hero(ctx, { x: q.x, y: q.y, look: q.char, ask: q.ask, t, seed: q.name.length, run: sp > 25, sq: 1, lift: 0, vx, face: q.face || 1, name: q.name }); }]);
+    }
+    all.push([me.y, () => { ctx.fillStyle = 'rgba(12,20,40,.25)'; ctx.beginPath(); ctx.ellipse(me.x, me.y + 2, 24, 7, 0, 0, 7); ctx.fill(); const z = o.line && p.spots[o.line.s], f = z ? (z[0] < me.x ? -1 : 1) : me.face; if (z) { const k = Math.min(1, o.line.fly == null ? 1 : o.line.fly), X = me.x + (z[0] - me.x) * k, Y = me.y + (z[1] - me.y) * k - Math.sin(k * 3.1416) * 90; Art.rod(ctx, me.x, me.y, f, X, Y, t, o.line.bite, o.rod); } Art.hero(ctx, { x: me.x, y: me.y, look: o.char, t, seed: 1, run: Math.hypot(me.vx, me.vy) > 30, sq: o.line && o.line.bite ? 1 + Math.sin(t * 26) * .05 : 1, lift: 0, vx: me.vx, face: f, name: o.name }); }]);
+    all.sort((a, b) => a[0] - b[0]).forEach(a => a[1]());
+    if (o.goal && Math.hypot(o.goal[0] - me.x, o.goal[1] - me.y) > 170) Art.pointer(ctx, me.x, me.y, ...o.goal, t);
+    for (const b of o.bits) { b.a -= dt; b.vy += 900 * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.q += dt * 9; if (b.a > 0) Art.coin(ctx, b.x, b.y, b.r, b.q); }
+  };
+}
+const fishPic = (n, size, o = {}) => { const c = h('canvas', { width: size * 2, height: size * 1.4, 'aria-hidden': 'true' }); Art.fish(c.getContext('2d'), size * .97, size * .7, n % 100, size / 78, 1, { shiny: n >= 100, ...o }); return c; };
+const Fish = (() => {
+  let root, cv, painter, v, send, raf, last, me, code = null, place = -1, pals = new Map(), crowd = [], bits = [], line = null, near = null, stick = null, keys = {}, sentAt = 0, sentKey = '', fast = false, shownQ, panel, card, sheet, board, msg, big, act, askBtn, bookBtn, popup, popTimer, top, gainText, tapped = 0, signed = true;
+  const flash = text => { msg.textContent = text; msg.classList.remove('on'); void msg.offsetWidth; msg.classList.add('on'); };
+  const room = () => BAY.KIT[1].size[v.kit[1]], full = () => v.bag.length >= room(), here = () => BAY.PLACES[v.place], open = () => !panel.hidden || !sheet.hidden;
+  const tell = (t, x) => send({ t, key: v.key, ...x });
+  function report(now, force) {
+    if (!force && now - sentAt < (fast ? 220 : 500)) return; const m = { t: 'pos', x: Math.round(me.x), y: Math.round(me.y), z: v.place, ask: panel && !panel.hidden ? 1 : 0, s: line ? line.s : -1 }, k = JSON.stringify(m); if (k !== sentKey && send(m)) { sentKey = k; sentAt = now; }
+  }
+  function look() {                                      // what is close enough to use
+    const p = here(), far = q => Math.hypot(q[0] - me.x, q[1] - me.y); if (far(p.market) < BAY.NEAR) return { k: 'sell' }; if (far(p.shop) < BAY.NEAR) return { k: 'shop' };
+    const s = p.spots.map((q, i) => [far(q), i]).sort((a, b) => a[0] - b[0])[0]; if (far(p.boat) < BAY.NEAR && far(p.boat) < s[0]) return { k: 'boat' }; if (s[0] < BAY.REACH) return { k: 'cast', s: s[1] }; return far(p.boat) < BAY.NEAR ? { k: 'boat' } : null;
+  }
+  function press() {
+    const now = performance.now(); if (open() || now - tapped < 140) return; tapped = now;
+    if (line) { if (line.reel) return; if (line.bite) { line.reel = now; tell('cast', { n: v.casts, s: line.s, quick: now - line.bite < 900 }); } else if (now - line.at > 450) { flash('Too soon! Wait for the !'); line.due = Math.max(line.due, now + 700); } return; }
+    if (!near) return flash('Walk to a fishing spot, the market, the shop or the boat.');
+    if (near.k === 'sell') { if (!v.bag.length) return flash('Your bag is empty. Go and catch some fish!'); tell('sell'); }
+    else if (near.k === 'shop') shop(); else if (near.k === 'boat') trips();
+    else if (v.bait < 1) { flash('No bait! Tap Questions to get more.'); askBtn.classList.add('need'); }
+    else if (full()) flash('Your bag is full! Follow the arrow to the market.');
+    else { line = { s: near.s, at: now, due: now + 1100 + Math.random() * 1500, fly: 0 }; me.vx = me.vy = 0; }
+  }
+  function frame(now) {
+    raf = requestAnimationFrame(frame); const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; if (innerHeight > innerWidth) stick = null;
+    let dx = 0, dy = 0; if (!open()) { if (stick) { dx = stick.x; dy = stick.y; } else { dx = (keys.ArrowRight || keys.d ? 1 : 0) - (keys.ArrowLeft || keys.a ? 1 : 0); dy = (keys.ArrowDown || keys.s ? 1 : 0) - (keys.ArrowUp || keys.w ? 1 : 0); const n = Math.hypot(dx, dy) || 1; dx /= n; dy /= n; } }
+    if (line) {
+      line.fly = Math.min(1, (now - line.at) / 420); if (!line.bite && now > line.due) line.bite = now;
+      if (line.bite && !line.reel && now - line.bite > 2600) { line.reel = now; tell('cast', { n: v.casts, s: line.s, quick: false }); }
+      if (line.reel && now - line.reel > 5000) line = null; else if ((dx || dy) && !line.bite) line = null;
+    }
+    const ox = me.x, oy = me.y; if ((dx || dy) && !line) { const far = BAY.KIT[2].speed[v.kit[2]] * dt; bayWalk(here(), me, dx, dy, far); if (Math.abs(dx) > .15) me.face = Math.sign(dx); } me.vx = dt ? (me.x - ox) / dt : 0; me.vy = dt ? (me.y - oy) / dt : 0;
+    near = look(); const label = line ? (line.reel ? 'Reeling' : line.bite ? 'Pull!' : 'Wait') : near ? { sell: 'Sell', shop: 'Shop', boat: 'Boat', cast: 'Fish' }[near.k] : ''; if (act.textContent !== label) act.textContent = label; act.classList.toggle('idle', !label); act.classList.toggle('bite', !!(line && line.bite && !line.reel));
+    const p = here(), next = v.place === v.boats && v.boats < 5 && v.coins >= BAY.FARE[v.boats + 1], goal = open() || line ? null : full() ? p.market : next && !v.bag.length ? p.boat : null;
+    painter({ cv, place: v.place, me, pals, bits, line, hot: BAY.hot(v.hot, v.place), near: near && near.k === 'cast' ? near.s : -1, char: charOf(v), name: v.name, rod: v.kit[0], goal }, now / 1000, dt); bits = bits.filter(b => b.a > 0); report(now);
+    const c = document.querySelector('#hud .time'); if (c && top.time.textContent !== c.textContent) { top.time.textContent = c.textContent; top.time.hidden = !c.textContent; }
+  }
+  function paint() {
+    put(top.coins, h('small', {}, 'Coins '), v.coins); put(top.bag, h('small', {}, 'Bait '), h('b', {}, v.bait), h('small', {}, ' Fish '), h('b', {}, `${v.bag.length}/${room()}`)); top.bag.classList.toggle('low', v.bait < 1); askBtn.classList.toggle('need', v.bait < 1); bookBtn.textContent = `Fish book ${v.book.length}/30`;
+    put(board, h('small', {}, `You are ${place_(v.rank)} of ${v.players}`), v.board.map(p => h('div', { className: p.me ? 'me' : '' }, h('b', {}, p.rank), h('span', {}, p.name), p.gold))); gainText.textContent = `Correct answer: +${v.gainBait} bait. You have ${v.bait}.`;
+  }
+  const place_ = n => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
+  function caught(c) {
+    const n = c.f % 100, kind = BAY.RARE[n % 5]; clearTimeout(popTimer); put(popup, fishPic(c.f, 104), h('div', {}, h('small', { className: 'r' + n % 5 }, c.f >= 100 ? 'Golden ' + kind.toLowerCase() : kind), h('b', {}, BAY.FISH[n]), h('span', {}, `Worth ${BAY.worth(c.f)} coins`), c.first && h('em', {}, `New fish! +${c.first} coins`)));
+    popup.hidden = false; popup.style.animation = 'none'; void popup.offsetWidth; popup.style.animation = ''; popTimer = setTimeout(() => { popup.hidden = true; }, 2300); if (c.first || n % 5 > 2) shower(n % 5 > 3 ? 40 : 14);
+  }
+  const shower = n => { for (let i = 0; i < n; i++) bits.push({ x: me.x, y: me.y - 40, vx: (Math.random() - .5) * 460, vy: -260 - Math.random() * 380, r: 8 + Math.random() * 6, q: Math.random() * 6, a: 1.1 }); };
+  const sheetOf = (title, sub, ...kids) => { stick = null; keys = {}; put(sheet, h('div', { className: 'f-box' }, h('div', { className: 'f-head' }, h('div', {}, h('h2', {}, title), h('p', {}, sub)), h('button', { className: 'go', onclick: () => { sheet.hidden = true; } }, 'Close')), kids)); sheet.hidden = false; sheet.scrollTop = 0; };
+  function shop() {
+    sheet.dataset.is = 'shop'; sheetOf('Shop', `You have ${v.coins} coins. Spending does not lower your score.`, h('div', { className: 'f-cards' }, BAY.KIT.map((k, i) => { const l = v.kit[i], cost = k.cost[l], c = h('canvas', { width: 200, height: 130 }), g = c.getContext('2d'); if (i === 0) { g.scale(1.45, 1.45); Art.rod(g, 14, 90, 1, 108, 68, 0, false, l); } else g.scale(2, 2), Art.gear(g, 50, 36, i, l); return h('div', {}, c, h('b', {}, k.name), h('span', {}, 'Now: ' + k.levels[l]), h('small', {}, k.note), cost ? h('button', { className: 'go', disabled: v.coins < cost, onclick: e => { if (tell('buy', { i, l: l + 1 })) e.currentTarget.disabled = true; } }, v.coins < cost ? `${cost - v.coins} more coins` : `${k.levels[l + 1]}: ${cost}`) : h('i', {}, 'Best there is!')); })));
+  }
+  function trips() {
+    sheet.dataset.is = 'boat'; sheetOf('Boat trips', `You have ${v.coins} coins. Pay once, then sail there free.`, h('div', { className: 'f-cards trips' }, BAY.PLACES.map((p, i) => { const mine = i <= v.boats, next = i === v.boats + 1, fare = BAY.FARE[i]; return h('div', { className: mine || next ? '' : 'far' }, fishPic(i * 5 + 4, 74, mine && v.book.includes(i * 5 + 4) ? {} : { dark: '#56738a' }), h('b', {}, p.name), h('small', {}, i ? `Fish worth ${BAY.RICH[i]}× as much` : 'Where everyone starts'), i === v.place ? h('i', {}, 'You are here') : h('button', { className: 'go', disabled: !mine && (!next || v.coins < fare), onclick: e => { if (tell('sail', { to: i })) e.currentTarget.disabled = true; } }, mine ? 'Sail' : !next ? `${fare} coins` : v.coins < fare ? `${fare - v.coins} more coins` : `Buy ticket: ${fare}`)); })));
+  }
+  function book() {
+    sheet.dataset.is = 'book'; sheetOf('Fish book', `${v.book.length} of 30 found. A new fish pays a bonus.`, BAY.PLACES.map((p, i) => [h('h3', {}, p.name), h('div', { className: 'f-book' }, [0, 1, 2, 3, 4].map(k => { const n = i * 5 + k, got = v.book.includes(n); return h('div', { className: got ? 'got' : '' }, fishPic(n, 62, got ? {} : { dark: '#9db4c2' }), h('b', {}, got ? BAY.FISH[n] : '?'), h('small', {}, got ? BAY.worth(n) + ' coins' : BAY.RARE[k])); }))]));
+  }
+  function question() {
+    if (shownQ === v.key) return; shownQ = v.key; const key = v.key, lock = () => card.querySelectorAll('button').forEach(b => { b.disabled = true; });
+    if (v.phase === 'question') put(card, h('div', { className: 'question' }, v.q), h('div', { className: 'answers' }, v.options.map((o, i) => h('button', { onclick(e) { if (tell('answer', { choice: i })) { e.currentTarget.classList.add('sent'); lock(); } } }, h('b', {}, 'ABCD'[i]), h('span', {}, o)))));
+    else if (v.phase === 'wrong') { const next = h('button', { className: 'go', disabled: true, onclick: () => { if (tell('next')) next.disabled = true; } }, 'Next question'); put(card, h('h2', {}, 'Not this time'), h('div', { className: 'fix' }, h('p', {}, v.q), h('div', { className: 'no' }, 'You chose: ' + v.picked), h('div', { className: 'ans' }, 'Answer: ' + v.right), v.explain && h('p', {}, v.explain)), next); setTimeout(() => { if (v.key === key) next.disabled = false; }, v.wait + 150); }
+    panel.scrollTop = 0;
+  }
+  const openPanel = on => { panel.hidden = !on; askBtn.hidden = bookBtn.hidden = on; board.hidden = on; stick = null; keys = {}; if (on) { sheet.hidden = true; if (line && !line.reel) line = null; } else sign(); };
+  const key = e => { const k = e.key.length === 1 ? e.key.toLowerCase() : e.key; if (!panel || open()) return; if (k === ' ' || k === 'Enter') { if (e.target.tagName === 'BUTTON') return; e.preventDefault(); if (e.type === 'keydown' && !e.repeat) press(); } else if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'a', 's', 'd', 'w'].includes(k)) { e.preventDefault(); keys[k] = e.type === 'keydown'; } };
+  const calm = () => { stick = null; keys = {}; };
+  function arrive(first) { place = v.place; if (!first) { [me.x, me.y] = here().start; line = null; sheet.hidden = true; } painter = painter || bayPainter(); put(big, h('small', {}, `Place ${place + 1} of 6`), h('b', {}, here().name)); big.classList.remove('on'); signed = false; sign(); }
+  function sign() { if (signed || !panel.hidden) return; signed = true; void big.offsetWidth; big.classList.add('on'); }
+  function mount(app, view, tx) {
+    send = tx; v = view; if (code !== v.code) { code = v.code; me = null; pals.clear(); } last = performance.now(); sentKey = ''; sentAt = 0; shownQ = null; bits = []; line = null; painter = bayPainter(); keys = {}; stick = null;
+    if (!me || place !== v.place) { me = { x: v.px, y: v.py, vx: 0, vy: 0, face: 1 }; if (!bayFree(here(), me.x, me.y)) [me.x, me.y] = here().start; }
+    cv = h('canvas', { 'aria-label': 'Fishing game' }); top = { coins: h('div', { className: 'c-height f-coins' }), time: h('div', { className: 'c-time' }), bag: h('div', { className: 'c-energy f-bag' }) }; msg = h('div', { className: 'c-msg', role: 'status' }); big = h('div', { className: 'c-big' }); card = h('div', { className: 'c-card' }); board = h('div', { className: 'h-board' }); popup = h('div', { className: 'f-catch', hidden: true, role: 'status' }); sheet = h('div', { className: 'f-sheet', hidden: true });
+    askBtn = h('button', { className: 'c-ask', onclick: () => openPanel(true) }, 'Questions'); bookBtn = h('button', { className: 'f-bookbtn', onclick: () => { line = null; book(); } }); act = h('div', { className: 'c-jump f-act', role: 'button', 'aria-label': 'Fish, sell or buy' });
+    const knob = h('i', {}), pad = h('div', { className: 'f-stick', 'aria-hidden': 'true' }, knob), steer = e => { const r = pad.getBoundingClientRect(), R = r.width / 2; let x = (e.clientX - r.left - R) / R, y = (e.clientY - r.top - R) / R; const n = Math.hypot(x, y), k = n > 1 ? 1 / n : 1; x *= k; y *= k; knob.style.transform = `translate(${x * R * .6}px,${y * R * .6}px)`; const f = Math.min(1, n); stick = f < .22 ? { x: 0, y: 0 } : { x: x / f * Math.min(1, f * 1.3), y: y / f * Math.min(1, f * 1.3) }; }, rest = () => { stick = null; knob.style.transform = ''; };
+    pad.onpointerdown = e => { e.preventDefault(); pad.setPointerCapture(e.pointerId); steer(e); }; pad.onpointermove = e => { if (stick) steer(e); }; pad.onpointerup = pad.onpointercancel = pad.onlostpointercapture = rest;
+    act.onpointerdown = e => { e.preventDefault(); act.classList.add('on'); press(); }; act.onpointerup = act.onpointercancel = act.onpointerleave = () => act.classList.remove('on');
+    panel = h('div', { className: 'c-panel' }, h('div', { className: 'c-bar' }, gainText = h('span', {}), h('button', { className: 'go', onclick: () => openPanel(false) }, 'Go fishing!')), card);
+    root = h('div', { className: 'climb fishing' }, cv, big, board, pad, act, askBtn, bookBtn, popup, panel, h('div', { className: 'c-top' }, top.coins, top.time, top.bag), sheet, msg); put(app, root); paint(); openPanel(v.bait < 1 && !v.bag.length); arrive(true);
+    addEventListener('keydown', key); addEventListener('keyup', key); addEventListener('blur', calm); question(); raf = requestAnimationFrame(frame);
+  }
+  return {
+    show(app, view, tx) {
+      if (!root || !root.isConnected) return mount(app, view, tx); const old = v; v = view;
+      if (v.casts > old.casts) { line = null; if (v.caught) caught(v.caught); } else if (line && line.reel) line = null;
+      if (v.bait > old.bait) flash(`Correct! +${v.bait - old.bait} bait${v.streak >= 3 ? ` (${v.streak} in a row)` : ''}`); if (v.sold > old.sold) { flash(`Sold for ${v.sold - old.sold} coins!`); shower(Math.min(36, 8 + (v.sold - old.sold) / 12)); }
+      v.kit.forEach((l, i) => { if (l > old.kit[i]) { flash(`${BAY.KIT[i].levels[l]}: yours!`); shower(16); } }); if (v.place !== old.place) arrive(); else if (!sheet.hidden) ({ shop, boat: trips, book })[sheet.dataset.is](); paint(); question();
+    },
+    ranks(m) { if (!root || !v) return; Object.assign(v, { board: m.board, rank: m.rank, players: m.players }); paint(); }, who(list) { crowd = list; },
+    pals(m) {
+      if (v && m.hot != null) v.hot = m.hot; const now = new Set();
+      for (const [i, x, y, ask, z, spot] of m.list) { const w = crowd[i]; if (!w) continue; now.add(w[0]); const q = pals.get(w[0]); if (q) { q.tx = x; q.ty = y; q.ask = ask; q.char = w[2]; q.spot = spot; if (q.place !== z) { q.place = z; q.x = x; q.y = y; } } else pals.set(w[0], { name: w[1], char: w[2], ask, spot, place: z, x, y, tx: x, ty: y }); } for (const id of pals.keys()) if (!now.has(id)) pals.delete(id);
+    },
+    hide() { if (!root) return; if (send && me) report(performance.now(), true); cancelAnimationFrame(raf); clearTimeout(popTimer); removeEventListener('keydown', key); removeEventListener('keyup', key); removeEventListener('blur', calm); root = null; },
+    fast(on) { fast = !!on; }, peek: () => ({ me, v, line, near, pals, crowd }), steer(x, y) { stick = x || y ? { x, y } : null; }, press, open: openPanel
+  };
+})();
+// ---- Teacher's live fishing view: who is where, and one student's screen ----
+function fishBoard(send) {
+  let id = null, me = null, last = 0, raf = 0, list = [], state = '', order = ''; const pals = new Map(); let paint = bayPainter();
+  const lanes = h('div', { className: 'lanes' }), pick = h('select', { 'aria-label': 'Choose a student to watch', onchange: () => watch(pick.value || null) }), cv = h('canvas', { 'aria-label': 'Live view of the student fishing' }), info = h('div', { className: 'w-info' }), hint = h('div', { className: 'w-hint' }, h('b', {}, 'Watch a student fish'), h('span', {}, 'Tap a student on the map, or choose a name above.'));
+  const step = n => () => { if (!list.length) return; const s = list.map(p => p.id), i = s.indexOf(id); watch(s[(i + n + s.length) % s.length]); };
+  const el = h('section', { className: 'climbboard' }, h('div', { className: 'map' }, h('h2', {}, 'Where everyone is'), h('div', { className: 'bands sea' }, BAY.PLACES.map((c, i) => h('div', { className: 'band', style: `bottom:${i * 100 / 6}%;height:${100 / 6}%` }, h('b', {}, i + 1), h('span', {}, c.name))), lanes)), h('div', { className: 'watch' }, h('div', { className: 'row w-pick' }, h('button', { 'aria-label': 'Previous student', onclick: step(-1) }, '‹'), pick, h('button', { 'aria-label': 'Next student', onclick: step(1) }, '›')), h('div', { className: 'w-view' }, cv, hint), info));
+  function watch(next) { id = next; send({ t: 'watch', id }); me = null; pals.clear(); paint = bayPainter(); cancelAnimationFrame(raf); draw(); if (id) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+  function frame(now) {
+    if (!el.isConnected) return; raf = requestAnimationFrame(frame); const dt = Math.min(.1, (now - last) / 1000 || .016), p = Host.player(id); last = now; if (!p) return;
+    if (!me || me.place !== p.place) me = { x: p.px, y: p.py, vx: 0, vy: 0, face: 1, place: p.place }; const k = Math.min(1, dt * 7), ox = me.x, oy = me.y; me.x += (p.px - me.x) * k; me.y += (p.py - me.y) * k; me.vx = (me.x - ox) / dt; me.vy = (me.y - oy) / dt; if (Math.abs(me.vx) > 20) me.face = Math.sign(me.vx);
+    for (const q of Host.players()) if (q.id !== id && q.send) { const s = pals.get(q.id); if (s && s.place === q.place) Object.assign(s, { tx: q.px, ty: q.py, ask: q.ask, spot: q.spot, char: charOf(q) }); else pals.set(q.id, { name: q.name, char: charOf(q), place: q.place, spot: q.spot, x: q.px, y: q.py, tx: q.px, ty: q.py }); }
+    paint({ cv, place: p.place, me, pals, bits: [], line: p.spot >= 0 ? { s: p.spot } : null, hot: BAY.hot(BAY.turn(), p.place), near: -1, char: charOf(p), name: p.name, rod: p.kit[0] }, now / 1000, dt);
+  }
+  function draw() {
+    const key = list.map(p => p.id + p.name + p.char).join(); if (key !== order) { order = key; put(pick, h('option', { value: '' }, 'Choose a student'), list.map(p => h('option', { value: p.id }, p.name))); put(lanes, list.map(p => { const dot = h('button', { className: 'dot', onclick: () => watch(p.id) }); dot.style.background = Art.CHARS[charOf(p)].color; return h('div', { className: 'lane' }, h('i', {}), dot); })); }
+    pick.value = id || ''; if (id && !list.some(p => p.id === id)) { id = null; send({ t: 'watch', id }); } const few = list.length <= 12;
+    [...lanes.children].forEach((lane, i) => { const p = list[i], dot = lane.lastChild; lane.firstChild.style.height = (p.boats + .5) * 100 / 6 + '%'; dot.style.bottom = (p.place + .5 + (few ? 0 : (i % 3 - 1) * .24)) * 100 / 6 + '%'; dot.textContent = few ? p.name : [...p.name].slice(0, 2).join(''); dot.title = p.name; dot.setAttribute('aria-label', `Watch ${p.name}, ${BAY.PLACES[p.place].name}, ${p.gold} coins`); dot.classList.toggle('sel', p.id === id); dot.classList.toggle('off', !p.online && state !== 'ended'); });
+    const p = list.find(p => p.id === id); hint.hidden = !!p; cv.hidden = !p; info.hidden = !p; if (!p) return;
+    const doing = state === 'ended' ? ['Finished', 'none'] : !p.online ? ['Offline', 'none'] : state === 'paused' ? ['Paused', 'none'] : p.phase === 'wrong' && p.ask ? ['Reading the explanation', 'mid'] : p.ask ? ['Answering questions', 'mid'] : p.spot >= 0 ? ['Fishing', 'good'] : ['Walking about', 'good'];
+    put(info, h('div', { className: 'row' }, h('b', { className: 'w-name' }, p.name), h('span', { className: 'tag ' + doing[1] }, doing[0])), h('div', { className: 'w-stats' }, h('div', {}, h('b', {}, p.gold), 'coins earned'), h('div', {}, h('b', {}, p.bait), `bait left, ${p.bagged} fish in the bag`), h('div', {}, h('b', {}, `${p.book} of 30`), 'kinds of fish'), h('div', {}, h('b', {}, p.answered ? Math.round(100 * p.correct / p.answered) + '%' : '–'), `${p.correct} of ${p.answered} correct`)), p.recent.length > 0 && h('div', { className: 'dots' }, p.recent.map(x => h('i', { className: x ? 'good' : 'bad' }, x ? '✓' : '✗'))), p.q && h('p', {}, h('b', {}, 'Question on their screen: '), p.q));
+  }
+  return { el, watch, update(g) { state = g.state; list = g.players.slice().sort((a, b) => a.name.localeCompare(b.name)); draw(); }, stop() { cancelAnimationFrame(raf); send({ t: 'watch', id: null }); } };
+}
+
 // ================= Student view =================
 function studentView() {
 // No pinch, double-tap or scroll zoom for students. Safari ignores the page setting alone, so each gesture is stopped too.
@@ -4210,13 +4543,13 @@ const linkCode = (new URLSearchParams(location.search).get('code') || '').replac
 let seat = store.get(), code = linkCode, shown = null, endAt = null, toastTimer, view = null, tick;
 if (seat && linkCode && seat.code !== linkCode) seat = null;
 
-const show = (...kids) => { clearInterval(tick); Climb.hide(); Hunt.hide(); document.body.classList.remove('climbing'); put(app, kids); scrollTo(0, 0); };
+const show = (...kids) => { clearInterval(tick); Climb.hide(); Hunt.hide(); Fish.hide(); document.body.classList.remove('climbing'); put(app, kids); scrollTo(0, 0); };
 const say = text => { toast.textContent = text; toast.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('on'), 3500); };
 
 const link = classLink({
   open() { link.send(seat ? { t: 'back', code: seat.code, token: seat.token } : { t: 'find', code }); },
   status(ok, why, tries) {
-    if (!ok) { Climb.hide(); Hunt.hide(); }
+    if (!ok) { Climb.hide(); Hunt.hide(); Fish.hide(); }
     if (ok) { net.hidden = true; shown = null; return; }
     if (seat) {                                   // mid-game: keep trying, and let the student give up
       net.hidden = false;
@@ -4233,10 +4566,10 @@ const link = classLink({
     else if (m.t === 'gone') { link.stop(); leave(); askCode(); }
     else if (m.t === 'removed') { link.stop(); leave(); askCode('Your teacher removed you from the game.'); }
     else if (m.t === 'moved') { link.stop(); leave(); askCode('You are now playing on another iPad.'); }
-    else if (m.t === 'who') Climb.who(m.list);
-    else if (m.t === 'pals') Climb.pals(m.list);
-    else if (m.t === 'ranks') Hunt.ranks(m);
-    else if (m.t === 'watch') Climb.fast(m.on);
+    else if (m.t === 'who') { Climb.who(m.list); Fish.who(m.list); }
+    else if (m.t === 'pals') { if (m.hot != null) Fish.pals(m); else Climb.pals(m.list); }
+    else if (m.t === 'ranks') { Hunt.ranks(m); Fish.ranks(m); }
+    else if (m.t === 'watch') { Climb.fast(m.on); Fish.fast(m.on); }
     else if (m.t === 'state') { render(m); if (m.state === 'ended') { link.stop(); store.set(null); } }
   }
 });
@@ -4251,7 +4584,7 @@ function error(text) {
 function askCode(msg) {
   view = 'code';
   const input = h('input', { className: 'code', id: 'code', inputMode: 'numeric', autocomplete: 'off', maxLength: 7, placeholder: '000000', value: code });
-  show(backdrop(), h('h1', { className: 'logo' }, 'Brainoodle'), h('p', { className: 'tagline' }, 'Answer. Climb. Hunt for treasure!'),
+  show(backdrop(), h('h1', { className: 'logo' }, 'Brainoodle'), h('p', { className: 'tagline' }, 'Answer. Climb. Hunt. Fish!'),
     h('form', { className: 'panel', onsubmit(e) { e.preventDefault(); const c = input.value.replace(/\D/g, ''); if (c.length !== 6) return error('The code has 6 numbers.'); find(c); } },
       h('label', { htmlFor: 'code' }, 'Game code'), input,
       h('div', { className: 'err', role: 'alert' }, msg || ''),
@@ -4270,7 +4603,7 @@ function askName(m) {
   input.focus();
 }
 
-const unit = v => v.mode === 'climb' ? ' m' : ' gold';
+const unit = v => unitOf(v.mode);
 // Ten moving characters to choose from, before the climb starts.
 let choosing = null;
 function choose(v) {
@@ -4286,8 +4619,8 @@ function choose(v) {
     })(t0);
   }
   choosing.on = v.char; choosing.cards.forEach((b, i) => b.classList.toggle('on', i === v.char));
-  choosing.title.textContent = v.char < 0 ? `Hi ${v.name}! Choose your character` : `${Art.CHARS[v.char].name} is ready ${v.mode === 'climb' ? 'to climb' : 'to hunt'}!`;
-  choosing.note.textContent = v.state === 'lobby' ? (v.char < 0 ? 'Tap the one you like. You can change until the game starts.' : v.mode === 'climb' ? 'Your teacher will start soon. Hold your iPad sideways, and tap Jump twice to go higher.' : 'Your teacher will start soon. Answer to open chests: safe, lucky or wild. Clear all six islands!') : 'The game has started. Tap one to join in.';
+  choosing.title.textContent = v.char < 0 ? `Hi ${v.name}! Choose your character` : `${Art.CHARS[v.char].name} is ready ${({ climb: 'to climb', fish: 'to fish' })[v.mode] || 'to hunt'}!`;
+  choosing.note.textContent = v.state === 'lobby' ? (v.char < 0 ? 'Tap the one you like. You can change until the game starts.' : v.mode === 'climb' ? 'Your teacher will start soon. Hold your iPad sideways, and tap Jump twice to go higher.' : v.mode === 'fish' ? 'Your teacher will start soon. Answer for bait, catch fish, sell them, and sail to new places!' : 'Your teacher will start soon. Answer to open chests: safe, lucky or wild. Clear all six islands!') : 'The game has started. Tap one to join in.';
 }
 function drawHud(v) {
   hud.hidden = false;
@@ -4302,6 +4635,7 @@ function render(v) {
   if (v.note && !(v.mode !== 'climb' && v.state === 'playing')) say(v.note);
   const id = v.state + ':' + v.phase + ':' + v.key;
   if ((v.state === 'lobby' || (v.state === 'playing' && v.char < 0))) { shown = 'choose'; return choose(v); }
+  if (v.mode === 'fish' && v.state === 'playing') { shown = id; document.body.classList.add('climbing'); return Fish.show(app, v, link.send); }
   if (v.mode !== 'climb' && v.state === 'playing') { shown = id; document.body.classList.add('climbing'); return Hunt.show(app, v, link.send); }
   if (v.mode === 'climb' && v.state === 'playing') { shown = id; document.body.classList.add('climbing'); return Climb.show(app, v, link.send); }
   if (id === shown) return;              // only the gold changed, so leave the screen alone
@@ -4330,7 +4664,7 @@ function render(v) {
 }
 function ended(v) {
   const again = h('button', { className: 'go', onclick() { leave(); code = ''; askCode(); } }, 'Join another game');
-  show(h('h1', {}, v.rank === 1 ? 'You came first!' : `You came ${v.rank} of ${v.players}`), h('p', {}, `${v.mode === 'climb' ? 'You climbed ' + v.gold + ' m' : v.gold + ' gold'}. ${v.correct} of ${v.answered} answers correct.`),
+  show(h('h1', {}, v.rank === 1 ? 'You came first!' : `You came ${v.rank} of ${v.players}`), h('p', {}, `${v.mode === 'climb' ? 'You climbed ' + v.gold + ' m' : v.mode === 'fish' ? 'You earned ' + v.gold + ' coins' : v.gold + ' gold'}. ${v.correct} of ${v.answered} answers correct.`),
     h('ol', { className: 'board' }, v.top.map((t, i) => h('li', { className: t.me ? 'me' : '' }, i + 1, h('span', {}, t.name), t.gold + (v.mode === 'climb' ? ' m' : '')))),
     v.review.length > 0 && h('h2', {}, 'Look at these again'),
     v.review.map(r => h('div', { className: 'fix' }, h('p', {}, r.q), h('div', { className: 'ans' }, r.a), r.explain && h('p', {}, r.explain))), again);
@@ -4563,17 +4897,18 @@ function hostBox(s, classes) {
   const mins = h('select', {}, [5, 7, 10, 15, 20, 30].map(n => h('option', { value: n, selected: n === 10 }, n + ' minutes')), h('option', { value: 0 }, 'No limit: I will end it'));
   const open = h('button', { className: 'main' }, 'Open game');
   let picked = 'climb';
-  const mode = (id, name, text) => h('label', { className: 'mode' }, h('input', { type: 'radio', name: 'mode', checked: id === picked, onchange: () => { picked = id; stealRow.hidden = id !== 'chest'; gainRow.hidden = toughRow.hidden = id !== 'climb'; } }), h('span', {}, h('b', {}, name), h('small', {}, text)));
+  const mode = (id, name, text) => h('label', { className: 'mode' }, h('input', { type: 'radio', name: 'mode', checked: id === picked, onchange: () => { picked = id; stealRow.hidden = id !== 'chest'; gainRow.hidden = toughRow.hidden = id !== 'climb'; baitRow.hidden = id !== 'fish'; } }), h('span', {}, h('b', {}, name), h('small', {}, text)));
   const gain = h('select', { onchange: () => { try { localStorage.setItem('tt-gain', gain.value); } catch {} } }, [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000].map(n => h('option', { value: n }, n + ' energy'))); gain.value = load('tt-gain', 300); const gainRow = h('label', {}, 'Energy for each correct answer', gain);
   const tough = h('select', { onchange: () => { try { localStorage.setItem('tt-tough', tough.value); } catch {} } }, CHALLENGE.map((c, i) => h('option', { value: i }, c))); tough.value = load('tt-tough', 1); const toughRow = h('label', {}, 'Challenge', tough);
+  const bait = h('select', { onchange: () => { try { localStorage.setItem('tt-bait', bait.value); } catch {} } }, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => h('option', { value: n }, n + ' bait'))); bait.value = load('tt-bait', 3); const baitRow = h('label', { hidden: true }, 'Bait for each correct answer', bait);
   const steal = h('input', { type: 'checkbox', checked: true }), err = h('div', { className: 'err', role: 'alert' }), stealRow = h('label', { className: 'check', hidden: true }, steal, 'Chests can take or swap other students’ gold');
   ask.onclose = null;
   put(ask, h('form', { onsubmit: attempt(err, async () => {
     open.disabled = true; open.textContent = 'Opening…';
-    try { const g = await call('POST', 'games', { setId: s.id, classId: cls.value, minutes: Number(mins.value), stealing: steal.checked, mode: picked, gain: Number(gain.value), tough: Number(tough.value) }); ask.close(); location.hash = '#/game/' + g.code; }
+    try { const g = await call('POST', 'games', { setId: s.id, classId: cls.value, minutes: Number(mins.value), stealing: steal.checked, mode: picked, gain: Number(gain.value), tough: Number(tough.value), bait: Number(bait.value) }); ask.close(); location.hash = '#/game/' + g.code; }
     finally { open.disabled = false; open.textContent = 'Open game'; }
   }) },
-    h('div', {}, h('h1', {}, s.title), h('div', { className: 'modes' }, mode('climb', 'Cloud Climb', 'Answers give energy to run and jump through 10 levels, each harder than the last. iPads are held sideways.'), mode('chest', 'Treasure Hunt', 'Answers open safe, lucky or wild chests on six islands. iPads are held sideways.'))), h('label', {}, 'Class', cls), !classes.length && h('small', { className: 'dim' }, 'Add a class under Classes to track each student across games.'), h('label', {}, 'Time', mins), h('div', { className: 'two' }, gainRow, toughRow), stealRow, err,
+    h('div', {}, h('h1', {}, s.title), h('div', { className: 'modes' }, mode('climb', 'Cloud Climb', 'Answers give energy to run and jump through 10 levels, each harder than the last. iPads are held sideways.'), mode('chest', 'Treasure Hunt', 'Answers open safe, lucky or wild chests on six islands. iPads are held sideways.'), mode('fish', 'Fishing Bay', 'Answers give bait. Catch 30 kinds of fish, sell them for better gear and sail to six places. iPads are held sideways.'))), h('label', {}, 'Class', cls), !classes.length && h('small', { className: 'dim' }, 'Add a class under Classes to track each student across games.'), h('label', {}, 'Time', mins), h('div', { className: 'two' }, gainRow, toughRow), baitRow, stealRow, err,
     h('div', { className: 'row' }, open, h('button', { type: 'button', onclick: () => ask.close() }, 'Cancel'))));
   ask.showModal();
 }
@@ -4602,8 +4937,9 @@ async function game(code) {
       const lobby = g.state === 'lobby';
       if (head.dataset.k !== g.state + (n > 0)) {
         head.dataset.k = g.state + (n > 0);
-        put(head, h('div', {}, h('h1', {}, g.title), h('p', {}, (g.mode === 'climb' ? 'Cloud Climb' : 'Treasure Hunt') + (g.className ? ', ' + g.className : '')),
+        put(head, h('div', {}, h('h1', {}, g.title), h('p', {}, modeName(g.mode) + (g.className ? ', ' + g.className : '')),
           g.mode === 'climb' && g.state !== 'ended' && h('label', { className: 'gain' }, 'Energy for each correct answer', h('select', { onchange: e => link.send({ t: 'gain', n: Number(e.target.value) }) }, [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000].map(n => h('option', { value: n, selected: n === g.gain }, n)))),
+          g.mode === 'fish' && g.state !== 'ended' && h('label', { className: 'gain' }, 'Bait for each correct answer', h('select', { onchange: e => link.send({ t: 'gain', n: Number(e.target.value) }) }, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => h('option', { value: n, selected: n === g.bait }, n)))),
           g.state !== 'ended' && [h('div', { className: 'code' }, g.code), h('p', {}, 'Students go to ' + SITE.replace(/^https?:\/\//, '')), /iPhone|iPad|Android/.test(navigator.userAgent) && h('p', { className: 'err' }, 'Hosting on a phone or tablet: keep this page on screen. The game stops if you switch apps or tabs. A laptop is better.'), location.protocol === 'file:' && h('p', { className: 'err' }, 'iPads cannot open a file on this computer. Upload index.html to your website, then open it from there.')],
           h('div', { className: 'row' },
             lobby && h('button', { className: 'main', disabled: !n, onclick: go('start') }, 'Start game'),
@@ -4613,16 +4949,16 @@ async function game(code) {
             g.state === 'ended' && ans > 0 && h('a', { className: 'btn main', href: '#/report/' + g.id }, 'See full results'))),
           lobby ? qrImage(g.code, 'qr') : g.left != null && g.state !== 'ended' && h('div', {}, h('div', { className: 'dim' }, 'Time left'), h('div', { className: 'code left' }, clock(g.left)))||'');
       }
-      if (g.mode === 'climb' && g.state !== 'lobby') { if (!board) { board = climbBoard(g.code, m => link.send(m), g.tough); put(mid, board.el); } board.update(g); }
+      if (g.mode !== 'chest' && g.state !== 'lobby') { if (!board) { board = g.mode === 'fish' ? fishBoard(m => link.send(m)) : climbBoard(g.code, m => link.send(m), g.tough); put(mid, board.el); } board.update(g); }
       const missing = (g.roster || []).filter(r => !g.players.some(p => p.name === r));
       const kick = p => h('button', { className: 'quiet danger', 'aria-label': 'Remove ' + p.name, onclick: async () => { if (await confirmBox('Remove ' + p.name + '?', 'They leave the game and their answers in this game are deleted.', 'Remove')) link.send({ t: 'remove', id: p.id }); } }, 'Remove');
       const focused = document.activeElement && body.contains(document.activeElement) ? document.activeElement.getAttribute('aria-label') : null;
       put(body,
         g.saveError && h('p', { className: 'err' }, g.saveError, ' ', g.state === 'ended' && h('button', { onclick: go('save') }, 'Try saving again')),
         h('div', { className: 'stats' }, h('div', {}, h('b', {}, n), 'students'), !lobby && [h('div', {}, h('b', {}, ans), 'answers'), h('div', {}, h('b', {}, ans ? pct(ok, ans) + '%' : '–'), 'correct'), h('div', {}, h('b', {}, g.players.filter(p => status(p, g.state)[0] === 'Needs help').length), 'need help')]),
-        n ? h('div', { className: 'scroll' }, h('table', {}, h('thead', {}, h('tr', {}, h('th', { className: 'first' }, 'Student'), h('th', {}, 'Status'), !lobby && [h('th', {}, 'Last answers'), h('th', { className: 'n' }, 'Correct'), h('th', { className: 'c' }, 'Accuracy'), h('th', { className: 'n' }, 'Questions mastered'), h('th', { className: 'n' }, g.mode === 'climb' ? 'Height' : 'Gold')], h('th', {}, ''))),
+        n ? h('div', { className: 'scroll' }, h('table', {}, h('thead', {}, h('tr', {}, h('th', { className: 'first' }, 'Student'), h('th', {}, 'Status'), !lobby && [h('th', {}, 'Last answers'), h('th', { className: 'n' }, 'Correct'), h('th', { className: 'c' }, 'Accuracy'), h('th', { className: 'n' }, 'Questions mastered'), h('th', { className: 'n' }, g.mode === 'climb' ? 'Height' : g.mode === 'fish' ? 'Coins earned' : 'Gold')], h('th', {}, ''))),
           h('tbody', {}, g.players.map(p => { const s = status(p, g.state); return h('tr', {}, h('td', { className: 'first' }, board && g.state !== 'ended' ? h('button', { 'aria-label': 'Watch ' + p.name, onclick: () => { board.watch(p.id); mid.scrollIntoView({ behavior: 'smooth' }); } }, p.name) : h('b', {}, p.name)), h('td', {}, h('span', { className: 'tag ' + s[1] }, s[0])),
-            !lobby && [h('td', {}, h('div', { className: 'dots' }, p.recent.map(x => h('i', { className: x ? 'good' : 'bad' }, x ? '✓' : '✗')))), h('td', { className: 'n' }, `${p.correct} of ${p.answered}`), h('td', { className: 'c' }, score(p.correct, p.answered)), h('td', { className: 'n' }, `${p.mastered} of ${g.total}`), h('td', { className: 'n' }, g.mode === 'climb' ? `${p.gold} m (level ${Math.min(CAMPS.length - 1, levelOf(p.top))})` : `${p.gold} (island ${p.isle + 1})`)], h('td', { className: 'n' }, g.state !== 'ended' && kick(p))); })))) : h('p', {}, 'Waiting for students. Open the class screen on your projector so they can scan the code.'),
+            !lobby && [h('td', {}, h('div', { className: 'dots' }, p.recent.map(x => h('i', { className: x ? 'good' : 'bad' }, x ? '✓' : '✗')))), h('td', { className: 'n' }, `${p.correct} of ${p.answered}`), h('td', { className: 'c' }, score(p.correct, p.answered)), h('td', { className: 'n' }, `${p.mastered} of ${g.total}`), h('td', { className: 'n' }, g.mode === 'climb' ? `${p.gold} m (level ${Math.min(CAMPS.length - 1, levelOf(p.top))})` : g.mode === 'fish' ? `${p.gold} (${BAY.PLACES[p.place].name})` : `${p.gold} (island ${p.isle + 1})`)], h('td', { className: 'n' }, g.state !== 'ended' && kick(p))); })))) : h('p', {}, 'Waiting for students. Open the class screen on your projector so they can scan the code.'),
         missing.length > 0 && h('p', { style: 'margin-top:16px' }, 'Not joined yet: ' + missing.join(', ')) || '',
         !lobby && ans > 0 ? h('div', {}, h('h2', {}, 'Hardest questions so far'), h('div', { className: 'scroll' }, h('table', {}, h('tbody', {}, g.questions.filter(q => q.n).sort((a, b) => a.ok / a.n - b.ok / b.n).slice(0, 5).map(q => h('tr', {}, h('td', { className: 'wrap' }, q.q), h('td', { className: 'n' }, `${q.ok} of ${q.n}`), h('td', { className: 'c' }, score(q.ok, q.n)))))))) : '');
       if (focused) { const f = [...body.querySelectorAll('[aria-label]')].find(x => x.getAttribute('aria-label') === focused); if (f) f.focus({ preventScroll: true }); }
