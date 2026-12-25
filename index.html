@@ -32,7 +32,7 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--gold);outline-o
 .names{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;width:100%}
 .names button{background:#fff;border-radius:14px;padding:16px 10px;font-weight:700;font-size:20px;min-height:64px;overflow-wrap:anywhere}
 .names button:disabled{opacity:.45}.names small{display:block;font-size:15px;font-weight:600}
-.question{background:#fff;border-radius:22px;padding:clamp(20px,4vw,40px);width:100%;font-size:clamp(24px,3.8vw,38px);font-weight:700;line-height:1.3;text-wrap:balance;overflow-wrap:anywhere}
+.question{background:#fff;border-radius:22px;padding:clamp(20px,4vw,40px);width:100%;font-size:clamp(24px,3.8vw,38px);font-weight:700;line-height:1.3;text-wrap:balance;overflow-wrap:anywhere;white-space:pre-line}.fix p{white-space:pre-line}
 .answers{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%}
 .answers button{display:flex;align-items:center;gap:16px;text-align:left;background:var(--foam);border-radius:18px;padding:16px 20px;min-height:92px;font-size:clamp(20px,2.7vw,28px);font-weight:700;box-shadow:0 5px 0 rgba(13,47,58,.45);overflow-wrap:anywhere}
 .answers button:active,.answers .sent{transform:translateY(4px);box-shadow:none;background:var(--gold)}
@@ -2718,7 +2718,67 @@ const SEEDS = [{"id": "starter-1", "title": "P3 Math: Mixed review", "level": "P
   {"topic": "Energy", "q": "What is the main energy change when a ball rolls down a slope?", "options": ["Kinetic to chemical", "Light to kinetic", "Gravitational potential to kinetic", "Sound to gravitational potential"], "answer": 2, "explain": "It loses height and gains speed."}, 
   {"topic": "Forces", "q": "What can a force do to an object?", "options": ["Change its colour only", "Change its shape or movement", "Make it living", "Remove all its mass"], "answer": 1, "explain": "A push or pull can move, stop, turn or squash an object."}, 
   {"topic": "Forces", "q": "A spring is 10 cm long. It is 12 cm long with a 100 g load. How long is it likely to be with a 200 g load?", "options": ["14 cm", "12 cm", "24 cm", "20 cm"], "answer": 0, "explain": "Each 100 g stretches it by 2 cm."}, 
-  {"topic": "Forces", "q": "Why do the soles of sports shoes have grooves?", "options": ["To reduce friction", "To make them lighter only", "To store energy", "To increase friction"], "answer": 3, "explain": "More friction gives a better grip, so you do not slip."}]}];
+  {"topic": "Forces", "q": "Why do the soles of sports shoes have grooves?", "options": ["To reduce friction", "To make them lighter only", "To store energy", "To increase friction"], "answer": 3, "explain": "More friction gives a better grip, so you do not slip."}]}, {"id": "starter-9", "title": "My First Adding: sums up to 10", "level": "Beginner", "subject": "Math", "questions": [
+  {"topic": "Doubles", "q": "1 + 1 = ?\n🍎 + 🍎", "options": ["4", "1", "2", "3"], "answer": 2, "explain": "Start at 1 and count on 1 more: 2."}, 
+  {"topic": "Sums to 5", "q": "2 + 1 = ?\n🍎🍎 + 🍎", "options": ["2", "1", "4", "3"], "answer": 3, "explain": "Start at 2 and count on 1 more: 3."}, 
+  {"topic": "Sums to 5", "q": "3 + 1 = ?\n🍎🍎🍎 + 🍎", "options": ["6", "5", "3", "4"], "answer": 3, "explain": "Start at 3 and count on 1 more: 4."}, 
+  {"topic": "Sums to 5", "q": "1 + 4 = ?\n🍎 + 🍎🍎🍎🍎", "options": ["4", "3", "6", "5"], "answer": 3, "explain": "Start at 4 and count on 1 more: 5."}, 
+  {"topic": "Sums to 10", "q": "5 + 1 = ?\n🍎🍎🍎🍎🍎 + 🍎", "options": ["7", "4", "6", "5"], "answer": 2, "explain": "Start at 5 and count on 1 more: 6."}, 
+  {"topic": "Sums to 10", "q": "6 + 1 = ?\n🍎🍎🍎🍎🍎🍎 + 🍎", "options": ["8", "7", "6", "9"], "answer": 1, "explain": "Start at 6 and count on 1 more: 7."}, 
+  {"topic": "Sums to 10", "q": "1 + 7 = ?\n🍎 + 🍎🍎🍎🍎🍎🍎🍎", "options": ["8", "11", "9", "7"], "answer": 0, "explain": "Start at 7 and count on 1 more: 8."}, 
+  {"topic": "Sums to 10", "q": "8 + 1 = ?\n🍎🍎🍎🍎🍎🍎🍎🍎 + 🍎", "options": ["11", "10", "8", "9"], "answer": 3, "explain": "Start at 8 and count on 1 more: 9."}, 
+  {"topic": "Sums to 10", "q": "9 + 1 = ?\n🍎🍎🍎🍎🍎🍎🍎🍎🍎 + 🍎", "options": ["9", "11", "10", "8"], "answer": 2, "explain": "Start at 9 and count on 1 more: 10."}, 
+  {"topic": "Doubles", "q": "2 + 2 = ?\n🍎🍎 + 🍎🍎", "options": ["3", "5", "2", "4"], "answer": 3, "explain": "Start at 2 and count on 2 more: 3, 4."}, 
+  {"topic": "Sums to 5", "q": "2 + 3 = ?\n🍎🍎 + 🍎🍎🍎", "options": ["4", "6", "5", "7"], "answer": 2, "explain": "Start at 3 and count on 2 more: 4, 5."}, 
+  {"topic": "Sums to 10", "q": "2 + 4 = ?\n🍎🍎 + 🍎🍎🍎🍎", "options": ["8", "6", "7", "5"], "answer": 1, "explain": "Start at 4 and count on 2 more: 5, 6."}, 
+  {"topic": "Sums to 10", "q": "2 + 5 = ?\n🍎🍎 + 🍎🍎🍎🍎🍎", "options": ["8", "6", "7", "9"], "answer": 2, "explain": "Start at 5 and count on 2 more: 6, 7."}, 
+  {"topic": "Sums to 10", "q": "6 + 2 = ?\n🍎🍎🍎🍎🍎🍎 + 🍎🍎", "options": ["9", "10", "8", "7"], "answer": 2, "explain": "Start at 6 and count on 2 more: 7, 8."}, 
+  {"topic": "Sums to 10", "q": "7 + 2 = ?\n🍎🍎🍎🍎🍎🍎🍎 + 🍎🍎", "options": ["8", "12", "9", "10"], "answer": 2, "explain": "Start at 7 and count on 2 more: 8, 9."}, 
+  {"topic": "Sums to 10", "q": "2 + 8 = ?\n🍎🍎 + 🍎🍎🍎🍎🍎🍎🍎🍎", "options": ["9", "10", "11", "8"], "answer": 1, "explain": "Start at 8 and count on 2 more: 9, 10."}, 
+  {"topic": "Doubles", "q": "3 + 3 = ?\n🍎🍎🍎 + 🍎🍎🍎", "options": ["7", "4", "6", "5"], "answer": 2, "explain": "Start at 3 and count on 3 more: 4, 5, 6."}, 
+  {"topic": "Sums to 10", "q": "4 + 3 = ?\n🍎🍎🍎🍎 + 🍎🍎🍎", "options": ["9", "6", "8", "7"], "answer": 3, "explain": "Start at 4 and count on 3 more: 5, 6, 7."}, 
+  {"topic": "Sums to 10", "q": "5 + 3 = ?\n🍎🍎🍎🍎🍎 + 🍎🍎🍎", "options": ["7", "9", "8", "10"], "answer": 2, "explain": "Start at 5 and count on 3 more: 6, 7, 8."}, 
+  {"topic": "Sums to 10", "q": "6 + 3 = ?\n🍎🍎🍎🍎🍎🍎 + 🍎🍎🍎", "options": ["7", "9", "10", "8"], "answer": 1, "explain": "Start at 6 and count on 3 more: 7, 8, 9."}, 
+  {"topic": "Sums to 10", "q": "3 + 7 = ?\n🍎🍎🍎 + 🍎🍎🍎🍎🍎🍎🍎", "options": ["10", "8", "9", "11"], "answer": 0, "explain": "Start at 7 and count on 3 more: 8, 9, 10."}, 
+  {"topic": "Doubles", "q": "4 + 4 = ?\n🍎🍎🍎🍎 + 🍎🍎🍎🍎", "options": ["7", "8", "9", "6"], "answer": 1, "explain": "Start at 4 and count on 4 more: 5, 6, 7, 8."}, 
+  {"topic": "Sums to 10", "q": "5 + 4 = ?\n🍎🍎🍎🍎🍎 + 🍎🍎🍎🍎", "options": ["11", "9", "10", "8"], "answer": 1, "explain": "Start at 5 and count on 4 more: 6, 7, 8, 9."}, 
+  {"topic": "Sums to 10", "q": "4 + 6 = ?\n🍎🍎🍎🍎 + 🍎🍎🍎🍎🍎🍎", "options": ["12", "10", "11", "9"], "answer": 1, "explain": "Start at 6 and count on 4 more: 7, 8, 9, 10."}, 
+  {"topic": "Doubles", "q": "5 + 5 = ?\n🍎🍎🍎🍎🍎 + 🍎🍎🍎🍎🍎", "options": ["13", "11", "10", "9"], "answer": 2, "explain": "Start at 5 and count on 5 more: 6, 7, 8, 9, 10."}, 
+  {"topic": "Sums to 10", "q": "5 + 2 = ?\n🍎🍎🍎🍎🍎 + 🍎🍎", "options": ["8", "7", "6", "10"], "answer": 1, "explain": "Start at 5 and count on 2 more: 6, 7."}, 
+  {"topic": "Sums to 10", "q": "2 + 6 = ?\n🍎🍎 + 🍎🍎🍎🍎🍎🍎", "options": ["7", "9", "10", "8"], "answer": 3, "explain": "Start at 6 and count on 2 more: 7, 8."}, 
+  {"topic": "Sums to 5", "q": "1 + 3 = ?\n🍎 + 🍎🍎🍎", "options": ["2", "3", "4", "5"], "answer": 2, "explain": "Start at 3 and count on 1 more: 4."}, 
+  {"topic": "Sums to 10", "q": "1 + 5 = ?\n🍎 + 🍎🍎🍎🍎🍎", "options": ["6", "5", "7", "8"], "answer": 0, "explain": "Start at 5 and count on 1 more: 6."}, 
+  {"topic": "Sums to 10", "q": "6 + 4 = ?\n🍎🍎🍎🍎🍎🍎 + 🍎🍎🍎🍎", "options": ["12", "10", "11", "9"], "answer": 1, "explain": "Start at 6 and count on 4 more: 7, 8, 9, 10."}]}, {"id": "starter-10", "title": "My First Adding: bigger sums", "level": "Beginner", "subject": "Math", "questions": [
+  {"topic": "Sums past 10", "q": "2 + 9 = ?", "options": ["13", "12", "11", "10"], "answer": 2, "explain": "9 + 1 = 10. Then add 1 more to get 11."}, 
+  {"topic": "Sums past 10", "q": "3 + 8 = ?", "options": ["10", "11", "13", "12"], "answer": 1, "explain": "8 + 2 = 10. Then add 1 more to get 11."}, 
+  {"topic": "Sums past 10", "q": "9 + 3 = ?", "options": ["12", "13", "15", "11"], "answer": 0, "explain": "9 + 1 = 10. Then add 2 more to get 12."}, 
+  {"topic": "Sums past 10", "q": "7 + 4 = ?", "options": ["12", "10", "11", "9"], "answer": 2, "explain": "7 + 3 = 10. Then add 1 more to get 11."}, 
+  {"topic": "Sums past 10", "q": "4 + 8 = ?", "options": ["11", "12", "13", "10"], "answer": 1, "explain": "8 + 2 = 10. Then add 2 more to get 12."}, 
+  {"topic": "Sums past 10", "q": "4 + 9 = ?", "options": ["14", "13", "12", "16"], "answer": 1, "explain": "9 + 1 = 10. Then add 3 more to get 13."}, 
+  {"topic": "Sums past 10", "q": "6 + 5 = ?", "options": ["10", "12", "14", "11"], "answer": 3, "explain": "6 + 4 = 10. Then add 1 more to get 11."}, 
+  {"topic": "Sums past 10", "q": "7 + 5 = ?", "options": ["15", "13", "11", "12"], "answer": 3, "explain": "7 + 3 = 10. Then add 2 more to get 12."}, 
+  {"topic": "Sums past 10", "q": "5 + 8 = ?", "options": ["13", "16", "12", "14"], "answer": 0, "explain": "8 + 2 = 10. Then add 3 more to get 13."}, 
+  {"topic": "Sums past 10", "q": "5 + 9 = ?", "options": ["13", "14", "15", "16"], "answer": 1, "explain": "9 + 1 = 10. Then add 4 more to get 14."}, 
+  {"topic": "Doubles", "q": "6 + 6 = ?", "options": ["13", "15", "11", "12"], "answer": 3, "explain": "6 + 4 = 10. Then add 2 more to get 12."}, 
+  {"topic": "Sums past 10", "q": "6 + 7 = ?", "options": ["12", "14", "15", "13"], "answer": 3, "explain": "7 + 3 = 10. Then add 3 more to get 13."}, 
+  {"topic": "Sums past 10", "q": "6 + 8 = ?", "options": ["15", "14", "13", "16"], "answer": 1, "explain": "8 + 2 = 10. Then add 4 more to get 14."}, 
+  {"topic": "Sums past 10", "q": "9 + 6 = ?", "options": ["14", "17", "15", "16"], "answer": 2, "explain": "9 + 1 = 10. Then add 5 more to get 15."}, 
+  {"topic": "Doubles", "q": "7 + 7 = ?", "options": ["14", "15", "17", "13"], "answer": 0, "explain": "7 + 3 = 10. Then add 4 more to get 14."}, 
+  {"topic": "Sums past 10", "q": "7 + 8 = ?", "options": ["15", "16", "17", "14"], "answer": 0, "explain": "8 + 2 = 10. Then add 5 more to get 15."}, 
+  {"topic": "Sums past 10", "q": "7 + 9 = ?", "options": ["19", "15", "16", "17"], "answer": 2, "explain": "9 + 1 = 10. Then add 6 more to get 16."}, 
+  {"topic": "Doubles", "q": "8 + 8 = ?", "options": ["17", "16", "14", "15"], "answer": 1, "explain": "8 + 2 = 10. Then add 6 more to get 16."}, 
+  {"topic": "Sums past 10", "q": "8 + 9 = ?", "options": ["16", "20", "17", "18"], "answer": 2, "explain": "9 + 1 = 10. Then add 7 more to get 17."}, 
+  {"topic": "Doubles", "q": "9 + 9 = ?", "options": ["19", "18", "17", "16"], "answer": 1, "explain": "9 + 1 = 10. Then add 8 more to get 18."}, 
+  {"topic": "Sums past 10", "q": "5 + 6 = ?", "options": ["12", "14", "10", "11"], "answer": 3, "explain": "6 + 4 = 10. Then add 1 more to get 11."}, 
+  {"topic": "Sums past 10", "q": "4 + 7 = ?", "options": ["11", "12", "10", "9"], "answer": 0, "explain": "7 + 3 = 10. Then add 1 more to get 11."}, 
+  {"topic": "Sums past 10", "q": "8 + 3 = ?", "options": ["11", "12", "10", "9"], "answer": 0, "explain": "8 + 2 = 10. Then add 1 more to get 11."}, 
+  {"topic": "Sums past 10", "q": "5 + 7 = ?", "options": ["12", "11", "15", "13"], "answer": 0, "explain": "7 + 3 = 10. Then add 2 more to get 12."}, 
+  {"topic": "Sums past 10", "q": "9 + 2 = ?", "options": ["12", "10", "13", "11"], "answer": 3, "explain": "9 + 1 = 10. Then add 1 more to get 11."}, 
+  {"topic": "Sums past 10", "q": "8 + 7 = ?", "options": ["18", "14", "16", "15"], "answer": 3, "explain": "8 + 2 = 10. Then add 5 more to get 15."}, 
+  {"topic": "Sums past 10", "q": "9 + 7 = ?", "options": ["19", "16", "15", "17"], "answer": 1, "explain": "9 + 1 = 10. Then add 6 more to get 16."}, 
+  {"topic": "Sums past 10", "q": "8 + 5 = ?", "options": ["13", "14", "16", "12"], "answer": 0, "explain": "8 + 2 = 10. Then add 3 more to get 13."}, 
+  {"topic": "Sums past 10", "q": "9 + 4 = ?", "options": ["14", "11", "12", "13"], "answer": 3, "explain": "9 + 1 = 10. Then add 3 more to get 13."}, 
+  {"topic": "Sums past 10", "q": "9 + 8 = ?", "options": ["16", "15", "18", "17"], "answer": 3, "explain": "9 + 1 = 10. Then add 7 more to get 17."}]}];
 
 // ================= Shared helpers =================
 // Builds an element. Text always goes in as text, so names and questions can never run as code.
@@ -3285,7 +3345,7 @@ const WHY = {
 const quiet = p => { p.catch(() => {}); };
 const SITE = location.href.replace(/[?#].*$/, '');
 const load = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } };
-const keep = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { throw new Bad('This browser has no room left to save. Download a backup, then delete some old results.'); } };
+const keep = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); if (k === 'tt-sets') localStorage.setItem('tt-known', JSON.stringify(SEEDS.map(x => x.id))); } catch { throw new Bad('This browser has no room left to save. Download a backup, then delete some old results.'); } };
 class Bad extends Error {}
 
 // ---- iPad side: finds the teacher, and comes back by itself after Wi-Fi drops or sleep ----
@@ -3346,7 +3406,7 @@ const Host = (() => {
   const watchers = new Set();
   const screens = 'BroadcastChannel' in window ? new BroadcastChannel('treasure-tide') : null;
   const fresh = list => list.map(s => { const n = SEEDS.find(x => x.id === s.id); return n && s.questions.length === 10 && s.questions.every(q => n.questions.some(x => x.q === q.q && x.options[x.answer] === q.options[q.answer])) ? { ...n, title: s.title } : s; });
-  const sets = () => { const l = load('tt-sets', null); return l ? fresh(l) : SEEDS; }, classes = () => load('tt-classes', []), reports = () => load('tt-reports', []);
+  const sets = () => { const l = load('tt-sets', null); if (!l) return SEEDS; const known = load('tt-known', SEEDS.slice(0, 8).map(x => x.id)); return [...fresh(l), ...SEEDS.filter(x => !known.includes(x.id) && !l.some(y => y.id === x.id))]; }, classes = () => load('tt-classes', []), reports = () => load('tt-reports', []);
   const get = (list, id, what) => { const x = list.find(x => x.id === id); if (!x) throw new Bad(what + ' not found.'); return x; };
   const running = () => game && game.state !== 'ended';
 
