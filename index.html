@@ -4,7 +4,8 @@
 <meta name="author" content="Jasper Ang">
 <meta name="copyright" content="© 2027 Jasper Ang"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Brainoodle"><meta name="theme-color" content="#0e7c86">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><meta name="referrer" content="no-referrer">
 <title>Brainoodle</title>
 <!-- One page, three views: students (no #), the teacher (#/) and the projector (#/screen/CODE). -->
 <style data-view="student">
@@ -7003,6 +7004,8 @@ const APPLE = /iP(ad|hone|od)/.test(navigator.userAgent) || (/Safari\//.test(nav
 const later = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 function saveBackup() { saveFile('brainoodle-backup-' + new Date().toLocaleDateString('en-CA') + '.json', JSON.stringify(Host.backup()), 'application/json'); later('tt-backup', Date.now()); }
 function safety(again) {
+  // An icon on an iPhone or iPad opens its own copy, which does not see what is saved in Safari.
+  if (navigator.standalone && !load('tt-classes', []).length && !Host.reports().length) return h('div', { className: 'keepsafe', role: 'status' }, h('div', {}, h('b', {}, 'Your classes are not in this app yet'), h('span', {}, 'This icon keeps its own records, apart from Safari. Easiest: remove the icon, add it again from Safari and turn off “Open as Web App”, so that it opens Safari. Or, to use this app instead, download a backup from Settings in Safari and add it under Settings here.')), h('div', { className: 'row' }, h('a', { className: 'btn main', href: '#/backup' }, 'Open Settings')));
   const now = Date.now(), last = load('tt-backup', 0), games = Host.reports(), newest = games.reduce((n, r) => Math.max(n, r.startedAt || 0), 0), used = roomUsed(), full = used > .8, due = (newest > last || (!last && load('tt-classes', []).length > 0)) && now - last > (APPLE ? 4 : 14) * 864e5;
   if (!full && (!due || now < load('tt-backup-later', 0))) return null;
   return h('div', { className: 'keepsafe', role: 'status' }, h('div', {}, h('b', {}, full ? `This browser is ${Math.min(100, Math.round(used * 100))}% full` : 'Back up your classes and results'), h('span', {}, full ? 'Download a backup, then delete old games under Reports, Games. New results cannot be saved once it is full.' : (last ? `Your last backup was ${ago(last)}. ` : 'You have no backup yet. ') + (APPLE ? 'Safari can clear them if you do not open Brainoodle for 7 days.' : 'They are saved in this browser only.'))),
@@ -7542,6 +7545,7 @@ function draw(g) {
 
 const viewNow = () => location.hash.startsWith('#/screen/') ? 'screen' : location.hash.startsWith('#/') ? 'teacher' : 'student';
 const VIEW = viewNow();
+{ const m = document.createElement('link'); m.rel = 'manifest'; m.href = VIEW === 'teacher' ? 'teacher.webmanifest' : 'student.webmanifest'; document.head.append(m); }     // a Home Screen icon opens on the page it was made from
 document.querySelectorAll('style[data-view]').forEach(s => { if (s.dataset.view !== VIEW) s.remove(); });
 document.body.append(document.getElementById(VIEW).content);
 addEventListener('hashchange', () => { if (viewNow() !== VIEW) location.reload(); });
