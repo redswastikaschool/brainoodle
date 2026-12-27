@@ -5231,11 +5231,13 @@ const Host = (() => {
   }
   function finish(g) {
     if (g.filed) return;
+    // The running copy of this game takes up room that its record needs, so it goes first and comes back if saving fails.
+    let live = null; try { live = localStorage.getItem('tt-live'); localStorage.removeItem('tt-live'); } catch {}
     try {
-      const r = g.report();
+      Purse.pay(g); const r = g.report();
       if (r.startedAt && r.players.some(p => p.answers.length)) saveReports([r, ...reports().filter(x => x.id !== r.id)]);
-      Purse.pay(g); g.filed = true; saveError = ''; localStorage.removeItem('tt-live');
-    } catch (e) { saveError = e.message; }
+      g.filed = true; saveError = '';
+    } catch (e) { saveError = e.message; if (live !== null) try { localStorage.setItem('tt-live', live); } catch {} }
   }
   setInterval(() => { if (dirty) snapshot(); }, 1500);
   let watching = null;
@@ -5434,6 +5436,10 @@ const Host = (() => {
       const low = x => x.toLocaleLowerCase(), to = new Map(names.map(([a, b]) => [low(a), b])); let n = 0;
       const list = reports().map(r => { if (r.classId !== classId) return r; const here = new Set(r.players.map(p => low(p.name))); return { ...r, players: r.players.map(p => { const b = to.get(low(p.name)); if (!b || here.has(low(b))) return p; n++; return { ...p, name: b }; }) }; });
       if (n) saveReports(list); Purse.rename(classId, names);
+      if (running() && game.classId === classId) {       // and so does a game that is still open
+        for (const p of game.players.values()) { const b = to.get(low(p.name)); if (b && !game.findByName(b)) p.name = b; }
+        if (game.roster) game.roster = game.roster.map(x => to.get(low(x)) || x); game.touch(); game.sendAll(); snapshot();
+      }
     },
     backup: () => ({ app: 'treasure-tide', savedAt: new Date().toISOString(), sets: sets(), classes: classes(), reports: reports(), folders: load('tt-folders', { list: [], of: {} }), credits: Purse.all() }),
     restoreBackup(b) {
@@ -7374,7 +7380,7 @@ async function classEdit(id) {
     let dirty = false; leaveOk = quiet => !dirty || (!quiet && confirm('Leave without saving?'));
     show(h('form', { style: 'max-width:520px', oninput: () => { dirty = true; }, onsubmit: attempt(err, async () => { const body = { name: name.value, students: list.value.split('\n') }, same = id === 'new' ? [] : await sameStudents(id, c.students, cleanClass(body).students); if (!same) return; await call(id === 'new' ? 'POST' : 'PUT', 'classes' + (id === 'new' ? '' : '/' + id), body); if (same.length) Host.rename(id, same); dirty = false; location.hash = '#/classes'; }) },
       h('h1', {}, id === 'new' ? 'Add a class' : 'Edit class'), h('label', {}, 'Class name', name), h('label', {}, 'Students, one name per line', list), h('small', { className: 'dim' }, 'First names or nicknames are enough. Anyone with a game code can see this list while joining. If you change a student’s name, you can keep their past results.'), err,
-      h('div', { className: 'row' }, h('button', { className: 'main' }, 'Save class'), h('a', { className: 'btn', href: '#/classes' }, 'Cancel'), id !== 'new' && h('button', { type: 'button', className: 'danger', onclick: async () => { if (await confirmBox('Delete this class?', 'Past game results stay under Reports, but the class progress table is removed.', 'Delete')) attempt(err, async () => { await call('DELETE', 'classes/' + id); dirty = false; location.hash = '#/classes'; })(); } }, 'Delete class'))));
+      h('div', { className: 'row' }, h('button', { className: 'main' }, 'Save class'), h('a', { className: 'btn', href: '#/classes' }, 'Cancel'), id !== 'new' && h('button', { type: 'button', className: 'danger', onclick: async () => { if (await confirmBox('Delete this class?', 'Past game results stay under Reports, but the class progress table, the students’ credits and the characters they unlocked are removed.', 'Delete')) attempt(err, async () => { await call('DELETE', 'classes/' + id); dirty = false; location.hash = '#/classes'; })(); } }, 'Delete class'))));
   };
 }
 // ---- Question set editor ----
@@ -7476,7 +7482,7 @@ async function scramble(text, g) {
 }
 const matches = async text => { const g = gate(); return await scramble(text, g) === g.hash; };
 const stayIn = () => { try { sessionStorage.setItem('tt-open', gate().hash); } catch {} };
-const enter = () => { unlocked = true; Host.restore(); route(); };
+const enter = () => { unlocked = true; Host.restore(); route(); try { if (navigator.storage && navigator.storage.persist && !/Firefox/.test(navigator.userAgent)) navigator.storage.persist().catch(() => {}); } catch {} };     // asks the browser not to clear results when space runs low
 function begin() {
   let ok = false; try { ok = sessionStorage.getItem('tt-open') === gate().hash; } catch {}
   if (ok) return enter();                                // a reload in the middle of a game carries straight on
