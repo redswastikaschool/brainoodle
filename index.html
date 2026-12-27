@@ -4268,81 +4268,134 @@ const THINGS = [
 ];
 // How deep each thing is. Landing places are solid: you cannot pass through them from below or from the side.
 const TALL = { steamer: 84, bowl: 70, cup: 86, cart: 150, chopsticks: 28, jelly: 56, tyres: 80, bucket: 94, roundabout: 38, climber: 100, slide: 28, log: 58, mushroom: 92, pot: 86, birdhouse: 94, leaf: 28, bricks: 62, tank: 112, aircon: 68, laundry: 44, puff: 62, balloon: 118, plane: 40, kite: 34, battery: 62, beaker: 104, magnet: 90, gear: 106, tube: 36, books: 76, eraser: 58, bag: 116, ruler: 36, pencil: 30, drum: 86, piano: 68, speaker: 116, xylophone: 50, guitar: 40, asteroid: 78, satellite: 62, rocket: 72, panel: 28, crystal: 104, planet: 112, moonrock: 68, comet: 36 };
-const SLIDE = { FROM: 4, COUNT: [1, 1, 2, 2, 3, 3], PUSH: 720, WIDE: 250, DEEP: 44, HEAD: 168 }, WIND = 430;      // slides begin on level 5 (counted from 0 here), with this many on each level from there; and how fast the wind lifts
+const SLIDE = { FROM: 4, COUNT: [1, 1, 2, 2, 3, 3], PUSH: 720, DEEP: 44, HEAD: 168 }, WIND = 430;      // slides begin on level 5 (counted from 0 here), with this many on each level from there; and how fast the wind lifts
 const BODY = 50, ROOM = 78, FLOOR = 74, HATCH = 125, LAST = 200;   // the climber's height, headroom always left above a landing place, floor depth, half the way through a floor, height of the last step
+// Kinds of slide: pieces of [length, steepness], with a hole to jump where a piece has a third number.
+const SLIDES = {
+  short: q => [[165 + 45 * q, .9]], gentle: q => [[350 + 90 * q, .5]], steep: q => [[225 + 50 * q, 1.3]], long: q => [[440 + 110 * q, .78]],
+  bend: q => [[150, 1.25], [230 + 70 * q, .45]], wave: q => [[150, .42], [140, 1.15], [170 + 40 * q, .42]], gap: q => [[190, .56], [450 + 50 * q, .56, 92 + 34 * q]]
+};
+const SLIDES_AT = [['short', 'gentle'], ['bend', 'short'], ['long', 'gentle', 'steep'], ['wave', 'bend', 'gap', 'steep'], ['long', 'gap', 'steep', 'wave'], ['long', 'gap', 'steep', 'bend', 'wave']];   // levels 5 to 10
+// Ways round that go sideways or down before the path climbs again, level by level.
+const ROUNDS = [['stairs'], ['under'], ['stairs', 'under'], ['under', 'roof'], ['stairs', 'under'], ['roof', 'under'], ['under', 'stairs'], ['roof', 'under'], ['under', 'stairs'], ['under', 'roof']];
 function climbLevel(seed, tough = 1) {
   const T = [0, 1, 2].includes(tough) ? tough : 1;
   let a = Number(seed) >>> 0;
   const r = () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const pick = l => l[Math.floor(r() * l.length)], mixed = l => { l = l.slice(); for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
+  const HOP = 165;                                       // clear air wanted above every step, so there is room to jump
   const camp = (s, hatch) => ({ x: CLIMB.W / 2, y: s * CLIMB.STAGE, w: CLIMB.W, kind: 'camp', stage: s, slope: 0, amp: 0, deep: FLOOR, hatch });
+  // Is there room between two things, one above the other? Everything is solid, so a climber must fit.
+  const tight = (p, q, room) => {
+    const lo = Math.max(p.x - p.w / 2 - p.amp, q.x - q.w / 2 - q.amp) - 24, hi = Math.min(p.x + p.w / 2 + p.amp, q.x + q.w / 2 + q.amp) + 24; if (hi <= lo) return false;
+    for (const x of [lo, (lo + hi) / 2, hi]) { const a = topAt({ ...p, amp: 0 }, x, 0), b = topAt({ ...q, amp: 0 }, x, 0); if (a - p.deep < b + room && b - q.deep < a + room) return true; } return false;
+  };
+  // Does o hang in the air between steps p and q, where a jump has to pass?
+  const between = (p, q, o, room) => {
+    if (p.kind !== 'step' && p.kind !== 'crumble' || q.kind === 'slide' || o === p || o === q || o.kind === 'wind' || o.group && o.group === q.group) return false;
+    const lean = leanOf(o); if (o.y + lean < Math.min(p.y, q.y) - 20 || o.y - o.deep - lean > Math.max(p.y, q.y - 60) + room) return false;
+    const to = Math.sign(q.x - p.x), a = p.x + to * p.w / 2, b = q.x - to * q.w / 2; return (b - a) * to >= 40 && o.x + o.w / 2 + o.amp > Math.min(a, b) && o.x - o.w / 2 - o.amp < Math.max(a, b);
+  };
+  const windBox = p => p.kind === 'wind' ? { x: p.x, y: p.high, w: p.wide * 2, deep: p.high - p.low - 60, slope: 0, amp: 0 } : p;
   const out = [camp(0, null)];
   let x = CLIMB.START, dir = 1, n = 0;
   for (let s = 0; s < CAMPS.length - 1; s++) {
     // k runs from 0 on level 1 to 1 on level 10. Everything below gets harder with it.
-    const k = s / (CAMPS.length - 2), step = 103 + 26 * k, base = s * CLIMB.STAGE, set = THINGS[s], row = [], spare = [];
-    let last = null, was = '', still = 0;                                                    // still: steps to go before the path may turn again
-    // Which special parts this level has, and how far up. Slides start on level 5, then get faster, tighter and more common.
-    const kinds = ['slide', 'bounce', 'wind']; for (let i = 2; i; i--) { const j = Math.floor(r() * (i + 1)); [kinds[i], kinds[j]] = [kinds[j], kinds[i]]; }
+    const k = s / (CAMPS.length - 2), step = 103 + 26 * k, base = s * CLIMB.STAGE, end = base + CLIMB.STAGE - LAST, set = THINGS[s], x0 = x, dir0 = dir;
     const many = s < SLIDE.FROM ? 0 : SLIDE.COUNT[s - SLIDE.FROM], q5 = Math.max(0, (s - SLIDE.FROM) / (CAMPS.length - 2 - SLIDE.FROM)), grow = (from, to) => from[T] + (to[T] - from[T]) * q5;
-    if (!many) kinds.splice(kinds.indexOf('slide'), 1); else for (let i = 1; i < many; i++) { const at = kinds.findIndex(k => k !== 'slide'); kinds[at] = 'slide'; }
-    const parts = kinds.map((kind, i) => [kind, base + CLIMB.STAGE * (many ? [.1, .38, .65] : [.18, .55])[i]]), extra = [];
-    const part = (kind, u) => {
-      const A = { ...last, y: last.y + (u === dir ? 0 : kind === 'bounce' ? 96 : 68) }, ow = [1.1, 1, .9][T], step = (dx, dy, wide, more) => { const t = set.flat[Math.floor(r() * set.flat.length)], w = wide * ow; last = { x: A.x + u * dx, y: A.y + dy, w, size: w / t[1], deep: TALL[t[0]] * w / t[1], stage: s, kind: 'step', art: t[0], slope: 0, amp: 0, sp: 0, ph: 0, path: true, dir: u, ...more }; if (last.deep > 84 && !more) { last.art = set.flat[0][0]; last.size = w / set.flat[0][1]; last.deep = Math.min(96, TALL[last.art] * last.size); } row.push(last); return last; };
-      last.amp = 0; last.slope = 0; if (last.kind === 'crumble') last.kind = 'step';
-      if (kind === 'slide') {                            // up a short zigzag, down between two barriers, then jump off to the far side
-        step(232, 126, 122); step(-16, 254, 122); const top = step(300, 382, 150), from = 300 + top.w / 2 + 4, W = SLIDE.WIDE, max = grow([290, 340, 400], [460, 490, 580]), cover = from + W * grow([.3, .36, .42], [.54, .56, .62]);
-        const bar = (x, y, w, path) => ({ x: A.x + u * x, y: A.y + y, w, size: 1, deep: SLIDE.DEEP, stage: s, kind: 'slide', art: 'slide', slope: -u, amp: 0, sp: 0, ph: 0, path, dir: u, max, rail: !path });
-        last = bar(from + W / 2, 378 - W / 2, W, true); row.push(last); const y = 378 - W;
-        extra.push([bar((262 + cover) / 2, 0, cover - 262, false), row.length]); const e = extra[extra.length - 1][0]; e.y = A.y + 378 + from - Math.abs(e.x - A.x) + SLIDE.HEAD + SLIDE.DEEP;
-        const far = from + W + grow([90, 105, 118], [144, 150, 172]); const low = y + grow([88, 108, 128], [142, 148, 172]); step(far + 70, low, 140); for (let q = 1; q < 6; q++) step(far + 70 + (q % 2 ? 236 + q * 7 : -q * 7), low + q * 127, 118);
-      } else if (kind === 'bounce') { step(280, 74, 124 / ow, { kind: 'spring', art: 'jelly', size: 1, w: 124, deep: TALL.jelly }); step(500, [400, 425, 450][T], 150); still = 2; }
-      else {                                             // a fan whose wind carries you up; steer off at the top
-        const f = step(280, 112, 130, { kind: 'fan', art: 'fan', size: 1, w: 124, deep: 58 }); extra.push([{ x: f.x, y: f.y + 230, low: f.y, high: f.y + 455, wide: 78, w: -200, size: 1, deep: 0, stage: s, kind: 'wind', art: 'fan', slope: 0, amp: 0, sp: 0, ph: 0 }, row.length]);
-        step(490, [500, 515, 530][T], 160); still = 2;
+    let row, extra, spare;
+    // Draw the level, check it, and draw it again if anything is in the way.
+    for (let go = 0; go < 1200; go++) {
+      row = []; extra = []; spare = []; x = x0; dir = dir0; let last = null, was = '', still = 0, stuck = 0, thin = 0, broken = false, group = 0;
+      const all = () => [...row, ...extra.map(e => e[0])], clear = (p, room, skip) => all().every(q => q === skip || q === last || !tight(windBox(p), windBox(q), room));
+      const airy = (p, q, news) => { for (let i = 1; i < row.length - 1; i++) if (news.some(o => between(row[i - 1], row[i], o, 226))) return false; const old = row[row.length - 2]; return !all().some(o => o !== old && between(p, q, o, 226)); };
+      // After a turn: does this hang over the step before last, where a long jump still has to start?
+      const hangs = p => { const u = row[row.length - 2]; if (go > 120 || !u || p.y < u.y || p.y - p.deep > u.y + 235) return false; const to = Math.sign(last.x - u.x), edge = u.x + to * u.w / 2; return Math.abs(last.x - u.x) - (last.w + u.w) / 2 > 165 && (p.x + to * (p.w / 2 + p.amp) - edge) * to > 4 && (p.x - to * p.w / 2 - last.x) * to < 0; };
+      const slides = mixed(SLIDES_AT[Math.max(0, s - SLIDE.FROM)]).slice(0, many), tricks = mixed(['bounce', 'wind']), kinds = many ? [...slides.map(k => ['slide', k]), ...tricks.slice(0, many < 3 ? 1 : 0).map(k => [k])] : tricks.map(k => [k]);
+      const parts = mixed([...kinds, ...ROUNDS[s].map(k => [k])]); const count = parts.length;
+      const deepOf = (art, w) => TALL[art] * w / (set.flat.find(t => t[0] === art) || set.ramp)[1];
+      const part = (kind, style, u) => {                 // lays the pieces out first, then keeps them only if they all fit
+        const A = { ...last, amp: 0, slope: 0 }, ow = [1.1, 1, .9][T], got = [], more = [], base0 = { stage: s, slope: 0, amp: 0, sp: 0, ph: 0, dir: u };
+        let low = A.y;
+        const put = (dx, dy, wide, o) => { let t = pick(set.flat); const w = wide * ow; if (deepOf(t[0], w) > (o && o.thin ? 0 : 84)) t = set.flat.reduce((a, b) => deepOf(b[0], w) < deepOf(a[0], w) ? b : a); const p = { ...base0, x: A.x + u * dx, y: A.y + dy, w, size: w / t[1], deep: Math.min(96, deepOf(t[0], w)), kind: 'step', art: t[0], path: true, ...o }; if (p.thin) p.deep = Math.min(p.deep, 60); got.push(p); return p; };
+        const block = (dx, bottom, w, deep, o) => more.push([{ ...base0, x: A.x + u * dx, y: A.y + bottom + deep, w, size: 1, deep, kind: 'wall', art: 'wall', path: false, ...o }, got.length]);
+        if (kind === 'slide') {
+          const P = SLIDES[style](r()), drop = P.reduce((n, p) => n + p[0] * p[1] + (p[2] ? 24 : 0), 0), high = drop > 230, mid = !high && drop > 170, from = high ? 300 : mid ? 480 : 240, up = high ? 382 : mid ? 250 : 128;
+          if (high) { put(232, 126, 122); put(-16, 254, 122); } else if (mid) put(238, 126, 122); const top = put(from, up, 146); let X = from + top.w / 2 + 4, Y = up - 4, fast = 0, speed = 300;
+          const bar = (x, y, w, slope, rail) => ({ ...base0, x: A.x + u * x, y: A.y + y, w, size: 1, deep: SLIDE.DEEP, kind: 'slide', art: 'slide', slope: -u * slope, path: !rail, rail, style, max: fast });
+          for (const [w, sl, hole] of P) { if (hole) { X += hole; Y -= 24; } fast = grow([285, 330, 390], [440, 480, 560]) * (.74 + .3 * sl); const b = bar(X + w / 2, Y - w * sl / 2, w, sl, false); if (hole) b.hole = hole; got.push(b); X += w; Y -= w * sl; speed = Math.min(fast, Math.sqrt(speed * speed + 1100 * w)); }
+          if (P.length === 1 && style !== 'short' && (s > 5 || style === 'gentle')) {     // a barrier overhead keeps you on until you are past it
+            const [w, sl] = P[0], a = from - 36, b = from + top.w / 2 + w * grow([.28, .34, .4], [.48, .54, .6]), m = (a + b) / 2; more.push([bar(m, up - 4 - (m - from - top.w / 2) * sl + SLIDE.HEAD + SLIDE.DEEP, b - a, sl, true), got.length]);
+          }
+          const far = X + Math.max(80, grow([72, 92, 112], [148, 176, 182]) * (style === 'gap' ? .72 : style === 'bend' ? .86 : 1) * Math.min(1.2, speed / 400) ** 2), rise = grow([70, 90, 104], [128, 150, 152]); put(far + 70, Y + rise, 140, { thin: 1 });
+          const turns = Math.max(0, Math.ceil((up + 60 - (Y + rise)) / 127) - 1); for (let q = 1; q <= turns; q++) put(far + 70 + (q % 2 ? 236 + q * 7 : -q * 7), Y + rise + q * 127, 118);
+        } else if (kind === 'bounce') { put(280, 74, 124 / ow, { kind: 'spring', art: 'jelly', size: 1, w: 124, deep: TALL.jelly }); put(500, [400, 425, 450][T], 150); }
+        else if (kind === 'wind') { const f = put(280, 112, 130, { kind: 'fan', art: 'fan', size: 1, w: 124, deep: 58 }); more.push([{ ...base0, x: f.x, y: f.y + 230, low: f.y, high: f.y + 455, wide: 78, w: -200, size: 1, deep: 0, kind: 'wind', art: 'fan' }, got.length]); put(490, [500, 515, 530][T], 160); }
+        else {                                           // ways round: along or down first, then up again
+          const wide = 150 - 62 * k, hop = [58, 78, 98][T] + 58 * k, h0 = A.w / 2;
+          if (kind === 'stairs') { let X = h0, Y = 0; for (let q = 0; q < (s > 5 ? 3 : 2); q++) { const w = wide * (.85 + r() * .4), g = hop + 34 + r() * 40; Y -= 74 + r() * 52; put(X + g + w * ow / 2, Y, w); X += g + w * ow; } const w = wide * 1.05; put(X + hop + w * ow / 2, Y + 104, w); }
+          else if (kind === 'under') {                   // a tall wall in the way: drop down, pass beneath it, climb up the far side
+            const w1 = wide, a = h0 + hop + 20 + w1 * ow / 2; put(a, -96, w1); const w2 = 210 - 40 * k, b = a + w1 * ow / 2 + hop + w2 * ow / 2; put(b, -196 - 24 * k, w2); block(b, -196 - 24 * k + 122 - 14 * k, 58, 630 + 40 * k); const c = b + w2 * ow / 2 + hop + w1 * ow / 2; put(c, -110, w1); put(c + w1 * ow / 2 + hop + wide / 2, 6, wide);
+          } else {                                       // a low roof: small, careful jumps along a line
+            let X = h0 + hop * .8, Y = 24; const l = X + wide * .5, m = s > 6 ? 4 : 3; for (let q = 0; q < m; q++) { const w = wide * (.7 + r() * .35); put(X + w * ow / 2, Y, w); X += w * ow + hop * (.72 + r() * .2); Y += (r() - .5) * 26 - 6; } { const e = X - hop * .8 - wide * .5; block((l + e) / 2, 206 - 18 * k, e - l, 210); }
+            put(X + wide * ow / 2 + 34, Y + 116, wide);
+          }
+        }
+        const every = [...got, ...more.map(m => m[0])]; for (const p of every) { low = Math.min(low, (p.low ?? p.y) - p.deep - leanOf(p)); if (p.x - Math.abs(p.w) / 2 < 70 || p.x + Math.abs(p.w) / 2 > CLIMB.W - 70) return false; }
+        if (low < base + ROOM || Math.max(...got.map(p => p.y)) + 240 > end || Math.max(...every.map(p => p.y)) + 90 > base + CLIMB.STAGE - FLOOR) return false;
+        for (const p of every) if (hangs(p) || !clear(p, p.kind === 'wall' ? ROOM : HOP, null) || p !== got[0] && tight(windBox(p), last, ROOM)) return false;
+        if (go < 500) { const line = [last, ...got]; for (let i = 1; i < line.length; i++) if (!airy(line[i - 1], line[i], i > 1 ? [] : every)) return false; }
+        const tie = row.length; group++; for (const p of every) { p.tie = tie; p.group = group; } if (last.kind === 'crumble') last.kind = 'step'; last.amp = 0; last.slope = 0; last.tied = tie;
+        for (const [p, at] of more) extra.push([p, tie + at]); row.push(...got); last = got[got.length - 1]; x = last.x; dir = Math.sign(last.x - got[got.length - 2].x) || u; was = last.art; still = 2; return true;
+      };
+      for (let i = 1; i < 110; i++) {
+        if (parts.length && last && still < 2 && last.y > base + CLIMB.STAGE * (.06 + .74 * (count - parts.length) / count)) {
+          let done = false; for (let q = 0; q < parts.length && !done; q++) for (const u of [dir, -dir]) if (part(...(parts[q].length > 1 ? parts[q] : [parts[q][0], '']), u)) { parts.splice(q, 1); done = true; break; }
+          if (done) continue;
+        }
+        const tilt = i > 1 && was !== 'ramp' && r() < .22, plain = i > 1 && !tilt && last.kind === 'step' && !last.amp && !still;       // never two tricky ones in a row
+        const narrow = plain && (thin < 1 || s > 6 && thin < 2) && s > 0 && r() < [.12, .2, .26][T] + [.34, .5, .6][T] * k, broad = !narrow && !tilt && r() < .16;
+        let thing = tilt ? set.ramp : pick(set.flat); if (narrow) thing = set.flat.reduce((a, b) => b[1] < a[1] ? b : a); else if (!tilt && thing[0] === was) thing = set.flat[(set.flat.indexOf(thing) + 1) % set.flat.length];
+        const w = narrow ? [92, 82, 74][T] - [22, 26, 28][T] * k - r() * 8 : (thing[1] + 150) / 2 * ([1.1, 1.02, .93][T] - [.3, .36, .36][T] * k) * (tilt ? 1 : broad ? 1.35 : .84 + r() * .3), size = w / thing[1], deep = Math.min(112, TALL[thing[0]] * size); thin = narrow ? thin + 1 : 0;
+        if (r() < [.05, .08, .11][T] && !still) dir = -dir; if (still) still--;
+        const moves = plain && !narrow && r() < [.08, .18, .28][T] + [.22, .32, .4][T] * k, amp = moves ? [38, 46, 54][T] + [18, 26, 32][T] * k : 0, breaks = plain && !moves && !narrow && s >= [4, 2, 1][T] && r() < [.1, .2, .32][T] + [.25, .4, .5][T] * Math.max(0, k - .2);
+        const level = plain && r() < .2, away = last ? last.w / 2 + w / 2 + (GAPS[T][s] + r() * 60) * (narrow ? .92 : 1) + (level ? 36 : 0) : 220 + r() * 60;     // now and then straight along instead of up
+        if (x + dir * away < w / 2 + 130 || x + dir * away > CLIMB.W - w / 2 - 130) dir = -dir;
+        const slope = tilt ? dir * ((.14 + .16 * k) * [.7, .85, 1][T] + r() * .05) : 0, spot = (d, more = 0) => {
+          const X = x + d * (away + more), p = { x: X, w, size, deep, stage: s, kind: breaks ? 'crumble' : 'step', art: thing[0], slope: slope * d * dir, amp, sp: [.8, 1, 1.2][T] + [.4, .6, .75][T] * k + r() * .3, ph: r() * 6.28, path: true, dir: d, narrow }; if (X < w / 2 + 90 || X > CLIMB.W - w / 2 - 90) return null;
+          let y = (last ? last.y : base) + (level ? r() * 14 - 6 : step + (r() - .5) * 14); if (i === 1) y = Math.max(y, base + ROOM + deep);                  // room to walk under the first one
+          const under = row[row.length - 2]; if (under && Math.abs(X - under.x) < (w + under.w) / 2 + under.amp + amp + 90) y = Math.max(y, last.y + ROOM + [26, 18, 8][T] + deep + Math.abs(slope) * w / 2);     // after a turn, leave room to jump out from beneath
+          for (let q = 0; q < 12; q++) { p.y = y; if (clear(p, HOP, row[row.length - 2])) break; y += 14; if (q === 11) return null; } if (last && (hangs(p) || p.y - last.y > 200 || all().some(q => q.kind === 'wall' && (q.x - last.x) * (q.x - p.x) < 0 && q.y > Math.min(last.y, p.y) - 60 && q.y - q.deep < Math.max(last.y, p.y) + 190))) return null; if (last && go < 500 && !airy(last, p, [p])) return null; return p;     // never through a wall
+        };
+        let p = null; for (const more of [0, 22, 44]) { p = p || spot(dir, more); if (!p && (p = spot(-dir, more))) dir = -dir; } if (!p) { if (++stuck > 6) { broken = true; break; } continue; }
+        if (p.y > end + 25) break;
+        x = p.x; last = p; was = tilt ? 'ramp' : thing[0]; row.push(last);
+        if (r() < [.34, .22, .14][T] - [.24, .16, .1][T] * k) spare.push([last, r() < .4, pick(set.flat), r(), r(), dir]);
       }
-      x = last.x; dir = u; was = last.art;
-    };
-    for (let i = 1; i < 90; i++) {
-      if (parts.length && last && last.y > parts[0][1]) {                                    // is there room for the next special part, going on or turning back?
-        const [kind] = parts[0], need = kind === 'slide' ? 1175 : 1260, tall = kind === 'slide' ? 975 : 640, u = [dir, -dir].find(u => { const end = x + u * need, back = x - u * 90; return Math.min(end, back) > 90 && Math.max(end, back) < CLIMB.W - 90; });
-        if (last.y + tall + 260 > base + CLIMB.STAGE - LAST) parts.length = 0; else if (u) { parts.shift(); part(kind, u); continue; }
-      }
-      const tilt = i > 1 && was !== 'ramp' && r() < .28;
-      let thing = tilt ? set.ramp : set.flat[Math.floor(r() * set.flat.length)];
-      if (!tilt && thing[0] === was) thing = set.flat[(set.flat.indexOf(thing) + 1) % set.flat.length];
-      const w = (thing[1] + 150) / 2 * ([1.1, 1.02, .93][T] - [.28, .32, .32][T] * k), size = w / thing[1], deep = TALL[thing[0]] * size;
-      if (r() < [.03, .06, .09][T] && !still) dir = -dir; if (still) still--;
-      const plain = i > 1 && !tilt && last.kind === 'step' && !last.amp && !still;                     // never two tricky ones in a row
-      const moves = plain && r() < [.08, .18, .28][T] + [.22, .32, .4][T] * k, amp = moves ? [38, 46, 54][T] + [18, 26, 32][T] * k : 0, breaks = plain && !moves && s >= [4, 2, 1][T] && r() < [.1, .2, .32][T] + [.25, .4, .5][T] * Math.max(0, k - .2);
-      const away = last ? last.w / 2 + w / 2 + GAPS[T][s] + r() * 60 : 220 + r() * 60;
-      if (x + dir * away < w / 2 + 130 || x + dir * away > CLIMB.W - w / 2 - 130) dir = -dir;
-      const X = x + dir * away, slope = tilt ? dir * ((.14 + .16 * k) * [.7, .85, 1][T] + r() * .05) : 0;
-      let y = (last ? last.y : base) + step + (r() - .5) * 14;
-      if (i === 1) y = Math.max(y, base + ROOM + deep);                                      // room to walk under the first one
-      const under = row[row.length - 2];                                                     // after a turn, leave room to jump out from beneath
-      if (under && Math.abs(X - under.x) < (w + under.w) / 2 + under.amp + amp + 90) y = Math.max(y, last.y + ROOM + [26, 18, 8][T] + deep + Math.abs(slope) * w / 2);
-      if (y > base + CLIMB.STAGE - LAST + 25) break;
-      x = X; last = { x, y, w, size, deep, stage: s, kind: breaks ? 'crumble' : 'step', art: thing[0], slope, amp, sp: [.8, 1, 1.2][T] + [.4, .6, .75][T] * k + r() * .3, ph: r() * 6.28, path: true, dir };
-      was = tilt ? 'ramp' : thing[0]; row.push(last);
-      if (r() < [.34, .22, .14][T] - [.24, .16, .1][T] * k) spare.push([last, r() < .4, set.flat[Math.floor(r() * set.flat.length)], r(), r(), dir]);
+      if (broken || !row.length || last.group === group && group || end - last.y > 190) continue; if (parts.length && go < 300) continue;
+      // Spread what is left over the whole level, so the last step up to the next floor is always the same. A special part moves as one.
+      const lift = end - last.y, len = row.length; for (const p of all()) { const up = lift * ((p.tie ?? p.tied ?? row.indexOf(p)) + 1) / len; p.up = p.tie == null && p.tied == null && row.indexOf(p) < 0 ? 0 : up; } for (const p of all()) { p.y += p.up; if (p.kind === 'wind') { p.low += p.up; p.high += p.up; } }
+      last.amp = 0; last.slope = 0; last.kind = 'step'; last.narrow = false; if (last.w < 120) { last.w = 120; } if (last.art === set.ramp[0]) last.art = set.flat[0][0]; last.size = last.w / set.flat.find(t => t[0] === last.art)[1]; last.deep = TALL[last.art] * last.size;
+      if (last.deep > 100) { last.art = set.flat[0][0]; last.size = last.w / set.flat[0][1]; last.deep = Math.min(96, TALL[last.art] * last.size); }
+      const list = all(); let fine = true; for (let i = 0; i < list.length && fine; i++) for (let j = i + 1; j < list.length; j++) { const p = list[i], q = list[j]; if (p.group && p.group === q.group || Math.abs(row.indexOf(p) - row.indexOf(q)) === 1 && row.includes(p) && row.includes(q)) continue; if (tight(windBox(p), windBox(q), ROOM - 6)) { fine = false; break; } }
+      for (let i = 1; i < row.length && fine && go < 500; i++) if (list.some(o => o !== row[i + 1] && o !== row[i - 2] && between(row[i - 1], row[i], o, 215))) fine = false;
+      if (fine || go > 600) break;
     }
-    // Spread what is left over the whole level, so the last step up to the next floor is always the same.
-    const lift = base + CLIMB.STAGE - LAST - last.y; for (const [p, at] of extra) { const up = lift * at / row.length; p.y += up; if (p.kind === 'wind') { p.low += up; p.high += up; } } row.forEach((p, i) => { p.y += lift * (i + 1) / row.length; p.n = n++; });
-    last.amp = 0; last.slope = 0; last.kind = 'step'; if (last.art === set.ramp[0]) { last.art = set.flat[0][0]; last.size = last.w / set.flat[0][1]; last.deep = TALL[last.art] * last.size; }
+    row.forEach(p => { p.n = n++; }); x = row[row.length - 1].x;
     out.push(...row, ...extra.map(e => e[0]));
     for (const [p, bouncy, t, a1, a2, d] of spare) {   // spare things to explore, some of them bouncy, kept clear of the way up
       const b = bouncy ? ['jelly', 124] : t, X = p.x - d * (p.w / 2 + b[1] / 2 + 330 + a1 * 300), Y = p.y + (a2 - .5) * 40;
       if (X < 120 || X > CLIMB.W - 120 || Y - TALL[b[0]] < base + ROOM || Y > base + CLIMB.STAGE - FLOOR - 160) continue;
-      if (out.some(q => q.stage === s && q.kind !== 'camp' && Math.abs(q.y - Y) < 420 && Math.abs(q.x - X) < (Math.abs(q.w) + b[1]) / 2 + q.amp + 150)) continue;
+      if (out.some(q => q.stage === s && q.kind !== 'camp' && Math.abs(q.y - q.deep / 2 - Y) < 420 + q.deep / 2 && Math.abs(q.x - X) < (Math.abs(q.w) + b[1]) / 2 + q.amp + 150)) continue;
       out.push({ x: X, y: Y, w: b[1], size: 1, deep: TALL[b[0]], stage: s, kind: bouncy ? 'spring' : 'step', art: b[0], slope: 0, amp: 0, sp: 0, ph: 0 });
     }
-    out.push(camp(s + 1, last.x));
+    out.push(camp(s + 1, x));
   }
   return out;
 }
 const platX = (p, t) => p.amp ? p.x + p.amp * Math.sin(t * p.sp + p.ph) : p.x;
 const topAt = (p, x, t) => p.slope ? p.y + p.slope * Math.max(-p.w / 2, Math.min(p.w / 2, x - platX(p, t))) : p.y;
-const leanOf = p => p.kind === 'slide' ? p.w / 2 : 0;       // how far a steep slide reaches above and below its middle
+const leanOf = p => p.kind === 'slide' ? p.w * Math.abs(p.slope) / 2 : 0;       // how far a steep slide reaches above and below its middle
 const newClimber = (x = CLIMB.START, y = 0) => ({ x, y, vx: 0, vy: 0, t: 0, on: null, air: true, coyote: 0, want: 0, energy: 0, used: 0, face: 1, event: '', hit: null, broke: new Map() });
 // Cracked things hold for a moment, drop away, then come back.
 const HOLD = 1.2, AWAY = 2;
@@ -4379,11 +4432,13 @@ function climbStep(c, level, dir, jump, dt) {
   const slide = c.on && c.on.kind === 'slide' ? c.on : null, down = slide ? -Math.sign(slide.slope) : 0;
   if (c.on && !slide && c.energy < .5) dir = 0;                    // out of energy: stand still, but always finish a jump
   if (slide) {                                           // no walking on a slide: down you go, a little faster or slower as you lean
-    const want = down * slide.max * (dir === down ? 1.12 : dir ? .6 : 1), pull = SLIDE.PUSH * dt; c.vx += Math.max(-pull, Math.min(pull, want - c.vx)); c.slid = down;
+    if (c.vx * down < 0) c.vx = 0;                       // no running up it either
+    const want = down * slide.max * (dir === down ? 1.12 : dir ? .6 : 1), pull = SLIDE.PUSH * dt; c.vx += Math.max(-pull, Math.min(pull, want - c.vx)); c.slid = down; c.off = slide;
   } else {
-    if (c.on) c.slid = 0;
-    const keep = c.slid && !c.on && dir !== -c.slid, grip = (c.on ? 4600 : keep ? 260 : 2900) * dt, want = keep && !dir ? c.vx : dir * K.RUN;       // jump off a slide and keep its speed
-    c.vx += Math.max(-grip, Math.min(grip, want - c.vx));
+    if (c.on) { c.slid = 0; c.off = null; }
+    if (c.off && (c.x - c.off.x) * c.slid > c.off.w / 2 + 14) c.off = null;
+    const keep = c.slid && !c.on && (dir ? dir === c.slid && c.vx * c.slid > K.RUN : c.vx * c.slid > 0), grip = (c.on ? 4600 : keep ? 260 : 2900) * dt, want = keep && !dir ? c.vx : dir * K.RUN;       // jump off a slide and keep its speed
+    c.vx += Math.max(-grip, Math.min(grip, want - c.vx)); if (c.off && c.vx * c.slid < 0) c.vx = 0;     // a jump cannot take you back up the slide
   }
   if (slide) c.face = down; else if (dir) c.face = dir;
   const old = c.x;
@@ -4438,7 +4493,7 @@ const MART = {
   free(m, x, y) { return x > 48 && x < m.W - 48 && y > 130 && y < m.H - 40 && !m.stalls.some(([a, b]) => Math.abs(x - a) < 112 && y > b - 48 && y < b + 36) && !m.tables.some(([a, b]) => ((x - a) / 66) ** 2 + ((y - b) / 44) ** 2 < 1); },
   walk(m, me, dx, dy, far) { for (const a of [0, .5, -.5, 1, -1, 1.4, -1.4]) { const c = Math.cos(a), s = Math.sin(a), x = me.x + (dx * c - dy * s) * far * c, y = me.y + (dx * s + dy * c) * far * c; if (this.free(m, x, y)) { me.x = x; me.y = y; return true; } } return false; }
 };
-const BUILD = 45;                                        // raise this whenever the rules between teacher and student change
+const BUILD = 46;                                        // raise this whenever the rules between teacher and student change
 const MODES = { climb: ['Cloud Climb', ' m'], chest: ['Treasure Hunt', ' gold'], fish: ['Fishing Bay', ' coins'], flag: ['Capture the Flag', ' points'], recipe: ['Secret Recipe', ' coins'] };
 // The parts of a question set are its topics, in order. A chapter uses "Practice 1: …" as the topic.
 const partsOf = questions => { const m = new Map(); for (const q of questions) m.set(q.topic, (m.get(q.topic) || 0) + 1); return [...m]; }, practiceNo = t => { const m = /^\s*practice\s*(\w+)/i.exec(t); return m && m[1]; };
@@ -5705,7 +5760,7 @@ const Art = (() => {
     g = ctx; for (const [x, k] of [[-.3, 1], [.05, -1], [.34, 1]]) { const X = x * w; seg([[X, 1], [X + 7 * k, 12], [X - 4 * k, 21], [X + 6 * k, 33]], 6.5, '#fff'); seg([[X, 1], [X + 7 * k, 12], [X - 4 * k, 21], [X + 6 * k, 33]], 3.2); }
     if (age < 0) { g.save(); g.translate(0, -30 - Math.abs(Math.sin(t * 3)) * 5); poly([[0, -15], [16, 12], [-16, 12]], '#ffe25a', 3.5); seg([[0, -5], [0, 3]], 3.6); oval(0, 8, 1.9, 1.9, INK, 0); g.restore(); }
   }
-  function arrow(ctx, x, y, dir, t) { g = ctx; g.save(); g.translate(x + dir * Math.sin(t * 4) * 5, y - Math.sin(t * 4) * 5); g.scale(dir, 1); g.rotate(-.62); poly([[-34, -7], [8, -7], [8, -19], [36, 0], [8, 19], [8, 7], [-34, 7]], '#ffd23e', 4); g.restore(); }
+  function arrow(ctx, x, y, dir, t, tip = -.62) { g = ctx; g.save(); g.translate(x + dir * Math.sin(t * 4) * 5, y - Math.sin(t * 4) * 5); g.scale(dir, 1); g.rotate(tip); poly([[-34, -7], [8, -7], [8, -19], [36, 0], [8, 19], [8, 7], [-34, 7]], '#ffd23e', 4); g.restore(); }
   function sign(ctx, x, y, stage) {
     g = ctx; const name = CAMPS[stage]; g.save(); g.translate(x, y);
     for (const k of [-70, 70]) box(k - 6, -62, 12, 62, 3, '#8c5a34'); box(-122, -136, 244, 80, 14, '#fff3d6'); box(-114, -128, 228, 25, 8, '#ff6b4a', 0);
@@ -5724,6 +5779,12 @@ const Art = (() => {
       for (const e of [L + 5, L + W - 5]) oval(e, th / 2, 8, th / 2 + 3, '#ffc531', 3.8);
     }
     g.restore();
+  }
+  // Something solid in the way: a tall wall to go under, or a thick roof to keep low beneath.
+  function wall(ctx, p, x, y, tint) {
+    g = ctx; g.save(); g.translate(x - p.w / 2, y); g.beginPath(); g.roundRect(0, 0, p.w, p.deep, 9); g.fillStyle = tint[1]; g.fill(); g.save(); g.clip();
+    for (let r = 0; r * 30 < p.deep; r++) for (let q = -1; q * 58 < p.w; q++) { g.beginPath(); g.roundRect(q * 58 + (r % 2 ? 29 : 0) + 2, r * 30 + 2, 54, 26, 5); g.fillStyle = tint[0]; g.globalAlpha = (q * 7 + r * 5) % 3 ? 1 : .72; g.fill(); } g.globalAlpha = 1;
+    for (let i = -1; i < p.w / 26 + 1; i++) poly([[i * 26, p.deep], [i * 26 + 13, p.deep], [i * 26 + 26, p.deep - 17], [i * 26 + 13, p.deep - 17]], '#ffd23e', 0); g.restore(); seg([[4, p.deep - 18], [p.w - 4, p.deep - 18]], 3.5); g.beginPath(); g.roundRect(0, 0, p.w, p.deep, 9); line(4.6); g.stroke(); g.restore();
   }
   function fanBase(ctx, x, y, t) {
     g = ctx; g.save(); g.translate(x, y); box(-62, 4, 124, 54, 14, '#5b6b8c', 4.4); box(-52, 26, 104, 22, 8, '#3d4a66', 0); shine(-50, 11, 40, 6, 3, .4); for (const e of [-34, 0, 34]) oval(e, 37, 5, 5, '#ffc531', 2.4);
@@ -6035,7 +6096,7 @@ const Art = (() => {
   function martMini(ctx, W, H, m, o) {
     const k = Math.min(W / m.W, H / m.H); g = ctx; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); g.translate((W - m.W * k) / 2, (H - m.H * k) / 2); g.scale(k, k); box(10, 30, m.W - 20, m.H - 40, 40, '#f6ead2', 14); for (const [x, y] of m.tables) oval(x, y - 10, 40, 24, '#dfe7ea', 5); m.stalls.forEach(([x, y], i) => { const s = o.stalls[i]; box(x - 100, y - 84, 200, 106, 18, s ? s.color : '#cfd6dc', 11); if (s) { g.font = '800 40px system-ui,sans-serif'; g.textAlign = 'center'; let n = s.name; while (g.measureText(n).width > 184 && n.length > 2) n = n.slice(0, -2) + '…'; word(n, x, y - 38, 40, '#fff', 11); word(s.coins + '', x, y + 6, 40, '#fff', 11); } }); for (const p of o.dots) oval(p.x, p.y - 14, p.big ? 44 : 30, p.big ? 44 : 30, p.c, p.big ? 15 : 10); g.setTransform(1, 0, 0, 1, 0, 0);
   }
-  return { martFloor, martTable, recipeStall, basket, martMini, food, podiumScene, field, hedge, flagPole, mini, mark, bay, fish: fishArt, hut, boat, trim, rod, pointer, gear, isle, ISLES, FOES, track, trap, foe, gem, trunk, coin, relic, shieldArt, street, get, cracks, ground, hero, badge, CHARS, cloud, arrow, sign, lantern, slideBar, fanBase, windLines, star, PAD, INK, names: Object.keys(DRAW) };
+  return { martFloor, martTable, recipeStall, basket, martMini, food, podiumScene, field, hedge, flagPole, mini, mark, bay, fish: fishArt, hut, boat, trim, rod, pointer, gear, isle, ISLES, FOES, track, trap, foe, gem, trunk, coin, relic, shieldArt, street, get, cracks, ground, hero, badge, CHARS, cloud, arrow, sign, lantern, slideBar, wall, fanBase, windLines, star, PAD, INK, names: Object.keys(DRAW) };
 })();
 // ---- Cloud Climb: the moving picture, touch buttons and question card ----
 // ---- Cloud Climb: the moving picture, shared by the student's game and the teacher's live view ----
@@ -6046,9 +6107,10 @@ const SPAN = 833;  // every game uses this;                                     
 const charOf = p => p.char >= 0 ? p.char : Purse.FREE[[...p.name].reduce((n, c) => (n * 31 + c.codePointAt(0)) >>> 0, 7) % 5];
 const mix = (a, b, t) => { const p = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)), x = p(a), y = p(b); return `rgb(${x.map((n, i) => Math.round(n + (y[i] - n) * t))})`; };
 const TRAIL = ['#ff5f57', '#ffb52e', '#ffe25a', '#5fd36a', '#43b8f2', '#9a6cf0'];
+let laid = null;                                         // the last mountain built, so the waiting area and the game share it
 function climbLayout(code, tough) {
-  const level = climbLevel(code, tough);
-  level.forEach((p, i) => { if (p.path) { const n = level.slice(i + 1).find(q => q.path); p.nextDir = n ? Math.sign(n.x - p.x) || 1 : p.dir; } if (p.kind === 'camp' && p.stage) { p.signX = p.hatch + (p.hatch > CLIMB.W / 2 ? -330 : 330); } });
+  const id = code + '/' + tough; if (laid && laid.id === id) return laid.level; const level = climbLevel(code, tough); laid = { id, level };
+  level.forEach((p, i) => { if (p.path) { const n = level.slice(i + 1).find(q => q.path); p.nextDir = n ? Math.sign(n.x - p.x) || 1 : p.dir; p.guide = p.kind === 'step' && n && n.kind === 'step' && n.y - p.y < 30 && !p.slope ? (n.y - p.y < -40 ? .5 : 0) : null; p.tail = p.kind === 'slide' && n && n.kind !== 'slide'; } if (p.kind === 'camp' && p.stage) { p.signX = p.hatch + (p.hatch > CLIMB.W / 2 ? -330 : 330); } });
   return level;
 }
 function climbPainter() {
@@ -6080,7 +6142,7 @@ function climbPainter() {
 
     ctx.save(); ctx.translate(-L, 0);
     for (const p of level) {
-      const y = sy(p.y); if (y < -210 - (p.kind === 'wind' ? 260 : leanOf(p)) || y > high + 230 + (p.kind === 'wind' ? 260 : leanOf(p))) continue;
+      const y = sy(p.y); if (y < -210 - (p.kind === 'wind' ? 260 : p.kind === 'wall' ? p.deep : leanOf(p)) || y > high + 230 + (p.kind === 'wind' ? 260 : leanOf(p))) continue;
       if (p.kind === 'camp') {
         const img = Art.ground(p.stage, sc), hole = HATCH + 16; ctx.save();
         if (p.stage) { ctx.beginPath(); ctx.rect(L - 20, y - 30, SPAN + 40, 160); ctx.rect(p.hatch - hole, y - 30, hole * 2, 160); ctx.clip('evenodd'); }
@@ -6093,10 +6155,10 @@ function climbPainter() {
         const at = p.stage ? p.signX : 200;
         Art.sign(ctx, at, y, p.stage); continue;
       }
-      if (['slide', 'fan', 'wind'].includes(p.kind)) {
-        if (Math.abs(p.x - L - SPAN / 2) > SPAN / 2 + 260) continue;
+      if (['slide', 'fan', 'wind', 'wall'].includes(p.kind)) {
+        if (Math.abs(p.x - L - SPAN / 2) > SPAN / 2 + 200 + Math.abs(p.w) / 2) continue; const tint = [['#f0a878', '#c97b4d'], ['#8fc9a4', '#5f9d78'], ['#b98a63', '#8a6142'], ['#a9b8c6', '#7b8c9c'], ['#a9c4ee', '#7896c9'], ['#7f8dab', '#576383'], ['#e0a35c', '#b0763a'], ['#c78bc0', '#955f92'], ['#8b83c9', '#605a9c'], ['#7fb7d9', '#5189ae']][p.stage]; if (p.kind === 'wall') { Art.wall(ctx, p, p.x, y, tint); continue; }
         if (p.kind === 'slide') Art.slideBar(ctx, p, p.x, y, t, [['#ff8a3c', '#d9601a'], ['#4db8f0', '#2b83bd'], ['#7ed36a', '#4a9c3a'], ['#ff7fb0', '#cf4d82'], ['#a98bf5', '#7657cc']][p.stage % 5]); else if (p.kind === 'fan') Art.fanBase(ctx, p.x, y, t); else Art.windLines(ctx, p.x, sy(p.low), sy(p.high), t, p.wide);
-        if (p.path && p.kind === 'slide' && p.y > best - 260) Art.arrow(ctx, p.x + p.dir * (p.w / 2 + 8), y + p.w / 2 - 92, p.dir, t);
+        if (p.path && p.kind === 'slide' && (p.tail || p.hole) && p.y > best - 460) Art.arrow(ctx, p.x + p.dir * (p.w / 2 + 8) * (p.tail ? 1 : -1), y + leanOf(p) * (p.tail ? 1 : -1) - 92, p.dir, t);
         continue;
       }
       const x = platX(p, me.t), img = Art.get(p.art, sc);
@@ -6109,7 +6171,7 @@ function climbPainter() {
       ctx.scale(p.size, p.size);
       const j = jelly.get(p); if (j) { const q = 1 - .38 * Math.sin((t - j) * 22) * Math.exp(-(t - j) * 6); ctx.translate(0, 56 * (1 - q)); ctx.scale(1, q); }
       ctx.drawImage(img.c, -p.w / p.size / 2 - Art.PAD, -Art.PAD, img.w, img.h); if (p.kind === 'crumble') Art.cracks(ctx, p.w / p.size, t, age); ctx.restore();
-      if (p.path && p.n % (p.stage < 5 ? 3 : 5) === 1 && p.y > best - 60) Art.arrow(ctx, x + p.dir * (p.w / 2 + 48), y - 74, p.nextDir || p.dir, t);
+      if (p.path && p.guide != null && p.y > best - 260) Art.arrow(ctx, x + p.nextDir * (p.w / 2 + 40), y - 66, p.nextDir, t, p.guide); else if (p.path && p.n % (p.stage < 5 ? 3 : 5) === 1 && p.y > best - 60) Art.arrow(ctx, x + p.dir * (p.w / 2 + 48), y - 74, p.nextDir || p.dir, t);
     }
     ctx.fillStyle = 'rgba(20,32,46,.32)'; ctx.fillRect(-400, 0, 400, high); ctx.fillRect(CLIMB.W, 0, 400, high);
     for (const q of pals.values()) {
