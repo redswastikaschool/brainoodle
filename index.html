@@ -4401,7 +4401,7 @@ const MART = {
   free(m, x, y) { return x > 48 && x < m.W - 48 && y > 130 && y < m.H - 40 && !m.stalls.some(([a, b]) => Math.abs(x - a) < 112 && y > b - 48 && y < b + 36) && !m.tables.some(([a, b]) => ((x - a) / 66) ** 2 + ((y - b) / 44) ** 2 < 1); },
   walk(m, me, dx, dy, far) { for (const a of [0, .5, -.5, 1, -1, 1.4, -1.4]) { const c = Math.cos(a), s = Math.sin(a), x = me.x + (dx * c - dy * s) * far * c, y = me.y + (dx * s + dy * c) * far * c; if (this.free(m, x, y)) { me.x = x; me.y = y; return true; } } return false; }
 };
-const BUILD = 40;                                        // raise this whenever the rules between teacher and student change
+const BUILD = 41;                                        // raise this whenever the rules between teacher and student change
 const MODES = { climb: ['Cloud Climb', ' m'], chest: ['Treasure Hunt', ' gold'], fish: ['Fishing Bay', ' coins'], flag: ['Capture the Flag', ' points'], recipe: ['Secret Recipe', ' coins'] };
 // The parts of a question set are its topics, in order. A chapter uses "Practice 1: …" as the topic.
 const partsOf = questions => { const m = new Map(); for (const q of questions) m.set(q.topic, (m.get(q.topic) || 0) + 1); return [...m]; }, practiceNo = t => { const m = /^\s*practice\s*(\w+)/i.exec(t); return m && m[1]; };
@@ -4502,7 +4502,7 @@ const FLAG = {
 
 // ================= Credits and characters to unlock =================
 const Purse = {
-  MIN: 10, STEPS: [[80, 1], [90, 2], [100, 3]],          // with at least 10 answers: 80% right earns 1 credit, 90% earns 2, all right earns 3
+  MIN: 10, STEPS: [[80, 2], [90, 3], [100, 5]],          // with at least 10 answers: 80% right earns 2 credits, 90% earns 3, all right earns 5
   FREE: [0, 1, 2, 3, 5],
   PRICE: { 6: 5, 8: 5, 7: 5, 15: 5, 13: 5, 4: 10, 9: 10, 12: 10, 17: 10, 11: 10, 10: 20, 16: 20, 14: 20, 18: 20, 19: 20, 20: 50 }, TOP: 20,
   KINDS: { 0: 'Common', 5: 'Uncommon', 10: 'Rare', 20: 'Unique', 50: 'Legendary' }, kind(c) { return this.KINDS[this.PRICE[c] || 0]; },
@@ -6857,7 +6857,7 @@ function offer(i) {
 // On the last screen: what this game earned, or what it would have taken.
 function earnings(v) {
   if (!v.purse) return ''; const p = v.answered ? Math.floor(100 * v.correct / v.answered) : 0, next = Purse.order.filter(c => Purse.PRICE[c] && !v.purse.own.includes(c)), can = next.some(c => Purse.PRICE[c] <= v.purse.c);
-  return h('div', { className: 'earned' + (v.purse.pay ? ' yes' : '') }, credit(), h('div', {}, h('b', {}, v.purse.pay ? `+${Purse.count(v.purse.pay)}! You have ${v.purse.c}.` : `No credits this time. You have ${v.purse.c}.`), h('span', {}, !v.purse.pay ? (v.answered < Purse.MIN ? `You answered ${v.answered}. Answer at least ${Purse.MIN} next time, with 80% or more right.` : `You got ${p}% right. Reach 80% next time to earn 1, 90% for 2 or 100% for 3.`) : (v.purse.pay < 3 ? `You got ${p}% right. ${v.purse.pay === 1 ? '90% earns 2 and 100% earns 3' : '100% earns 3'}. ` : 'All correct! ') + (!next.length ? 'You have unlocked every character!' : can ? 'Unlock a new character when you join the next game.' : 'Save up to unlock a new character.'))));
+  return h('div', { className: 'earned' + (v.purse.pay ? ' yes' : '') }, credit(), h('div', {}, h('b', {}, v.purse.pay ? `+${Purse.count(v.purse.pay)}! You have ${v.purse.c}.` : `No credits this time. You have ${v.purse.c}.`), h('span', {}, !v.purse.pay ? (v.answered < Purse.MIN ? `You answered ${v.answered}. Answer at least ${Purse.MIN} next time, with 80% or more right.` : `You got ${p}% right. Next time, ${Purse.STEPS.map(([x, c]) => `${x}% earns ${c}`).join(', ')}.`) : (p < 100 ? `You got ${p}% right. ${Purse.STEPS.filter(x => x[1] > v.purse.pay).map(([x, c]) => `${x}% earns ${c}`).join(' and ')}. ` : 'All correct! ') + (!next.length ? 'You have unlocked every character!' : can ? 'Unlock a new character when you join the next game.' : 'Save up to unlock a new character.'))));
 }
 function drawHud(v) {
   hud.hidden = false;
@@ -7211,7 +7211,7 @@ function exportPage(g, clsName, dates) {
 }
 function creditCard(cls, name) {                         // a student's credits and characters, with a way to put them right
   const box = h('section', { className: 'card credits' }), err = h('div', { className: 'err', role: 'alert' }), move = n => attempt(err, async () => { Purse.give(cls, name, n); draw(); });
-  const draw = () => { const x = Purse.of(cls, name), n = Purse.FREE.length + x.own.length; put(box, h('h3', {}, 'Credits', h('small', {}, x.c)), h('p', { className: 'sub' }, `For each game with ${Purse.MIN} or more answers: 80% correct earns 1, 90% earns 2, 100% earns 3. ${n} of ${Art.CHARS.length} characters unlocked${x.own.length ? ': ' + x.own.map(c => Art.CHARS[c].name).join(', ') : ''}.`), h('div', { className: 'row' }, h('button', { onclick: move(1) }, 'Give 1'), h('button', { onclick: move(5) }, 'Give 5'), h('button', { disabled: !x.c, onclick: move(-1) }, 'Take away 1')), err); };
+  const draw = () => { const x = Purse.of(cls, name), n = Purse.FREE.length + x.own.length; put(box, h('h3', {}, 'Credits', h('small', {}, x.c)), h('p', { className: 'sub' }, `For each game with ${Purse.MIN} or more answers: ${Purse.STEPS.map(([x, c]) => `${x}% correct earns ${c}`).join(', ')}. ${n} of ${Art.CHARS.length} characters unlocked${x.own.length ? ': ' + x.own.map(c => Art.CHARS[c].name).join(', ') : ''}.`), h('div', { className: 'row' }, h('button', { onclick: move(1) }, 'Give 1'), h('button', { onclick: move(5) }, 'Give 5'), h('button', { disabled: !x.c, onclick: move(-1) }, 'Take away 1')), err); };
   draw(); return box;
 }
 async function student(key) {
