@@ -4400,7 +4400,7 @@ const MART = {
   free(m, x, y) { return x > 48 && x < m.W - 48 && y > 130 && y < m.H - 40 && !m.stalls.some(([a, b]) => Math.abs(x - a) < 112 && y > b - 48 && y < b + 36) && !m.tables.some(([a, b]) => ((x - a) / 66) ** 2 + ((y - b) / 44) ** 2 < 1); },
   walk(m, me, dx, dy, far) { for (const a of [0, .5, -.5, 1, -1, 1.4, -1.4]) { const c = Math.cos(a), s = Math.sin(a), x = me.x + (dx * c - dy * s) * far * c, y = me.y + (dx * s + dy * c) * far * c; if (this.free(m, x, y)) { me.x = x; me.y = y; return true; } } return false; }
 };
-const BUILD = 37;                                        // raise this whenever the rules between teacher and student change
+const BUILD = 38;                                        // raise this whenever the rules between teacher and student change
 const MODES = { climb: ['Cloud Climb', ' m'], chest: ['Treasure Hunt', ' gold'], fish: ['Fishing Bay', ' coins'], flag: ['Capture the Flag', ' points'], recipe: ['Secret Recipe', ' coins'] };
 // The parts of a question set are its topics, in order. A chapter uses "Practice 1: …" as the topic.
 const partsOf = questions => { const m = new Map(); for (const q of questions) m.set(q.topic, (m.get(q.topic) || 0) + 1); return [...m]; }, practiceNo = t => { const m = /^\s*practice\s*(\w+)/i.exec(t); return m && m[1]; };
@@ -4503,8 +4503,8 @@ const FLAG = {
 const Purse = {
   MIN: 10, STEPS: [[80, 1], [90, 2], [100, 3]],          // with at least 10 answers: 80% right earns 1 credit, 90% earns 2, all right earns 3
   FREE: [0, 1, 2, 3, 5],
-  PRICE: { 6: 10, 8: 10, 7: 10, 15: 10, 13: 10, 4: 20, 9: 20, 12: 20, 17: 20, 11: 20, 10: 30, 16: 30, 14: 30, 18: 30, 19: 30, 20: 80 }, TOP: 20,
-  KINDS: { 0: 'Common', 10: 'Uncommon', 20: 'Rare', 30: 'Unique', 80: 'Legendary' }, kind(c) { return this.KINDS[this.PRICE[c] || 0]; },
+  PRICE: { 6: 5, 8: 5, 7: 5, 15: 5, 13: 5, 4: 10, 9: 10, 12: 10, 17: 10, 11: 10, 10: 20, 16: 20, 14: 20, 18: 20, 19: 20, 20: 50 }, TOP: 20,
+  KINDS: { 0: 'Common', 5: 'Uncommon', 10: 'Rare', 20: 'Unique', 50: 'Legendary' }, kind(c) { return this.KINDS[this.PRICE[c] || 0]; },
   get order() { return [...this.FREE, ...Object.keys(this.PRICE).map(Number).sort((a, b) => this.PRICE[a] - this.PRICE[b] || a - b)]; },
   prize(ok, n) { return n < this.MIN ? 0 : this.STEPS.reduce((w, [share, c]) => ok * 100 >= n * share ? c : w, 0); },
   count: n => `${n} ${n === 1 ? 'credit' : 'credits'}`,
