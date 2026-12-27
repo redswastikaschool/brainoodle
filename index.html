@@ -4267,7 +4267,7 @@ const THINGS = [
 ];
 // How deep each thing is. Landing places are solid: you cannot pass through them from below or from the side.
 const TALL = { steamer: 84, bowl: 70, cup: 86, cart: 150, chopsticks: 28, jelly: 56, tyres: 80, bucket: 94, roundabout: 38, climber: 100, slide: 28, log: 58, mushroom: 92, pot: 86, birdhouse: 94, leaf: 28, bricks: 62, tank: 112, aircon: 68, laundry: 44, puff: 62, balloon: 118, plane: 40, kite: 34, battery: 62, beaker: 104, magnet: 90, gear: 106, tube: 36, books: 76, eraser: 58, bag: 116, ruler: 36, pencil: 30, drum: 86, piano: 68, speaker: 116, xylophone: 50, guitar: 40, asteroid: 78, satellite: 62, rocket: 72, panel: 28, crystal: 104, planet: 112, moonrock: 68, comet: 36 };
-const SLIDE = { MAX: [340, 400, 470], PUSH: 720, WIDE: 250, DEEP: 44, HEAD: 168 }, WIND = 430;      // top sliding speed for each challenge, and how fast the wind lifts
+const SLIDE = { FROM: 4, COUNT: [1, 1, 2, 2, 3, 3], PUSH: 720, WIDE: 250, DEEP: 44, HEAD: 168 }, WIND = 430;      // slides begin on level 5 (counted from 0 here), with this many on each level from there; and how fast the wind lifts
 const BODY = 50, ROOM = 78, FLOOR = 74, HATCH = 125, LAST = 200;   // the climber's height, headroom always left above a landing place, floor depth, half the way through a floor, height of the last step
 function climbLevel(seed, tough = 1) {
   const T = [0, 1, 2].includes(tough) ? tough : 1;
@@ -4280,19 +4280,20 @@ function climbLevel(seed, tough = 1) {
     // k runs from 0 on level 1 to 1 on level 10. Everything below gets harder with it.
     const k = s / (CAMPS.length - 2), step = 103 + 26 * k, base = s * CLIMB.STAGE, set = THINGS[s], row = [], spare = [];
     let last = null, was = '', still = 0;                                                    // still: steps to go before the path may turn again
-    // Which special parts this level has, and how far up. Later levels have more slides.
+    // Which special parts this level has, and how far up. Slides start on level 5, then get faster, tighter and more common.
     const kinds = ['slide', 'bounce', 'wind']; for (let i = 2; i; i--) { const j = Math.floor(r() * (i + 1)); [kinds[i], kinds[j]] = [kinds[j], kinds[i]]; }
-    if (s >= 4) kinds[kinds.indexOf(s % 2 ? 'bounce' : 'wind')] = 'slide';
-    const parts = kinds.map((kind, i) => [kind, base + CLIMB.STAGE * [.1, .38, .65][i]]), extra = [];
+    const many = s < SLIDE.FROM ? 0 : SLIDE.COUNT[s - SLIDE.FROM], q5 = Math.max(0, (s - SLIDE.FROM) / (CAMPS.length - 2 - SLIDE.FROM)), grow = (from, to) => from[T] + (to[T] - from[T]) * q5;
+    if (!many) kinds.splice(kinds.indexOf('slide'), 1); else for (let i = 1; i < many; i++) { const at = kinds.findIndex(k => k !== 'slide'); kinds[at] = 'slide'; }
+    const parts = kinds.map((kind, i) => [kind, base + CLIMB.STAGE * (many ? [.1, .38, .65] : [.18, .55])[i]]), extra = [];
     const part = (kind, u) => {
       const A = { ...last, y: last.y + (u === dir ? 0 : kind === 'bounce' ? 96 : 68) }, ow = [1.1, 1, .9][T], step = (dx, dy, wide, more) => { const t = set.flat[Math.floor(r() * set.flat.length)], w = wide * ow; last = { x: A.x + u * dx, y: A.y + dy, w, size: w / t[1], deep: TALL[t[0]] * w / t[1], stage: s, kind: 'step', art: t[0], slope: 0, amp: 0, sp: 0, ph: 0, path: true, dir: u, ...more }; if (last.deep > 84 && !more) { last.art = set.flat[0][0]; last.size = w / set.flat[0][1]; last.deep = Math.min(96, TALL[last.art] * last.size); } row.push(last); return last; };
       last.amp = 0; last.slope = 0; if (last.kind === 'crumble') last.kind = 'step';
       if (kind === 'slide') {                            // up a short zigzag, down between two barriers, then jump off to the far side
-        step(232, 126, 122); step(-16, 254, 122); const top = step(300, 382, 150), from = 300 + top.w / 2 + 4, W = SLIDE.WIDE, max = SLIDE.MAX[T];
+        step(232, 126, 122); step(-16, 254, 122); const top = step(300, 382, 150), from = 300 + top.w / 2 + 4, W = SLIDE.WIDE, max = grow([290, 340, 400], [460, 490, 580]), cover = from + W * grow([.3, .36, .42], [.54, .56, .62]);
         const bar = (x, y, w, path) => ({ x: A.x + u * x, y: A.y + y, w, size: 1, deep: SLIDE.DEEP, stage: s, kind: 'slide', art: 'slide', slope: -u, amp: 0, sp: 0, ph: 0, path, dir: u, max, rail: !path });
         last = bar(from + W / 2, 378 - W / 2, W, true); row.push(last); const y = 378 - W;
-        extra.push([bar((262 + from + W * [.4, .46, .52][T]) / 2, 0, from + W * [.4, .46, .52][T] - 262, false), row.length]); const e = extra[extra.length - 1][0]; e.y = A.y + 378 + from - Math.abs(e.x - A.x) + SLIDE.HEAD + SLIDE.DEEP;
-        const far = from + W + [105, 120, 135][T]; const low = y + [100, 125, 150][T]; step(far + 70, low, 140); for (let q = 1; q < 6; q++) step(far + 70 + (q % 2 ? 236 + q * 7 : -q * 7), low + q * 127, 118);
+        extra.push([bar((262 + cover) / 2, 0, cover - 262, false), row.length]); const e = extra[extra.length - 1][0]; e.y = A.y + 378 + from - Math.abs(e.x - A.x) + SLIDE.HEAD + SLIDE.DEEP;
+        const far = from + W + grow([90, 105, 118], [144, 150, 172]); const low = y + grow([88, 108, 128], [142, 148, 172]); step(far + 70, low, 140); for (let q = 1; q < 6; q++) step(far + 70 + (q % 2 ? 236 + q * 7 : -q * 7), low + q * 127, 118);
       } else if (kind === 'bounce') { step(280, 74, 124 / ow, { kind: 'spring', art: 'jelly', size: 1, w: 124, deep: TALL.jelly }); step(500, [400, 425, 450][T], 150); still = 2; }
       else {                                             // a fan whose wind carries you up; steer off at the top
         const f = step(280, 112, 130, { kind: 'fan', art: 'fan', size: 1, w: 124, deep: 58 }); extra.push([{ x: f.x, y: f.y + 230, low: f.y, high: f.y + 455, wide: 78, w: -200, size: 1, deep: 0, stage: s, kind: 'wind', art: 'fan', slope: 0, amp: 0, sp: 0, ph: 0 }, row.length]);
@@ -4436,7 +4437,7 @@ const MART = {
   free(m, x, y) { return x > 48 && x < m.W - 48 && y > 130 && y < m.H - 40 && !m.stalls.some(([a, b]) => Math.abs(x - a) < 112 && y > b - 48 && y < b + 36) && !m.tables.some(([a, b]) => ((x - a) / 66) ** 2 + ((y - b) / 44) ** 2 < 1); },
   walk(m, me, dx, dy, far) { for (const a of [0, .5, -.5, 1, -1, 1.4, -1.4]) { const c = Math.cos(a), s = Math.sin(a), x = me.x + (dx * c - dy * s) * far * c, y = me.y + (dx * s + dy * c) * far * c; if (this.free(m, x, y)) { me.x = x; me.y = y; return true; } } return false; }
 };
-const BUILD = 43;                                        // raise this whenever the rules between teacher and student change
+const BUILD = 44;                                        // raise this whenever the rules between teacher and student change
 const MODES = { climb: ['Cloud Climb', ' m'], chest: ['Treasure Hunt', ' gold'], fish: ['Fishing Bay', ' coins'], flag: ['Capture the Flag', ' points'], recipe: ['Secret Recipe', ' coins'] };
 // The parts of a question set are its topics, in order. A chapter uses "Practice 1: …" as the topic.
 const partsOf = questions => { const m = new Map(); for (const q of questions) m.set(q.topic, (m.get(q.topic) || 0) + 1); return [...m]; }, practiceNo = t => { const m = /^\s*practice\s*(\w+)/i.exec(t); return m && m[1]; };
