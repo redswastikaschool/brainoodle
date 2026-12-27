@@ -59,7 +59,7 @@ button:focus-visible,input:focus-visible{outline:4px solid var(--gold);outline-o
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 .teacher{color:#fff;font-size:18px;font-weight:600;padding:12px}#net button{margin-left:14px;background:var(--gold);border-radius:99px;padding:8px 16px;font-weight:700}
-main:has(.chars){max-width:1240px;gap:16px;justify-content:center}.chars{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(6px,.9vw,12px);width:100%}.chars button{background:#bfe9fb;border:4px solid #14202e;border-radius:22px;padding:6px 4px 10px;display:grid;justify-items:center;box-shadow:0 5px 0 #14202e;min-width:0}.chars canvas{height:min(27vh,12vw,176px);max-width:100%;object-fit:contain;pointer-events:none}.chars b{font-size:clamp(12px,1.45vw,18px);font-weight:800;color:#14202e}@media(max-height:500px){main:has(.chars){gap:6px;padding:6px 14px}main:has(.chars) h2{font-size:20px}main:has(.chars) p{font-size:14px}.chars{gap:7px}.chars button{padding:2px 2px 5px;border-width:3px;border-radius:14px}.chars canvas{height:23vh}.chars b{font-size:13px;line-height:1.1}}body.grouping .chars canvas{height:min(24vh,11vw,165px)}.chars .on{background:var(--gold);transform:translateY(3px);box-shadow:0 2px 0 #14202e,0 0 0 5px #fff}
+main:has(.chars){max-width:1240px;gap:16px;justify-content:center}.chars{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(6px,.9vw,12px);width:100%}.chars button{background:#bfe9fb;border:4px solid #14202e;border-radius:22px;padding:6px 4px 10px;display:grid;justify-items:center;box-shadow:0 5px 0 #14202e;min-width:0}.chars canvas{height:min(27vh,12vw,176px);max-width:100%;object-fit:contain;pointer-events:none}.chars b{font-size:clamp(12px,1.45vw,18px);font-weight:800;color:#14202e}@media(max-height:500px){main:has(.chars){gap:6px;padding:6px 14px}main:has(.chars) h2{font-size:20px}main:has(.chars) p{font-size:14px}.chars{gap:7px}.chars button{padding:2px 2px 5px;border-width:3px;border-radius:14px}.chars canvas{height:23vh}.chars b{font-size:13px;line-height:1.1}}body.grouping .chars canvas{height:min(24vh,11vw,165px)}body .chars button{position:relative}.chars .locked{background:#8fb3bf}.chars .locked canvas{opacity:.42}.chars .locked b{color:#2b4350}.chars .can{background:#cfe6ec}.chars .can canvas{opacity:.75}.price{position:absolute;top:-7px;right:-5px;display:flex;align-items:center;gap:3px;background:#fff;border:3px solid #14202e;border-radius:12px;padding:1px 7px 1px 5px;font:800 15px/1.2 inherit;font-style:normal;font-weight:800;font-size:15px;color:#14202e}.price[hidden]{display:none}.can .price{background:#ffd84d}.lock{width:14px;height:15px}.credit{width:24px;height:24px;flex:none}.pick-top{display:flex;align-items:center;justify-content:center;gap:10px 22px;flex-wrap:wrap}.pick-top h2{margin:0}main:has(.chars)>p{max-width:none}.purse{display:flex;align-items:center;gap:7px;background:#fff;color:#14202e;border:3px solid #14202e;border-radius:99px;padding:4px 16px 4px 8px;font-weight:800;font-size:19px}.purse[hidden]{display:none}.offer{position:fixed;inset:0;z-index:60;background:rgba(8,28,36,.72);display:grid;place-items:center;padding:14px}.offer>div{background:#fff;color:#14202e;border:4px solid #14202e;border-radius:26px;padding:18px 26px;display:flex;align-items:center;gap:22px;max-width:640px}.offer canvas{width:clamp(110px,30vh,190px);height:clamp(110px,30vh,190px);background:#bfe9fb;border-radius:18px;flex:none}.offer h2{margin:0 0 6px;color:#14202e;font-size:28px;text-align:left}.offer p{margin:0 0 10px;color:#14202e;font-size:18px;text-align:left}.offer .row{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-start}.offer .go{display:flex;align-items:center;gap:8px;margin:0;min-height:48px}.offer .plain{background:#e6eef1;color:#14202e}.earned{display:flex;align-items:center;gap:14px;background:#0b5a62;color:#fff;border-radius:18px;padding:12px 20px;max-width:560px;width:100%;text-align:left}.earned .credit{width:44px;height:44px}.earned b{display:block;font-size:21px}.earned span{font-size:16px}.earned.yes{background:#ffd84d;color:#14202e}.paid{margin:14px 0}.credits{margin-bottom:18px}@media(max-height:500px){.price{font-size:12px;border-width:2px;top:-4px;right:-4px;padding:0 5px 0 3px}.lock{width:11px;height:12px}.purse{font-size:15px;padding:1px 12px 1px 5px}.credit{width:19px;height:19px}.offer h2{font-size:22px}.offer p{font-size:15px}}.chars .on{background:var(--gold);transform:translateY(3px);box-shadow:0 2px 0 #14202e,0 0 0 5px #fff}
 html,body{overscroll-behavior:none;touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}
 #turn{display:none}
 @media(orientation:portrait){body.climbing #turn{position:fixed;inset:0;z-index:20;background:var(--deep);color:#fff;display:grid;place-items:center;text-align:center;padding:30px}#turn b{display:block;font-size:clamp(28px,6vw,46px);line-height:1.15;margin:30px 0 14px}#turn span{display:block;font-size:19px;line-height:1.45;max-width:26em;margin:auto}#turn i{display:block;width:104px;height:144px;margin:auto;border:9px solid #fff;border-radius:18px;background:var(--sea);animation:turn 2.4s infinite}}
@@ -4400,7 +4400,7 @@ const MART = {
   free(m, x, y) { return x > 48 && x < m.W - 48 && y > 130 && y < m.H - 40 && !m.stalls.some(([a, b]) => Math.abs(x - a) < 112 && y > b - 48 && y < b + 36) && !m.tables.some(([a, b]) => ((x - a) / 66) ** 2 + ((y - b) / 44) ** 2 < 1); },
   walk(m, me, dx, dy, far) { for (const a of [0, .5, -.5, 1, -1, 1.4, -1.4]) { const c = Math.cos(a), s = Math.sin(a), x = me.x + (dx * c - dy * s) * far * c, y = me.y + (dx * s + dy * c) * far * c; if (this.free(m, x, y)) { me.x = x; me.y = y; return true; } } return false; }
 };
-const BUILD = 33;                                        // raise this whenever the rules between teacher and student change
+const BUILD = 34;                                        // raise this whenever the rules between teacher and student change
 const MODES = { climb: ['Cloud Climb', ' m'], chest: ['Treasure Hunt', ' gold'], fish: ['Fishing Bay', ' coins'], flag: ['Capture the Flag', ' points'], recipe: ['Secret Recipe', ' coins'] };
 // The parts of a question set are its topics, in order. A chapter uses "Practice 1: …" as the topic.
 const partsOf = questions => { const m = new Map(); for (const q of questions) m.set(q.topic, (m.get(q.topic) || 0) + 1); return [...m]; }, practiceNo = t => { const m = /^\s*practice\s*(\w+)/i.exec(t); return m && m[1]; };
@@ -4497,6 +4497,37 @@ const FLAG = {
     return !m.walls.some(([a, c, d, e]) => { const l = (d - a) ** 2 + (e - c) ** 2, u = l ? Math.max(0, Math.min(1, ((x - a) * (d - a) + (y - c) * (e - c)) / l)) : 0; return Math.hypot(x - a - u * (d - a), y - c - u * (e - c)) < 44; });
   },
   walk(m, me, dx, dy, far, team) { for (const a of [0, .5, -.5, 1, -1, 1.4, -1.4]) { const c = Math.cos(a), s = Math.sin(a), x = me.x + (dx * c - dy * s) * far * c, y = me.y + (dx * s + dy * c) * far * c; if (this.free(m, x, y, team)) { me.x = x; me.y = y; return true; } } return false; }
+};
+
+// ================= Credits and characters to unlock =================
+const Purse = {
+  WIN: 10, MIN: 10, SHARE: .8,                           // credits for a good game: at least 10 answers and 80% of them right
+  FREE: [0, 1, 2, 3, 5],
+  PRICE: { 6: 10, 8: 10, 7: 10, 15: 10, 13: 10, 4: 20, 9: 20, 12: 20, 17: 20, 11: 20, 10: 30, 16: 30, 14: 30, 18: 30, 19: 30 },
+  get order() { return [...this.FREE, ...Object.keys(this.PRICE).map(Number).sort((a, b) => this.PRICE[a] - this.PRICE[b] || a - b)]; },
+  good(answers) { const ok = answers.filter(a => a.ok).length; return answers.length >= this.MIN && ok * 10 >= answers.length * this.SHARE * 10; },
+  low: n => String(n).toLocaleLowerCase(),
+  all() { const a = load('tt-credits', {}); return a && typeof a === 'object' && !Array.isArray(a) ? a : {}; },
+  // e is everything ever earned and own is what was unlocked, so the credits left are always e less what those cost.
+  clean(x) { const own = [...new Set(Array.isArray(x && x.own) ? x.own : [])].filter(c => this.PRICE[c]); return { e: Math.max(0, Math.floor(Number(x && x.e)) || 0), own, last: String(x && x.last || '').slice(0, 40) }; },
+  spent(own) { return own.reduce((n, c) => n + this.PRICE[c], 0); },
+  of(cls, name) { const x = this.clean(cls && (this.all()[cls] || {})[this.low(name)]); return { ...x, c: Math.max(0, x.e - this.spent(x.own)) }; },
+  put(cls, name, x) { const a = this.all(), { e, own, last } = this.clean(x); a[cls] = { ...a[cls], [this.low(name)]: { e, own, last } }; keep('tt-credits', a); },
+  has(cls, name, c) { return this.FREE.includes(c) || (!!this.PRICE[c] && this.of(cls, name).own.includes(c)); },
+  unlock(cls, name, c) { const x = this.of(cls, name); if (!cls || !this.PRICE[c] || x.own.includes(c) || x.c < this.PRICE[c]) return false; this.put(cls, name, { ...x, own: [...x.own, c] }); return true; },
+  give(cls, name, n) { const x = this.of(cls, name); this.put(cls, name, { ...x, e: Math.max(this.spent(x.own), x.e + n) }); },
+  pay(g) {                                               // once for each finished game, even if saving is tried again
+    if (!g.classId || !g.startedAt) return; const a = this.all(), mine = { ...a[g.classId] }; let n = 0;
+    for (const p of g.players.values()) { if (!this.good(p.answers)) continue; const k = this.low(p.name), x = this.clean(mine[k]); p.pay = this.WIN; if (x.last === g.id) continue; mine[k] = { ...x, e: x.e + this.WIN, last: g.id }; n++; }
+    if (n) try { keep('tt-credits', { ...a, [g.classId]: mine }); } catch (e) { for (const p of g.players.values()) p.pay = 0; throw e; }
+  },
+  rename(cls, pairs) { const a = this.all(), m = a[cls]; if (!m) return; const was = { ...m }; for (const [x] of pairs) delete m[this.low(x)]; for (const [x, y] of pairs) if (was[this.low(x)]) m[this.low(y)] = m[this.low(y)] || was[this.low(x)]; keep('tt-credits', a); },
+  forget(cls) { const a = this.all(); if (a[cls]) { delete a[cls]; keep('tt-credits', a); } },
+  merge(b) {                                             // from a backup: for each student, whichever copy has earned more
+    if (!b || typeof b !== 'object' || Array.isArray(b)) return; const a = this.all();
+    for (const [cls, m] of Object.entries(b)) { if (!/^[\w-]{1,40}$/.test(cls) || !m || typeof m !== 'object') continue; a[cls] = { ...a[cls] }; for (const [k, v] of Object.entries(m).slice(0, 200)) { const x = this.clean(v), y = this.clean(a[cls][k]); if (!a[cls][k] || x.e > y.e || (x.e === y.e && x.own.length > y.own.length)) a[cls][k] = x; } }
+    keep('tt-credits', a);
+  }
 };
 
 class Game {
@@ -4644,7 +4675,12 @@ class Game {
   }
 
   act(p, m) {
-    if (m.t === 'char') { if (this.state !== 'ended' && Number.isInteger(m.c) && m.c >= 0 && m.c < Art.CHARS.length) { p.char = m.c; this.touch(); this.sendTo(p); } return; }
+    if (m.t === 'char') { if (this.state !== 'ended' && Number.isInteger(m.c) && m.c >= 0 && m.c < Art.CHARS.length && Purse.has(this.classId, p.name, m.c)) { p.char = m.c; this.touch(); this.sendTo(p); } return; }
+    if (m.t === 'unlock') {
+      if (this.state === 'ended' || !(this.state === 'lobby' || p.char < 0) || !Number.isInteger(m.c)) return;
+      try { if (Purse.unlock(this.classId, p.name, m.c)) { p.char = m.c; p.note = `${Art.CHARS[m.c].name} is yours to keep!`; this.touch(); } } catch { p.note = 'That could not be saved. Tell your teacher.'; }
+      return this.sendTo(p);
+    }
     if (m.t === 'pos' && this.state === 'lobby') { if ([m.x, m.y].every(Number.isFinite)) { p.lx = m.x; p.ly = m.y; } return; }     // walking about before the start
     if (m.t === 'team') { if (this.grouped) this.pickGroup(p, m.k); return; }
     if (this.mode === 'recipe' && (m.t === 'secret' ? this.state !== 'ended' : this.state === 'playing' && ['open', 'sneak', 'guess', 'leave', 'clean'].includes(m.t))) { p.lastAt = Date.now(); this.recipeAct(p, m); this.touch(); return this.sendTo(p); }
@@ -4867,6 +4903,7 @@ class Game {
       phase: p.phase, key: p.key, mode: this.mode, char: p.char, gain: this.gain, tough: this.tough, left: this.timeLeft(), note: p.note, players: this.players.size
     };
     if (this.mode === 'recipe') Object.assign(v, { secret: p.secret, id: p.id });
+    if (this.classId && (this.state === 'lobby' || this.state === 'ended' || p.char < 0)) { const x = Purse.of(this.classId, p.name); v.purse = { c: x.c, own: x.own, pay: p.pay || 0 }; }
     if (this.grouped) Object.assign(v, { grouped: 1, id: p.id, team: p.team, teams: this.teams, pick: this.pick, scores: this.scores, ...(this.state === 'lobby' && { sizes: this.groupSizes(), open: this.scores.map((x, k) => k === p.team || this.groupOpen(k, p)) }), ...(this.state === 'ended' && { places: this.places() }) });
     if (this.state === 'ended') {
       const list = this.ranked();
@@ -4907,7 +4944,7 @@ class Game {
         const latest = new Map(p.answers.map(a => [a.q, a.ok]));
         return {
           id: p.id, name: p.name, char: this.state === 'ended' ? charOf(p) : p.char, gold: p.gold, online: !!p.send, streak: p.streak,
-          answered: p.answers.length, correct: p.answers.filter(a => a.ok).length,
+          answered: p.answers.length, correct: p.answers.filter(a => a.ok).length, pay: p.pay || 0,
           mastered: [...latest.values()].filter(Boolean).length,
           ...(this.mode === 'climb' && { px: p.px, py: p.py, top: p.top, earned: p.earned, used: p.used, ask: p.ask, phase: p.phase, q: this.state === 'playing' && this.questions[p.qi] ? this.questions[p.qi].q : '' }),
           ...(this.mode === 'flag' && { team: p.team, caps: p.caps, tags: p.tags, carry: p.carry, power: this.power(p), ask: p.ask, phase: p.phase, q: this.state === 'playing' && this.questions[p.qi] ? this.questions[p.qi].q : '' }),
@@ -5195,7 +5232,7 @@ const Host = (() => {
     try {
       const r = g.report();
       if (r.startedAt && r.players.some(p => p.answers.length)) saveReports([r, ...reports().filter(x => x.id !== r.id)]);
-      g.filed = true; saveError = ''; localStorage.removeItem('tt-live');
+      Purse.pay(g); g.filed = true; saveError = ''; localStorage.removeItem('tt-live');
     } catch (e) { saveError = e.message; }
   }
   setInterval(() => { if (dirty) snapshot(); }, 1500);
@@ -5363,7 +5400,7 @@ const Host = (() => {
       if (extra === 'progress') return classProgress(found, reports());
       if (method === 'GET') return found;
       if (method === 'PUT') { store(list.map(x => x.id === id ? { id, ...clean(body) } : x)); return {}; }
-      if (method === 'DELETE') { store(list.filter(x => x.id !== id)); return {}; }
+      if (method === 'DELETE') { store(list.filter(x => x.id !== id)); if (!isSet) Purse.forget(id); return {}; }
     }
     if (kind === 'games') {
       if (running()) throw new Bad('Another game is still open. End it first.');
@@ -5394,9 +5431,9 @@ const Host = (() => {
     rename(classId, names) {                              // past results follow a student to a new name
       const low = x => x.toLocaleLowerCase(), to = new Map(names.map(([a, b]) => [low(a), b])); let n = 0;
       const list = reports().map(r => { if (r.classId !== classId) return r; const here = new Set(r.players.map(p => low(p.name))); return { ...r, players: r.players.map(p => { const b = to.get(low(p.name)); if (!b || here.has(low(b))) return p; n++; return { ...p, name: b }; }) }; });
-      if (n) saveReports(list);
+      if (n) saveReports(list); Purse.rename(classId, names);
     },
-    backup: () => ({ app: 'treasure-tide', savedAt: new Date().toISOString(), sets: sets(), classes: classes(), reports: reports(), folders: load('tt-folders', { list: [], of: {} }) }),
+    backup: () => ({ app: 'treasure-tide', savedAt: new Date().toISOString(), sets: sets(), classes: classes(), reports: reports(), folders: load('tt-folders', { list: [], of: {} }), credits: Purse.all() }),
     restoreBackup(b) {
       if (!b || b.app !== 'treasure-tide' || ![b.sets, b.classes, b.reports].every(Array.isArray)) throw new Bad(b && b.app === 'treasure-tide' && b.kind === 'classes' ? 'That file holds classes only. Open the Classes page and tap Import.' : 'That is not a Brainoodle backup file.');
       const ids = l => l.every(x => x && typeof x.id === 'string');
@@ -5404,7 +5441,7 @@ const Host = (() => {
       const s = b.sets.map(x => ({ id: x.id, ...cleanSet(x) })), c = b.classes.map(x => ({ id: x.id, ...cleanClass(x) }));
       const r = b.reports.filter(x => Array.isArray(x.players) && Array.isArray(x.questions) && x.players.every(p => Array.isArray(p.answers) && p.answers.every(a => x.questions[a.q])));
       const merge = (a, b) => [...b, ...a.filter(x => !b.some(y => y.id === x.id))];
-      saveSets(merge(sets(), s)); keep('tt-classes', merge(classes(), c)); saveReports(merge(reports(), r));
+      saveSets(merge(sets(), s)); keep('tt-classes', merge(classes(), c)); saveReports(merge(reports(), r)); Purse.merge(b.credits);
       if (b.folders && Array.isArray(b.folders.list) && b.folders.of && typeof b.folders.of === 'object') {      // the teacher's own folders
         const now = load('tt-folders', { list: [], of: {} }), extra = b.folders.list.filter(f => f && typeof f.id === 'string' && str(f.name, 30)).map(f => ({ id: f.id, name: str(f.name, 30), shade: str(f.shade, 10) })), list = merge(now.list, extra);
         keep('tt-folders', { list, of: { ...now.of, ...Object.fromEntries(Object.entries(b.folders.of).filter(([, id]) => extra.some(f => f.id === id))) } });
@@ -5877,7 +5914,7 @@ const SKY = [['#5cc8f2', '#c9f1ff'], ['#4fc3f0', '#fff0c2'], ['#59c6dd', '#d2f5d
 const HILL = [['#8fd6c2', '#69c0a6'], ['#a5d98a', '#7cc268'], ['#8ed29a', '#64b877'], ['#a7c3dd', '#86a9ca']];
 const SPAN = 833;  // every game uses this;                                      // always the same width of world on screen, so the picture never zooms
 // The chosen character, or a steady stand-in for anyone who has not chosen.
-const charOf = p => p.char >= 0 ? p.char : [...p.name].reduce((n, c) => (n * 31 + c.codePointAt(0)) >>> 0, 7) % Art.CHARS.length;
+const charOf = p => p.char >= 0 ? p.char : Purse.FREE[[...p.name].reduce((n, c) => (n * 31 + c.codePointAt(0)) >>> 0, 7) % 5];
 const mix = (a, b, t) => { const p = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)), x = p(a), y = p(b); return `rgb(${x.map((n, i) => Math.round(n + (y[i] - n) * t))})`; };
 const TRAIL = ['#ff5f57', '#ffb52e', '#ffe25a', '#5fd36a', '#43b8f2', '#9a6cf0'];
 function climbLayout(code, tough) {
@@ -6757,17 +6794,23 @@ const unit = v => unitOf(v.mode);
 let choosing = null, again = false, latest = null;       // again: the student went back to change their character
 function choose(v) {
   if (!choosing || !choosing.el.isConnected) {
-    const cards = Art.CHARS.map((C, i) => { const c = h('canvas', { width: 170, height: 220 }); const b = h('button', { 'aria-label': C.name, onclick: () => { again = false; link.send({ t: 'char', c: i }); } }, c, h('b', {}, C.name)); b.cv = c; return b; });
+    const cards = Purse.order.map(i => { const C = Art.CHARS[i], c = h('canvas', { width: 170, height: 220 }), b = h('button', { onclick: () => { if (b.lock) return offer(i); again = false; link.send({ t: 'char', c: i }); } }, c, h('b', {}, C.name), h('i', { className: 'price', hidden: true })); b.cv = c; b.n = i; return b; });
     const el = h('div', { className: 'chars' }, cards), title = h('h2', {}), note = h('p', { role: 'status' });
-    const groups = h('div', { className: 'g-pick', hidden: true }); const back = h('button', { className: 'go', hidden: true, onclick: () => { again = false; render(latest); } }, 'Back to the start'); show(title, groups, el, note, back); choosing = { el, cards, title, note, groups, back, on: -1 };
+    const groups = h('div', { className: 'g-pick', hidden: true }); const back = h('button', { className: 'go', hidden: true, onclick: () => { again = false; render(latest); } }, 'Back to the start'); const purse = h('div', { className: 'purse', hidden: true }); show(h('div', { className: 'pick-top' }, title, purse), groups, el, note, back); choosing = { el, cards, title, note, groups, back, purse, on: -1 };
     const mine = choosing, t0 = performance.now();
     (function spin(now) {
       if (choosing !== mine || !el.isConnected) return;
       requestAnimationFrame(spin); const t = (now - t0) / 1000 || 0;
-      cards.forEach((b, i) => { const g = b.cv.getContext('2d'), on = i === mine.on, hop = on ? Math.abs(Math.sin(t * 5)) : 0; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 170, 220); g.setTransform(2.3, 0, 0, 2.3, 85, 204); Art.hero(g, { x: 0, y: -hop * 12, look: i, t, seed: i * .7, sq: on ? .94 + hop * .12 : 1, lift: hop * .7, vx: 0, face: Math.sin(t * .8 + i) > 0 ? 1 : -1, name: '' }); });
+      cards.forEach(b => { if (b.lock && b.still) return; b.still = b.lock; const i = b.n, g = b.cv.getContext('2d'), on = i === mine.on, hop = on ? Math.abs(Math.sin(t * 5)) : 0; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 170, 220); g.setTransform(2.3, 0, 0, 2.3, 85, 204); Art.hero(g, { x: 0, y: -hop * 12, look: i, t, seed: i * .7, sq: on ? .94 + hop * .12 : 1, lift: hop * .7, vx: 0, face: Math.sin(t * .8 + i) > 0 ? 1 : -1, name: '' }); });
     })(t0);
   }
-  choosing.back.hidden = !again; choosing.on = v.char; choosing.cards.forEach((b, i) => b.classList.toggle('on', i === v.char));
+  choosing.back.hidden = !again; choosing.on = v.char; 
+  const own = v.purse ? v.purse.own : [], coins = v.purse ? v.purse.c : 0;
+  for (const b of choosing.cards) {
+    const C = Art.CHARS[b.n], cost = Purse.PRICE[b.n]; b.lock = !!cost && !own.includes(b.n); b.classList.toggle('on', b.n === v.char); b.classList.toggle('locked', b.lock); b.classList.toggle('can', b.lock && !!v.purse && coins >= cost);
+    b.setAttribute('aria-label', b.lock ? `${C.name}, locked, ${cost} credits` : C.name); const tag = b.lastChild; tag.hidden = !b.lock; if (b.lock && !tag.firstChild) put(tag, padlock(), cost);
+  }
+  choosing.purse.hidden = !v.purse; if (v.purse) put(choosing.purse, credit(), `${coins} ${coins === 1 ? 'credit' : 'credits'}`);
   choosing.title.textContent = v.char >= 0 && v.grouped && v.pick === 'choose' && v.state === 'lobby' && v.team < 0 ? 'Now choose your group!' : v.char < 0 ? `Hi ${v.name}! Choose your character` : `${Art.CHARS[v.char].name} is ready ${({ climb: 'to climb', fish: 'to fish', flag: 'to run', recipe: 'to cook' })[v.mode] || 'to hunt'}!`;
   choosing.groups.hidden = !v.grouped; document.body.classList.toggle('grouping', !!v.grouped);
   if (v.grouped) {
@@ -6775,6 +6818,25 @@ function choose(v) {
     put(choosing.groups, free ? T.slice(0, v.teams).map((t, k) => h('button', { className: k === v.team ? 'on' : '', style: `background:${t[1]}`, disabled: !v.open[k], onclick: () => link.send({ t: 'team', k }) }, h('b', {}, t[0]), h('small', {}, k === v.team ? `You are here (${v.sizes[k]})` : v.open[k] ? `${v.sizes[k]} in` : `Full (${v.sizes[k]})`))) : v.team >= 0 && h('div', { style: `background:${T[v.team][1]}` }, `You are in the ${T[v.team][0]} group`));
   }
   choosing.note.textContent = v.mode === 'recipe' && v.state === 'lobby' && !(v.grouped && v.char >= 0) ? 'Tap the one you like. You can change until the game starts.' : v.grouped && v.state === 'lobby' ? (v.pick === 'choose' && v.team < 0 ? 'Choose your group too. When a group is full, pick another one.' : v.mode === 'recipe' ? 'Earn coins for your group, and guess the other groups’ recipes!' : 'Grab another group’s flag and run it home. Tag anyone on your side of the field!') : v.state === 'lobby' ? (v.char < 0 ? 'Tap the one you like. You can change until the game starts.' : v.mode === 'climb' ? 'Your teacher will start soon. Hold your iPad sideways, and tap Jump twice to go higher. Everything is solid: jump around it, not through it!' : v.mode === 'fish' ? 'Your teacher will start soon. Answer for bait. When a fish bites, stop the marker on green for better fish!' : 'Your teacher will start soon. Answer to open chests: safe, lucky or wild. Clear all six islands!') : 'The game has started. Tap one to join in.';
+  if (v.purse && !(v.grouped && v.char >= 0)) choosing.note.textContent = `Answer ${Purse.MIN} or more questions and get ${Purse.SHARE * 100}% right to earn ${Purse.WIN} credits. Tap a locked character to see its price.`;
+}
+const svgBit = (cls, box, ...parts) => { const s = document.createElementNS(NS, 'svg'); s.setAttribute('viewBox', box); s.setAttribute('aria-hidden', 'true'); s.setAttribute('class', cls); for (const [d, fill, line] of parts) { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); p.setAttribute('fill', fill); if (line) { p.setAttribute('stroke', '#14202e'); p.setAttribute('stroke-width', line); p.setAttribute('stroke-linejoin', 'round'); } s.append(p); } return s; };
+const padlock = () => svgBit('lock', '0 0 24 26', ['M6 12V8a6 6 0 0 1 12 0v4', 'none', 3], ['M3.500 11.500h17v12h-17z', '#ffc531', 2.500], ['M10.800 15.500h2.400v4.500h-2.400z', '#14202e']);
+const credit = () => svgBit('credit', '0 0 28 28', ['M14 2a12 12 0 1 0 0 24a12 12 0 0 0 0-24z', '#ffc531', 2.600], ['M14 6.800l2.200 4.600 5 .7-3.700 3.500 1 5L14 18.200 9.500 20.600l1-5-3.700-3.500 5-.7z', '#fff8dc', 1.600]);
+// A locked character: what it costs, and a second tap to agree, so that nobody spends credits by accident.
+function offer(i) {
+  const v = latest, C = Art.CHARS[i], cost = Purse.PRICE[i], old = document.querySelector('.offer'); if (old) old.remove();
+  const cv = h('canvas', { width: 340, height: 340 }), g = cv.getContext('2d'), t0 = performance.now(), short = v.purse ? cost - v.purse.c : 0, close = () => box.remove();
+  const box = h('div', { className: 'offer', role: 'dialog', 'aria-label': C.name, onclick: e => { if (e.target === box) close(); } }, h('div', {}, cv, h('div', {}, h('h2', {}, C.name),
+    !v.purse ? h('p', {}, 'Credits work only when your teacher picks your class for the game. Choose a free character this time.') : short > 0 ? [h('p', {}, `${C.name} costs ${cost} credits. You have ${v.purse.c}, so you need ${short} more.`), h('p', {}, `Answer ${Purse.MIN} or more questions and get ${Purse.SHARE * 100}% right to earn ${Purse.WIN} credits.`)] : h('p', {}, `Unlock ${C.name} for ${cost} credits? It is yours to keep. You will have ${-short} left.`),
+    h('div', { className: 'row' }, v.purse && short <= 0 && h('button', { className: 'go', onclick: () => { again = false; link.send({ t: 'unlock', c: i }); close(); } }, credit(), `Unlock for ${cost}`), h('button', { className: 'go plain', onclick: close }, v.purse && short <= 0 ? 'Not now' : 'OK')))));
+  document.body.append(box);
+  (function spin(now) { if (!box.isConnected) return; if (!choosing || !choosing.el.isConnected) return close(); requestAnimationFrame(spin); const t = (now - t0) / 1000 || 0, hop = Math.abs(Math.sin(t * 3)); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 340, 340); g.setTransform(3.4, 0, 0, 3.4, 170, 318); Art.hero(g, { x: 0, y: -hop * 9, look: i, t, seed: 1, sq: .95 + hop * .1, lift: hop * .6, vx: 0, face: Math.sin(t) > 0 ? 1 : -1, name: '' }); })(t0);
+}
+// On the last screen: what this game earned, or what it would have taken.
+function earnings(v) {
+  if (!v.purse) return ''; const p = v.answered ? Math.floor(100 * v.correct / v.answered) : 0, next = Purse.order.filter(c => Purse.PRICE[c] && !v.purse.own.includes(c)), can = next.some(c => Purse.PRICE[c] <= v.purse.c);
+  return h('div', { className: 'earned' + (v.purse.pay ? ' yes' : '') }, credit(), h('div', {}, h('b', {}, v.purse.pay ? `+${v.purse.pay} credits! You have ${v.purse.c}.` : `No credits this time. You have ${v.purse.c}.`), h('span', {}, !v.purse.pay ? (v.answered < Purse.MIN ? `You answered ${v.answered}. Answer at least ${Purse.MIN} next time, with ${Purse.SHARE * 100}% right.` : `You got ${p}% right. Reach ${Purse.SHARE * 100}% next time to earn ${Purse.WIN}.`) : !next.length ? 'You have unlocked every character!' : can ? 'Unlock a new character when you join the next game.' : 'Save up to unlock a new character.')));
 }
 function drawHud(v) {
   hud.hidden = false;
@@ -6828,10 +6890,10 @@ function ended(v) {
   if (v.places && v.team >= 0) {
     const flags = v.mode === 'flag';
     const at = v.places.findIndex(q => q.k === v.team), won = v.places[0], T = FLAG.TEAMS;
-    return reveal(h('h1', {}, at === 0 ? `Your group won! Well done, ${T[v.team][0]}!` : `${T[won.k][0]} won. ${T[v.team][0]} came ${place(at + 1)}.`), h('p', {}, `You ${flags ? 'scored' : 'finished with'} ${v.gold} ${flags ? 'points' : 'coins'} for your group. ${v.correct} of ${v.answered} answers correct.`), h('ol', { className: 'board' }, v.places.map((q, i) => h('li', { className: q.k === v.team ? 'me' : '' }, i + 1, h('i', { className: 'g-spot', style: `background:${T[q.k][1]}` }), h('span', {}, T[q.k][0]), flags ? `${q.s} ${q.s === 1 ? 'flag' : 'flags'}` : `${q.g} coins`))), h('h2', {}, 'Top players'), h('ol', { className: 'board' }, v.top.map((t, i) => h('li', { className: t.me ? 'me' : '' }, i + 1, h('span', {}, t.name), t.gold))),
+    return reveal(h('h1', {}, at === 0 ? `Your group won! Well done, ${T[v.team][0]}!` : `${T[won.k][0]} won. ${T[v.team][0]} came ${place(at + 1)}.`), h('p', {}, `You ${flags ? 'scored' : 'finished with'} ${v.gold} ${flags ? 'points' : 'coins'} for your group. ${v.correct} of ${v.answered} answers correct.`), earnings(v), h('ol', { className: 'board' }, v.places.map((q, i) => h('li', { className: q.k === v.team ? 'me' : '' }, i + 1, h('i', { className: 'g-spot', style: `background:${T[q.k][1]}` }), h('span', {}, T[q.k][0]), flags ? `${q.s} ${q.s === 1 ? 'flag' : 'flags'}` : `${q.g} coins`))), h('h2', {}, 'Top players'), h('ol', { className: 'board' }, v.top.map((t, i) => h('li', { className: t.me ? 'me' : '' }, i + 1, h('span', {}, t.name), t.gold))),
       v.review.length > 0 && h('h2', {}, 'Look at these again'), v.review.map(r => h('div', { className: 'fix' }, h('p', {}, frac(r.q)), h('div', { className: 'ans' }, frac(r.a)), r.explain && h('p', {}, frac(r.explain)))));
   }
-  reveal(h('h1', {}, !(v.top[0] && v.top[0].gold) ? 'No one scored this time' : v.rank === 1 ? 'You came first!' : `You came ${v.rank} of ${v.players}`), h('p', {}, `${v.mode === 'climb' ? 'You climbed ' + v.gold + ' m' : v.mode === 'fish' ? 'You earned ' + v.gold + ' coins' : v.mode === 'recipe' ? 'You finished with ' + v.gold + ' coins' : v.gold + ' gold'}. ${v.correct} of ${v.answered} answers correct.`),
+  reveal(h('h1', {}, !(v.top[0] && v.top[0].gold) ? 'No one scored this time' : v.rank === 1 ? 'You came first!' : `You came ${v.rank} of ${v.players}`), h('p', {}, `${v.mode === 'climb' ? 'You climbed ' + v.gold + ' m' : v.mode === 'fish' ? 'You earned ' + v.gold + ' coins' : v.mode === 'recipe' ? 'You finished with ' + v.gold + ' coins' : v.gold + ' gold'}. ${v.correct} of ${v.answered} answers correct.`), earnings(v),
     h('ol', { className: 'board' }, v.top.map((t, i) => h('li', { className: t.me ? 'me' : '' }, i + 1, h('span', {}, t.name), t.gold + (v.mode === 'climb' ? ' m' : '')))),
     v.review.length > 0 && h('h2', {}, 'Look at these again'),
     v.review.map(r => h('div', { className: 'fix' }, h('p', {}, frac(r.q)), h('div', { className: 'ans' }, frac(r.a)), r.explain && h('p', {}, frac(r.explain)))));
@@ -7124,6 +7186,11 @@ function exportPage(g, clsName, dates) {
     box('Every answer', 'One row for each answer, for your own analysis.', 'Download for Excel', save('answers', () => [['When', 'Class', 'Student', 'Set', 'Topic', 'Question', 'Answer given', 'Correct answer', 'Result'], ...g.games.flatMap(r => r.players.flatMap(p => p.answers.map(a => { const q = r.questions[a.q]; return [new Date(a.at).toLocaleString(), r.className, p.name, r.title, q.topic, inWords(q.q), inWords(q.options[a.c]), inWords(q.options[q.answer]), a.ok ? 'Correct' : 'Wrong']; })))])),
     box('Print or save as PDF', 'Prints the overview for this class and period.', 'Print overview', () => { location.hash = '#/reports/overview'; setTimeout(() => print(), 700); })), h('p', { className: 'sub' }, `These files hold student names. They cover ${clsName}. ${dates}.`)];
 }
+function creditCard(cls, name) {                         // a student's credits and characters, with a way to put them right
+  const box = h('section', { className: 'card credits' }), err = h('div', { className: 'err', role: 'alert' }), move = n => attempt(err, async () => { Purse.give(cls, name, n); draw(); });
+  const draw = () => { const x = Purse.of(cls, name), n = Purse.FREE.length + x.own.length; put(box, h('h3', {}, 'Credits', h('small', {}, x.c)), h('p', { className: 'sub' }, `Earns ${Purse.WIN} for each game with ${Purse.MIN} or more answers and ${Purse.SHARE * 100}% correct. ${n} of ${Art.CHARS.length} characters unlocked${x.own.length ? ': ' + x.own.map(c => Art.CHARS[c].name).join(', ') : ''}.`), h('div', { className: 'row' }, h('button', { onclick: move(10) }, 'Give 10'), h('button', { disabled: !x.c, onclick: move(-Math.min(10, x.c)) }, `Take away ${Math.min(10, x.c) || 10}`)), err); };
+  draw(); return box;
+}
 async function student(key) {
   const d = await call('GET', 'home'), id = encodeURIComponent(decodeURIComponent(key || '')), cls = decodeURIComponent(id).split('~')[0], g = gather(cls === '-' ? '' : cls, view.period, d.classes), s = g.students.find(x => x.key === id), far = gather(cls === '-' ? '' : cls, 'all', d.classes).students.find(x => x.key === id);
   if (!far) throw new Bad('That student has no results.');
@@ -7134,6 +7201,7 @@ async function student(key) {
     show(h('div', { className: 'toolbar' }, h('div', { className: 'row' }, h('a', { className: 'btn', href: '#/reports/students' }, 'All students'), step(-1) && h('a', { className: 'btn', href: step(-1), 'aria-label': 'Previous student' }, '‹'), step(1) && h('a', { className: 'btn', href: step(1), 'aria-label': 'Next student' }, '›')), h('button', { className: 'soft', onclick: () => print() }, icon('export'), h('span', {}, 'Print'))),
       h('div', { className: 'banner' }, h('div', { className: 'who big' }, face(far, 'xl'), h('div', {}, h('h1', {}, far.name), h('b', {}, [far.className, 'last played ' + ago(far.last)].filter(Boolean).join(', ')))), seg('Period', PERIODS, view.period, p => { view.period = p; route(); })),
       h('div', { className: 'tiles' }, [[me.total, '', 'Questions answered'], [me.pct == null ? '–' : me.pct + '%', me.pct == null ? '' : me.pct >= 75 ? 'up' : me.pct >= 50 ? 'okay' : 'down', 'Correct', cp != null && me.total ? `class ${cp}%` : ''], [me.games.length, '', 'Games played'], [me.best ? me.best + ' m' : '–', '', 'Best climb']].map(([n, tone, t, note]) => h('div', { className: 'tile' }, h('b', { className: tone }, n), h('span', {}, t, note && h('small', {}, ' ' + note))))),
+      cls !== '-' && creditCard(cls, far.name),
       !me.total ? h('div', { className: 'card empty' }, h('p', {}, 'No answers in this period.'), h('button', { className: 'main', onclick: () => { view.period = 'all'; route(); } }, 'Show all time')) : [h('div', { className: 'grid2' }, card('By topic', topics.length, 'Weakest first.', topics.map(t => bar(t.name, `${t.right}/${t.right + t.wrong}`, t.pct, barTone(t.pct)))), card('Game by game', me.games.length, 'Score in each game, latest last.', me.games.slice(-8).map(x => bar(`${shortDay(x.r.startedAt)}, ${x.r.title}`, pct(x.right, x.total) + '%', pct(x.right, x.total), barTone(pct(x.right, x.total)))))),
         h('h2', {}, 'Questions to go over'), miss.length ? h('div', { className: 'grid2' }, miss.map(w => h('section', { className: 'card miss' }, h('span', { className: 'pill' + (w.last ? ' ok' : ' warn') }, w.last ? 'Got it right later' : 'Still wrong'), h('h3', {}, frac(w.q.q)), h('p', { className: 'down' }, frac('Chose: ' + [...new Set(w.bad)].join('; '))), h('p', { className: 'up' }, frac('Answer: ' + w.q.options[w.q.answer])), w.q.explain && h('p', { className: 'sub' }, frac(w.q.explain))))) : h('p', { className: 'fine' }, 'No wrong answers. Brilliant!')]);
   };
@@ -7182,7 +7250,7 @@ function hostBox(s, classes) {
   }) },
     first, second));
   put(first, h('h1', {}, 'Choose a game'), h('p', { className: 'dim' }, `Questions: ${s.title}`), h('div', { className: 'games' }, GAMES.map(([id, name, who, text]) => h('button', { type: 'button', className: 'game-card', onclick: () => setGame(id) }, h('img', { src: SHOTS[id], alt: `${name} on a student’s iPad` }), h('b', {}, name), h('em', {}, who), h('span', {}, text)))), h('div', { className: 'row' }, h('button', { type: 'button', onclick: () => ask.close() }, 'Cancel')));
-  put(second, choice, h('p', { className: 'dim' }, `Questions: ${s.title}. Students hold iPads sideways.`), partBox, h('label', {}, 'Class', cls), !classes.length && h('small', { className: 'dim' }, 'Add a class under Classes to track each student across games.'), h('div', { className: 'two' }, h('label', {}, 'Time', mins), h('label', {}, 'After a wrong answer, show the solution for', hold)), h('div', { className: 'two' }, gainRow, toughRow), fishRows, recipeRows, flagRows, stealRow, err,
+  put(second, choice, h('p', { className: 'dim' }, `Questions: ${s.title}. Students hold iPads sideways.`), partBox, h('label', {}, 'Class', cls), h('small', { className: 'dim' }, classes.length ? 'Students earn credits and use characters they unlocked only when you choose their class.' : 'Add a class under Classes to track each student across games. Students also need one to earn credits.'), h('div', { className: 'two' }, h('label', {}, 'Time', mins), h('label', {}, 'After a wrong answer, show the solution for', hold)), h('div', { className: 'two' }, gainRow, toughRow), fishRows, recipeRows, flagRows, stealRow, err,
     h('div', { className: 'row' }, open, h('button', { type: 'button', onclick: () => ask.close() }, 'Cancel')));
   ask.onclose = () => ask.classList.remove('wide'); setGame('');
   ask.showModal();
@@ -7236,6 +7304,7 @@ async function game(code) {
       put(body,
         g.saveError && h('p', { className: 'err' }, g.saveError, ' ', g.state === 'ended' && h('button', { onclick: go('save') }, 'Try saving again')),
         h('div', { className: 'stats' }, h('div', {}, h('b', {}, n), 'students'), !lobby && [h('div', {}, h('b', {}, ans), 'answers'), h('div', {}, h('b', {}, ans ? pct(ok, ans) + '%' : '–'), 'correct'), h('div', {}, h('b', {}, g.players.filter(p => status(p, g.state)[0] === 'Needs help').length), 'need help')]),
+        g.state === 'ended' && g.className && h('p', { className: 'paid' }, h('b', {}, `Earned ${Purse.WIN} credits: `), g.players.filter(p => p.pay).map(p => p.name).join(', ') || `no one. It takes ${Purse.MIN} answers with ${Purse.SHARE * 100}% correct.`),
         g.grouped && lobby && n > 0 && groupList(g, m => link.send(m)),
         n ? h('div', { className: 'scroll' }, h('table', {}, h('thead', {}, h('tr', {}, h('th', { className: 'first' }, 'Student'), h('th', {}, 'Status'), !lobby && [h('th', {}, 'Last answers'), h('th', { className: 'n' }, 'Correct'), h('th', { className: 'c' }, 'Accuracy'), h('th', { className: 'n' }, 'Questions mastered'), h('th', { className: 'n' }, g.mode === 'climb' ? 'Height' : g.mode === 'fish' ? 'Coins earned' : g.mode === 'recipe' ? 'Coins' : g.mode === 'flag' ? 'Points' : 'Gold')], h('th', {}, ''))),
           h('tbody', {}, g.players.map(p => { const s = status(p, g.state); return h('tr', {}, h('td', { className: 'first' }, board && g.state !== 'ended' ? h('button', { 'aria-label': 'Watch ' + p.name, onclick: () => { board.watch(p.id); mid.scrollIntoView({ behavior: 'smooth' }); } }, p.name) : h('b', {}, p.name)), h('td', {}, h('span', { className: 'tag ' + s[1] }, s[0])),
@@ -7373,7 +7442,7 @@ async function backup() {
       } finally { save.disabled = false; }
       old.value = one.value = two.value = ''; said.style.color = 'var(--good)'; said.textContent = 'PIN changed on this device. Use the new one next time.';
     }) }, h('label', {}, 'Current PIN', old), h('label', {}, 'New PIN (at least 6 numbers or letters)', one), h('label', {}, 'New PIN again', two), said, h('div', {}, save));
-    show(h('h1', {}, 'Settings'), h('h2', {}, 'Change admin PIN'), h('p', {}, 'This changes the PIN in this browser on this device only. If you also teach from another device, change it there too. Write the new PIN down, because it cannot be looked up.'), pinForm, h('h2', {}, 'Backup'), h('p', {}, 'Your classes, questions and results are saved in this browser on this computer only. Clearing browsing data deletes them, so download a backup now and then.' + (APPLE ? ' Safari can also clear them if you do not open Brainoodle for 7 days, so download one before each holiday.' : '')),
+    show(h('h1', {}, 'Settings'), h('h2', {}, 'Change admin PIN'), h('p', {}, 'This changes the PIN in this browser on this device only. If you also teach from another device, change it there too. Write the new PIN down, because it cannot be looked up.'), pinForm, h('h2', {}, 'Backup'), h('p', {}, 'Your classes, questions, results and students’ credits are saved in this browser on this computer only. Clearing browsing data deletes them, so download a backup now and then.' + (APPLE ? ' Safari can also clear them if you do not open Brainoodle for 7 days, so download one before each holiday.' : '')),
       h('p', {}, 'The backup file holds student names and results. Keep it somewhere private.'),
       h('button', { className: 'main', onclick: () => { saveBackup(); route(); } }, 'Download backup'), h('p', { className: 'dim' }, `${load('tt-backup', 0) ? 'Last backup on this device: ' + day(load('tt-backup', 0)) : 'No backup from this device yet'}. Space used: ${Math.max(1, Math.round(roomUsed() * 100))}%.`),
       h('h2', {}, 'Add from a backup'), h('p', {}, 'Use this to move to another computer. If something is in both places, the copy in the file is kept.'), h('label', { style: 'max-width:420px' }, 'Backup file', file), msg);
